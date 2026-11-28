@@ -2,7 +2,7 @@
 
 Fiecare platformă are un adaptor izolat, cu comenzile și evidența proprii. Modelul și regulile comune sunt în [HARNESSES.md](HARNESSES.md). Aici e ce face fiecare și unde ajung fișierele.
 
-`ase-moodle install` configurează pluginul sau serverul MCP în fiecare CLI, folosind mecanismul lui nativ. Aici e ce face fiecare și unde ajung fișierele.
+`upb-moodle install` configurează pluginul sau serverul MCP în fiecare CLI, folosind mecanismul lui nativ. Aici e ce face fiecare și unde ajung fișierele.
 
 ## Scopuri
 
@@ -11,9 +11,9 @@ Fiecare platformă are un adaptor izolat, cu comenzile și evidența proprii. Mo
 | `global` (implicit) | în toate folderele, pentru contul tău | `--scope global` |
 | `project` | doar în folderul proiectului | `--scope project --project-dir DIR` |
 
-Folderul proiectului este `--project-dir`. Dacă nu-l dai, este folderul de unde rulezi comanda. Exemplu: rulezi `ase-moodle install claude --scope project` din `D:\Projects2\Facultate`, iar configurarea ajunge în `D:\Projects2\Facultate\.claude\settings.json`, nu într-un subfolder.
+Folderul proiectului este `--project-dir`. Dacă nu-l dai, este folderul de unde rulezi comanda. Exemplu: rulezi `upb-moodle install claude --scope project` din `D:\Projects2\Facultate`, iar configurarea ajunge în `D:\Projects2\Facultate\.claude\settings.json`, nu într-un subfolder.
 
-**Subfoldere:** scope-ul de proiect nu se aplică în subfoldere. Pornește clientul din folderul exact unde ai instalat. Dacă vrei serverul în toate subfolderele, folosește scope global (`ase-moodle install` fără `--scope`). Detalii pe client: [MCP.md](MCP.md#conectarea-clienților).
+**Subfoldere:** scope-ul de proiect nu se aplică în subfoldere. Pornește clientul din folderul exact unde ai instalat. Dacă vrei serverul în toate subfolderele, folosește scope global (`upb-moodle install` fără `--scope`). Detalii pe client: [MCP.md](MCP.md#conectarea-clienților).
 
 Schimbarea de scop curăță celălalt scop. Motivul: două servere cu același nume se dublează. Dacă instalezi pe proiect, scot instalarea globală a acelui CLI, și invers.
 
@@ -26,27 +26,27 @@ Schimbarea de scop curăță celălalt scop. Motivul: două servere cu același 
 
 ## Claude Code
 
-**Ce instalează:** marketplace-ul `ase-moodle-marketplace` și pluginul `ase-moodle` (cu serverul MCP, skill-ul și comenzile `/ase-login`, `/ase-deadlines`, `/ase-download`).
+**Ce instalează:** marketplace-ul `upb-moodle-marketplace` și pluginul `upb-moodle` (cu serverul MCP, skill-ul și comenzile `/upb-login`, `/upb-deadlines`, `/upb-download`).
 
 **Instalare:**
 
 ```powershell
-ase-moodle install claude                              # global
-ase-moodle install claude --scope project              # doar folderul curent
+upb-moodle install claude                              # global
+upb-moodle install claude --scope project              # doar folderul curent
 ```
 
 Manual, în Claude Code:
 
 ```text
-/plugin marketplace add FiredMosquito831/ase-moodle-mcp
-/plugin install ase-moodle@ase-moodle-marketplace
+/plugin marketplace add FiredMosquito831/upb-moodle-mcp
+/plugin install upb-moodle@upb-moodle-marketplace
 ```
 
-**Verificare:** `claude plugin list` arată `ase-moodle@ase-moodle-marketplace`. `claude mcp list` arată serverul `plugin:ase-moodle:ase-moodle` cu statusul `Connected`.
+**Verificare:** `claude plugin list` arată `upb-moodle@upb-moodle-marketplace`. `claude mcp list` arată serverul `plugin:upb-moodle:upb-moodle` cu statusul `Connected`.
 
 **După instalare sau update:** repornește Claude Code. Pluginul nou intră în vigoare abia la repornire.
 
-**Dezinstalare:** `ase-moodle uninstall claude`.
+**Dezinstalare:** `upb-moodle uninstall claude`.
 
 ## Codex
 
@@ -57,59 +57,59 @@ Manual, în Claude Code:
 **Instalare:**
 
 ```powershell
-ase-moodle install codex                               # global
-ase-moodle install codex --scope project               # doar folderul curent
+upb-moodle install codex                               # global
+upb-moodle install codex --scope project               # doar folderul curent
 ```
 
 Manual:
 
 ```text
-codex plugin marketplace add FiredMosquito831/ase-moodle-mcp
-codex plugin add ase-moodle@ase-moodle-marketplace
+codex plugin marketplace add FiredMosquito831/upb-moodle-mcp
+codex plugin add upb-moodle@upb-moodle-marketplace
 ```
 
 **Important pentru proiect:** Codex cere să marchezi folderul ca proiect de încredere, prima dată când îl deschizi. Fără asta, `.codex/config.toml` nu se încarcă.
 
-**Verificare:** `codex plugin list` arată `ase-moodle@ase-moodle-marketplace  installed, enabled` (global). Pentru proiect, verifică că `.codex/config.toml` conține `[mcp_servers.ase-moodle]`.
+**Verificare:** `codex plugin list` arată `upb-moodle@upb-moodle-marketplace  installed, enabled` (global). Pentru proiect, verifică că `.codex/config.toml` conține `[mcp_servers.upb-moodle]`.
 
-**Dezinstalare:** `ase-moodle uninstall codex`.
+**Dezinstalare:** `upb-moodle uninstall codex`.
 
 ## opencode
 
 **Ce instalează:**
-- global: `mcp.ase-moodle` și `instructions` (calea către skill) în `~/.config/opencode/opencode.json`. Skill-ul e copiat în `~/.config/opencode/ase-moodle/SKILL.md`.
-- project: `mcp.ase-moodle` în `opencode.json` din folder. Fără `instructions`, pentru că serverul MCP își trimite singur descrierea.
+- global: `mcp.upb-moodle` și `instructions` (calea către skill) în `~/.config/opencode/opencode.json`. Skill-ul e copiat în `~/.config/opencode/upb-moodle/SKILL.md`.
+- project: `mcp.upb-moodle` în `opencode.json` din folder. Fără `instructions`, pentru că serverul MCP își trimite singur descrierea.
 
-Fișierul existent e păstrat: instalatorul adaugă doar cheia `ase-moodle` și face copie `.bak` înainte de scriere. Dacă fișierul nu e JSON valid, instalatorul se oprește și nu-l modifică.
+Fișierul existent e păstrat: instalatorul adaugă doar cheia `upb-moodle` și face copie `.bak` înainte de scriere. Dacă fișierul nu e JSON valid, instalatorul se oprește și nu-l modifică.
 
 **Instalare:**
 
 ```powershell
-ase-moodle install opencode                            # global
-ase-moodle install opencode --scope project            # doar folderul curent
+upb-moodle install opencode                            # global
+upb-moodle install opencode --scope project            # doar folderul curent
 ```
 
-**Verificare:** `opencode mcp list` arată `ase-moodle connected`.
+**Verificare:** `opencode mcp list` arată `upb-moodle connected`.
 
 **Notă:** `opencode.json` de proiect conține calea Python a calculatorului unde ai instalat. Dacă comiți fișierul, alt calculator nu-l va putea porni. Adaugă-l în `.gitignore` dacă nu vrei să-l distribui.
 
-**Dezinstalare:** `ase-moodle uninstall opencode`.
+**Dezinstalare:** `upb-moodle uninstall opencode`.
 
 ## Google Antigravity (`agy`)
 
-**Ce instalează:** serverul MCP (`agy mcp add ase-moodle`) și pluginul cu skill-ul (`agy plugin install`).
+**Ce instalează:** serverul MCP (`agy mcp add upb-moodle`) și pluginul cu skill-ul (`agy plugin install`).
 
 **Doar global.** Antigravity nu are instalare pe proiect. Cu `--scope project`, comanda o sare și întoarce un mesaj explicit.
 
 ```powershell
-ase-moodle install antigravity
+upb-moodle install antigravity
 ```
 
-**Sursa pluginului:** dacă marketplace-ul e un clone local, pluginul vine din el. Dacă e `owner/repo`, instalatorul clonează repo-ul în `~/.ase-moodle/repo` (și face `git pull` la fiecare rulare).
+**Sursa pluginului:** dacă marketplace-ul e un clone local, pluginul vine din el. Dacă e `owner/repo`, instalatorul clonează repo-ul în `~/.upb-moodle/repo` (și face `git pull` la fiecare rulare).
 
-**Verificare:** `agy mcp list` arată `ase-moodle` cu statusul `enabled`. `agy plugin list` arată importul pluginului.
+**Verificare:** `agy mcp list` arată `upb-moodle` cu statusul `enabled`. `agy plugin list` arată importul pluginului.
 
-**Dezinstalare:** `ase-moodle uninstall antigravity`.
+**Dezinstalare:** `upb-moodle uninstall antigravity`.
 
 ## Fișiere atinse
 
@@ -117,9 +117,9 @@ ase-moodle install antigravity
 |---|---|---|
 | Claude Code | gestionat de `claude plugin` (scope `user`) | `<proiect>/.claude/settings.json` (gestionat de `claude plugin`) |
 | Codex | gestionat de `codex plugin` (în `~/.codex`) și `~/.codex/config.toml` (curățat) | `<proiect>/.codex/config.toml` |
-| opencode | `~/.config/opencode/opencode.json` (+ `.bak`), `~/.config/opencode/ase-moodle/SKILL.md` | `<proiect>/opencode.json` (+ `.bak`) |
+| opencode | `~/.config/opencode/opencode.json` (+ `.bak`), `~/.config/opencode/upb-moodle/SKILL.md` | `<proiect>/opencode.json` (+ `.bak`) |
 | Antigravity | gestionat de `agy` | — |
-| Toate | token în Credential Manager sau în `~/.ase-moodle/config.json` | — |
+| Toate | token în Credential Manager sau în `~/.upb-moodle/config.json` | — |
 
 Instalatorul nu modifică alte servere MCP din aceste fișiere.
 
@@ -127,7 +127,7 @@ Instalatorul nu modifică alte servere MCP din aceste fișiere.
 
 Calea de configurare pentru opencode (`~/.config/opencode`) și Codex (`~/.codex`) e aceeași pe Linux. Logica de instalare din pachet e testată pe Linux (suita de teste rulează în WSL Ubuntu 24.04 și în CI).
 
-Nu am verificat încă pe Linux comenzile reale ale CLI-urilor (`claude`, `codex`, `opencode`, `agy`). Dacă ai un calculator Linux cu ele instalate, rulează `ase-moodle doctor` și spune-mi ce iese.
+Nu am verificat încă pe Linux comenzile reale ale CLI-urilor (`claude`, `codex`, `opencode`, `agy`). Dacă ai un calculator Linux cu ele instalate, rulează `upb-moodle doctor` și spune-mi ce iese.
 
 macOS nu e testat.
 
@@ -135,12 +135,12 @@ macOS nu e testat.
 
 - Claude Code: repornește după `install` sau `update`.
 - Codex, opencode, Antigravity: repornește clientul dacă nu vezi serverul.
-- Procesele MCP vechi rămân pornite până le închizi. `ase-moodle doctor` le numără.
+- Procesele MCP vechi rămân pornite până le închizi. `upb-moodle doctor` le numără.
 
 ## Verificare generală
 
 ```powershell
-ase-moodle doctor
+upb-moodle doctor
 ```
 
 Pentru fiecare platformă vezi `instalat`, `skipped` (nu e instalat sau CLI-ul lipsește) sau `error`.

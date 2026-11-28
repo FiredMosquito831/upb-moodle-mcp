@@ -1,6 +1,6 @@
-# Serverul MCP (`ase-moodle-mcp`)
+# Serverul MCP (`upb-moodle-mcp`)
 
-Serverul MCP vorbește prin stdio. Pornește-l cu `ase-moodle-mcp` sau cu `python -m ase_moodle.mcp_server`. Fără argumente, `ase-moodle-mcp` pornește serverul. Cu argumente rulează CLI-ul: `ase-moodle-mcp login` face același lucru ca `ase-moodle login` (vezi [USAGE.md](USAGE.md)). Nu ai nevoie să-l pornești manual: clienții (Claude Code, Codex, opencode, Antigravity) îl pornesc singuri, după ce ai rulat `ase-moodle install`.
+Serverul MCP vorbește prin stdio. Pornește-l cu `upb-moodle-mcp` sau cu `python -m upb_moodle.mcp_server`. Fără argumente, `upb-moodle-mcp` pornește serverul. Cu argumente rulează CLI-ul: `upb-moodle-mcp login` face același lucru ca `upb-moodle login` (vezi [USAGE.md](USAGE.md)). Nu ai nevoie să-l pornești manual: clienții (Claude Code, Codex, opencode, Antigravity) îl pornesc singuri, după ce ai rulat `upb-moodle install`.
 
 Versiunea curentă are **28 de unelte**, **4 prompturi** și **2 resurse**.
 
@@ -22,9 +22,9 @@ Listele vin ca `{"count": n, "items": [...]}`.
 
 | Unealtă | Tip | Parametri |
 |---|---|---|
-| `list_courses` | citire | `study_year`, `semester`, `academic_year`, `tip`, `search` |
+| `list_courses` | citire | `faculty`, `program`, `study_year`, `semester`, `series`, `academic_year`, `search` |
 | `course_outline` | citire | `course_id` |
-| `download_materials` | local | `course_ids`, `study_year`, `semester`, `out_dir`, `deep` (implicit `true`) |
+| `download_materials` | local | `course_ids`, `faculty`, `program`, `study_year`, `semester`, `series`, `out_dir`, `deep` (implicit `true`) |
 
 ### Teme
 
@@ -98,16 +98,16 @@ Prompturile sunt fluxuri gata, pe care clientul le poate oferi ca comenzi.
 
 ## Conectarea clienților
 
-Serverul e același peste tot: comanda `ase-moodle-mcp`, care pornește prin stdio. Comanda e aceeași indiferent dacă ai instalat cu pipx, cu npm (`npm install -g ase-moodle-mcp`) sau cu pip. Ce diferă este locul unde clientul îl găsește și cât de larg se aplică. Cea mai simplă cale e `ase-moodle install`, care scrie configurația corectă pentru fiecare client. Detalii pe platformă: [PLATFORMS.md](PLATFORMS.md).
+Serverul e același peste tot: comanda `upb-moodle-mcp`, care pornește prin stdio. Comanda e aceeași indiferent dacă ai instalat cu pipx, cu npm (`npm install -g upb-moodle-mcp`) sau cu pip. Ce diferă este locul unde clientul îl găsește și cât de larg se aplică. Cea mai simplă cale e `upb-moodle install`, care scrie configurația corectă pentru fiecare client. Detalii pe platformă: [PLATFORMS.md](PLATFORMS.md).
 
 ### Unde se adaugă, pe scope
 
 | Client | Global (tot calculatorul) | Doar un folder | Unde se scrie |
 |---|---|---|---|
-| Claude Code | `ase-moodle install claude` (scope user, implicit) | `ase-moodle install claude --scope project` | global: `~/.claude/settings.json`; folder: `<folder>/.claude/settings.json` |
-| Codex | `ase-moodle install codex` | `ase-moodle install codex --scope project` | global: `~/.codex/config.toml`; folder: `<folder>/.codex/config.toml` |
-| opencode | `ase-moodle install opencode` | `ase-moodle install opencode --scope project` | global: `~/.config/opencode/opencode.json`; folder: `<folder>/opencode.json` |
-| Antigravity | `ase-moodle install antigravity` | nu are | `agy mcp add` (global) |
+| Claude Code | `upb-moodle install claude` (scope user, implicit) | `upb-moodle install claude --scope project` | global: `~/.claude/settings.json`; folder: `<folder>/.claude/settings.json` |
+| Codex | `upb-moodle install codex` | `upb-moodle install codex --scope project` | global: `~/.codex/config.toml`; folder: `<folder>/.codex/config.toml` |
+| opencode | `upb-moodle install opencode` | `upb-moodle install opencode --scope project` | global: `~/.config/opencode/opencode.json`; folder: `<folder>/opencode.json` |
+| Antigravity | `upb-moodle install antigravity` | nu are | `agy mcp add` (global) |
 
 Ce înseamnă scope-ul pentru fiecare:
 
@@ -123,19 +123,19 @@ Dacă adaugi serverul manual, nu-l pune pe lângă instalator, ca să nu porneas
 
 ```bash
 # Claude Code, pentru toate folderele (scope user)
-claude mcp add --scope user ase-moodle -- ase-moodle-mcp
+claude mcp add --scope user upb-moodle -- upb-moodle-mcp
 
 # Claude Code, doar folderul curent (scope local, implicit)
-claude mcp add --scope local ase-moodle -- ase-moodle-mcp
+claude mcp add --scope local upb-moodle -- upb-moodle-mcp
 
 # Claude Code, în .mcp.json din folder, versionat (scope project)
-claude mcp add --scope project ase-moodle -- ase-moodle-mcp
+claude mcp add --scope project upb-moodle -- upb-moodle-mcp
 
 # Codex, global (~/.codex/config.toml)
-codex mcp add ase-moodle -- ase-moodle-mcp
+codex mcp add upb-moodle -- upb-moodle-mcp
 
 # Antigravity, global
-agy mcp add ase-moodle -- ase-moodle-mcp
+agy mcp add upb-moodle -- upb-moodle-mcp
 ```
 
 Pentru opencode, în `opencode.json` (global sau din folder):
@@ -143,9 +143,9 @@ Pentru opencode, în `opencode.json` (global sau din folder):
 ```json
 {
   "mcp": {
-    "ase-moodle": {
+    "upb-moodle": {
       "type": "local",
-      "command": ["ase-moodle-mcp"],
+      "command": ["upb-moodle-mcp"],
       "enabled": true
     }
   }
@@ -155,17 +155,17 @@ Pentru opencode, în `opencode.json` (global sau din folder):
 Pentru Codex, în `~/.codex/config.toml` sau în `.codex/config.toml`:
 
 ```toml
-[mcp_servers.ase-moodle]
-command = "ase-moodle-mcp"
+[mcp_servers.upb-moodle]
+command = "upb-moodle-mcp"
 ```
 
-Comanda `ase-moodle-mcp` trebuie să fie în `PATH`. Dacă ai instalat cu `pipx`, asta e deja adevărat. Instalatorul scrie în unele locuri calea absolută a Python-ului, ca să nu depindă de `PATH`.
+Comanda `upb-moodle-mcp` trebuie să fie în `PATH`. Dacă ai instalat cu `pipx`, asta e deja adevărat. Instalatorul scrie în unele locuri calea absolută a Python-ului, ca să nu depindă de `PATH`.
 
-Pentru Claude Code, `ase-moodle install` șterge singur o intrare manuală `ase-moodle`, ca să nu se dubleze cu pluginul. Pentru Codex și opencode, instalatorul își scrie propria intrare `ase-moodle`, iar o intrare manuală cu același nume poate fi suprascrisă sau poate dubla serverul. Antigravity actualizează intrarea cu același nume, în loc să adauge una nouă.
+Pentru Claude Code, `upb-moodle install` șterge singur o intrare manuală `upb-moodle`, ca să nu se dubleze cu pluginul. Pentru Codex și opencode, instalatorul își scrie propria intrare `upb-moodle`, iar o intrare manuală cu același nume poate fi suprascrisă sau poate dubla serverul. Antigravity actualizează intrarea cu același nume, în loc să adauge una nouă.
 
 ### Ce alegi pentru folderul tău
 
-- Vrei serverul în `Facultate` și în toate subfolderele: scope global (`ase-moodle install claude`). Scope-ul de proiect nu ajunge în subfoldere.
+- Vrei serverul în `Facultate` și în toate subfolderele: scope global (`upb-moodle install claude`). Scope-ul de proiect nu ajunge în subfoldere.
 - Vrei serverul doar într-un repo: scope de proiect, rulat din folderul repo-ului.
 - Antigravity: întotdeauna global.
 
@@ -181,4 +181,4 @@ Serverul citește tokenul din Credential Manager sau din `.env` (vezi [AUTH.md](
 
 ## Verificare rapidă
 
-După `ase-moodle install`, în clientul tău, întreabă: „Ce termene am în următoarele 7 zile?”. Serverul ar trebui să apeleze `deadlines`.
+După `upb-moodle install`, în clientul tău, întreabă: „Ce termene am în următoarele 7 zile?”. Serverul ar trebui să apeleze `deadlines`.

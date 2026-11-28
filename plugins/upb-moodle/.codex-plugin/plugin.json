@@ -1,0 +1,13 @@
+{
+  "name": "upb-moodle",
+  "version": "0.2.4",
+  "description": "Access to POLITEHNICA București Moodle (curs.upb.ro/2026): courses, materials download, assignments, forums, grades, quizzes, notifications and deadlines, through an MCP server.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "keywords": ["moodle", "upb", "mcp", "education"],
+  "interface": {
+    "displayName": "UPB Moodle",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"]
+  }
+}

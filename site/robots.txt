@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ase-moodle-mcp.danubelabs.net/sitemap.xml
+Sitemap: https://upb-moodle-mcp.danubelabs.net/sitemap.xml

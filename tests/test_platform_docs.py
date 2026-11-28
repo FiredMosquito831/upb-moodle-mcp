@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from ase_moodle import auth, cli, config, install
+from upb_moodle import auth, cli, config, install
 
 REPO = Path(__file__).resolve().parents[1]
 DOCS = REPO / "docs"
@@ -74,7 +74,7 @@ class DocumentationCoverageTests(unittest.TestCase):
         return list(sub.choices)
 
     def _mcp_names(self):
-        from ase_moodle import mcp_server
+        from upb_moodle import mcp_server
 
         tools = [t.name for t in mcp_server.mcp._tool_manager.list_tools()]
         prompts = [p.name for p in mcp_server.mcp._prompt_manager.list_prompts()]

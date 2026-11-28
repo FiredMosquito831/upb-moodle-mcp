@@ -1,4 +1,4 @@
-# Referință CLI (`ase-moodle`)
+# Referință CLI (`upb-moodle`)
 
 Toate comenzile scriu JSON pe stdout. Erorile merg pe stderr, ca JSON `{"error": "...", "message": "..."}`.
 
@@ -15,7 +15,7 @@ Toate comenzile scriu JSON pe stdout. Erorile merg pe stderr, ca JSON `{"error":
 
 **Text.** Comenzile cu text (`submit-text`, `reply`, `new-discussion`) primesc textul din `--text`, dintr-un `--file` sau din stdin (pipe).
 
-**Rulare.** Comenzile merg ca `ase-moodle <comandă>` (după instalare cu pipx sau npm) sau ca `npx ase-moodle-mcp <comandă>` (după npm, fără instalare globală). Binarul `ase-moodle-mcp` cu argumente rulează același CLI. Fără argumente pornește serverul MCP, vezi [MCP.md](MCP.md).
+**Rulare.** Comenzile merg ca `upb-moodle <comandă>` (după instalare cu pipx sau npm) sau ca `npx upb-moodle-mcp <comandă>` (după npm, fără instalare globală). Binarul `upb-moodle-mcp` cu argumente rulează același CLI. Fără argumente pornește serverul MCP, vezi [MCP.md](MCP.md).
 
 ## Cont
 
@@ -28,16 +28,16 @@ Obține tokenul și îl salvează. Metoda `auto` folosește browserul dacă Play
 | `--timeout SECUNDE` | `300` | cât aștepți login-ul |
 | `--token TOKEN` | — | salvează un token existent, fără browser |
 | `--token-stdin` | — | citește tokenul din stdin |
-| `--base-url URL` | `https://online.ase.ro` | adresa Moodle |
+| `--base-url URL` | `https://curs.upb.ro/2026` | adresa Moodle |
 
 ```powershell
-ase-moodle login
-ase-moodle login --method manual
-echo $TOKEN | ase-moodle login --token-stdin
+upb-moodle login
+upb-moodle login --method manual
+echo $TOKEN | upb-moodle login --token-stdin
 ```
 
 ### `logout`
-Șterge tokenul din Credential Manager (sau din rezervă). `--forget-browser` șterge și sesiunea Google din profilul browserului.
+Șterge tokenul din Credential Manager (sau din rezervă). `--forget-browser` șterge și sesiunea UPB din profilul browserului.
 
 ### `auth-status`
 Verifică tokenul salvat, cu un apel real. Răspunde cu `logged_in` și numele utilizatorului.
@@ -48,16 +48,21 @@ Afișează contul conectat, site-ul și numărul de funcții Web Service disponi
 ## Cursuri și materiale
 
 ### `courses`
-Lista cursurilor înscrise. Filtre: `--year` (anul de studiu), `--sem` (semestrul), `--ay` (anul universitar, ex. `2026-2027`), `--tip` (`CURS`, `SEMINAR`, `LABORATOR`), `--search` (text în nume).
-
-### `outline <course_id>`
-Structura brută a cursului: secțiuni, module, fișiere.
-
-### `download`
-Descarcă materialele cursurilor, în paralel. Opțiuni: `--year`, `--sem`, `--ay`, `--tip` (filtre), `--course ID` (repetabil; selectează cursuri după id), `--out DIR` (implicit `~/ASE-Moodle`), `--shallow` (doar structura și fișierele, fără teme, forumuri, quizuri, note).
+Lista cursurilor înscrise. Filtre: `--faculty` (număr `04`, prescurtare `ETTI` sau nume `Electronică`), `--program` (ex. `IETTI`), `--year` (anul de studiu), `--sem` (semestrul), `--series` (seria, ex. `B`), `--ay` (anul universitar, ex. `2026-2027`), `--search` (text în nume). Nu există filtru de tip (CURS/SEMINAR/LABORATOR): pe UPB cursurile nu sunt împărțite așa.
 
 ```powershell
-ase-moodle download --year 3 --sem 1 --out D:\Materiale
+upb-moodle courses --faculty ETTI --year 1 --sem 1
+```
+
+### `outline <course_id>`
+Structura brută a cursului: secțiuni, module, fișiere. Activitățile VPL apar aici, dar nu pot fi citite prin API.
+
+### `download`
+Descarcă materialele cursurilor, în paralel. Opțiuni: `--faculty`, `--program`, `--year`, `--sem`, `--series`, `--ay` (filtre), `--course ID` (repetabil; selectează cursuri după id), `--out DIR` (implicit `~/UPB-Moodle`), `--shallow` (doar structura și fișierele, fără teme, forumuri, quizuri, note). Folderele se numesc `<Materie> (<Serie>)`.
+
+```powershell
+upb-moodle download --year 1 --sem 1 --out D:\Materiale
+upb-moodle download --faculty ETTI --series B --out D:\Materiale
 ```
 
 ## Teme
@@ -149,7 +154,7 @@ Funcțiile Web Service disponibile pentru token. `--filter REGEX` (ex. `'^mod_fo
 Apel la orice funcție Web Service. `--json-params JSON` cu parametrii (dicționare și liste, codificate cum le cere Moodle). Funcțiile care nu sunt de citire cer `--yes`.
 
 ```powershell
-ase-moodle call mod_forum_get_forums_by_courses --json-params '{"courseids":[73445]}'
+upb-moodle call mod_forum_get_forums_by_courses --json-params '{"courseids":[5470]}'
 ```
 
 ## Instalare și întreținere
@@ -158,7 +163,7 @@ Aceste comenzi configurează pluginul în Claude Code, Codex, opencode și Antig
 
 ### Comenzi per harness
 
-Fiecare harness are propriile comenzi, care merg doar la adaptorul lui: `ase-moodle claude install`, `ase-moodle codex doctor` etc. Ce suportă fiecare (scopuri, fișiere, restart) e în [HARNESSES.md](HARNESSES.md).
+Fiecare harness are propriile comenzi, care merg doar la adaptorul lui: `upb-moodle claude install`, `upb-moodle codex doctor` etc. Ce suportă fiecare (scopuri, fișiere, restart) e în [HARNESSES.md](HARNESSES.md).
 
 | Comandă | Opțiuni |
 |---|---|
@@ -170,7 +175,7 @@ Fiecare harness are propriile comenzi, care merg doar la adaptorul lui: `ase-moo
 | `antigravity install\|update` | `--source SURSA`. Doar `global`: `--scope project` e eroare |
 | `antigravity uninstall\|doctor` | la fel, fără scop de proiect |
 
-Exemplu: `ase-moodle claude install --scope project` instalează doar în folderul de unde rulezi comanda.
+Exemplu: `upb-moodle claude install --scope project` instalează doar în folderul de unde rulezi comanda.
 
 ### `install [TARGET ...]`
 TARGET: `claude`, `codex`, `opencode`, `antigravity` sau `all` (implicit `all`).
@@ -179,13 +184,13 @@ TARGET: `claude`, `codex`, `opencode`, `antigravity` sau `all` (implicit `all`).
 |---|---|---|
 | `--scope global\|project` | `global` | `global`: pentru tot calculatorul. `project`: doar folderul proiectului |
 | `--project-dir DIR` | folderul curent | folderul proiectului, pentru `--scope project` |
-| `--source SURSA` | `FiredMosquito831/ase-moodle-mcp` (GitHub) | marketplace-ul (cale locală sau `owner/repo`). Folosește o cale locală doar când lucrezi la pachet |
+| `--source SURSA` | `FiredMosquito831/upb-moodle-mcp` (GitHub) | marketplace-ul (cale locală sau `owner/repo`). Folosește o cale locală doar când lucrezi la pachet |
 
 Comanda e idempotentă: o rulare repetată nu dublează nimic. Schimbarea de scop curăță celălalt scop.
 
 ```powershell
-ase-moodle install                                  # toate, global
-ase-moodle install claude codex --scope project     # doar folderul curent, pentru Claude și Codex
+upb-moodle install                                  # toate, global
+upb-moodle install claude codex --scope project     # doar folderul curent, pentru Claude și Codex
 ```
 
 ### `update [TARGET ...]`
@@ -197,10 +202,10 @@ Elimină configurarea. `--scope global|project|all` (implicit `all`), `--project
 ### `doctor`
 Verifică starea fără să modifice nimic: fiecare platformă, instalările de proiect, sursa tokenului, `.env`, procesele MCP pornite, versiunea pachetului. Cod `3` dacă e o problemă.
 
-Ultima linie, `functii Moodle`, face un singur apel de citire (`core_webservice_get_site_info`) și arată versiunea Moodle a site-ului și funcțiile folosite de pachet care lipsesc de pe site: `obligatorii lipsa` (status `warning`, o unealtă nu va merge) și `optionale lipsa` (codul merge și fără ele; de exemplu `mod_forum_get_forum_discussions_paginated`, scoasă în Moodle 4.5). Fără token e `skipped`; dacă site-ul nu răspunde sau tokenul nu merge, e `warning`. Nu schimbă codul de ieșire.
+Ultima linie, `functii Moodle`, face un singur apel de citire (`core_webservice_get_site_info`) și arată versiunea Moodle a site-ului și funcțiile folosite de pachet care lipsesc de pe site: `obligatorii lipsa` (status `warning`, o unealtă nu va merge) și `optionale lipsa` (codul merge și fără ele; de exemplu `mod_page_get_pages_by_courses` pe un site fără mod_page). Fără token e `skipped`; dacă site-ul nu răspunde sau tokenul nu merge, e `warning`. Nu schimbă codul de ieșire.
 
 ### `sync-plugin`
-Pentru dezvoltare: copiază `src/ase_moodle/data/SKILL.md` în `plugins/ase-moodle/skills/`. Rulează-l după ce modifici skill-ul.
+Pentru dezvoltare: copiază `src/upb_moodle/data/SKILL.md` în `plugins/upb-moodle/skills/`. Rulează-l după ce modifici skill-ul.
 
 ## Variabile de mediu
 

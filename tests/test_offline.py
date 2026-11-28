@@ -4,10 +4,10 @@ import os
 import unittest
 from unittest import mock
 
-from ase_moodle import actions
-from ase_moodle.client import MoodleClient, flatten_params
-from ase_moodle.courses import Course, _infer_missing_years, filter_courses, parse_course
-from ase_moodle.text import clean_filename, html_to_text
+from upb_moodle import actions
+from upb_moodle.client import MoodleClient, flatten_params
+from upb_moodle.courses import _infer_missing_years, filter_courses, parse_course
+from upb_moodle.text import clean_filename, html_to_text
 
 
 class FakeClient:
@@ -19,48 +19,80 @@ class FakeClient:
         raise AssertionError("Nu trebuia sa ajunga la retea")
 
 
-RAW_TEMA = {
-    "id": 77497,
-    "shortname": "Cibernetica-SEMINAR Sem1(601072)(2026-2027) 99535",
-    "fullname": "Cibernetica sistemelor economice, Tip-SEMINAR, Sem-1, Zi (2026-2027)",
-    "categoryname": "Licenta",
-    "summary": "<p>CIBERNETICĂ / Informatică economică-Engleză / Anul 3 - 2026-2027<br /></p>",
+RAW_PCLP = {
+    "id": 5470,
+    "shortname": "04-ETTI-L-IETTI-A1-S1-PCLP1-B",
+    "fullname": "04-ETTI-L-A1-S1: Programarea calculatoarelor și limbaje de programare 1 (Seria B - 2026)",
+    "categoryname": "Seria B",
+    "summary": "",
     "startdate": 1790542800,
-    "enddate": 1802556000,
+    "enddate": 0,
+}
+
+RAW_ADMIN = {
+    "id": 7,
+    "shortname": "04-ETTI-Administrativ",
+    "fullname": "04-ETTI: Administrativ (2026)",
+    "categoryname": "04. Electronică, Telecomunicaţii şi Tehnologia Informaţiei",
+    "summary": "",
+    "startdate": 1790542800,
+    "enddate": 1822251600,
 }
 
 
 class ParsingTests(unittest.TestCase):
-    def test_parse_course_reads_year_semester_type_and_study_year(self):
-        course = parse_course(RAW_TEMA)
-        self.assertEqual(course.name, "Cibernetica sistemelor economice")
-        self.assertEqual(course.tip, "SEMINAR")
+    def test_parse_course_reads_faculty_program_year_semester_and_series(self):
+        course = parse_course(RAW_PCLP)
+        self.assertEqual(course.name, "Programarea calculatoarelor și limbaje de programare 1")
+        self.assertEqual(course.faculty_no, "04")
+        self.assertEqual(course.faculty, "ETTI")
+        self.assertEqual(course.faculty_name, "Electronică, Telecomunicaţii şi Tehnologia Informaţiei")
+        self.assertEqual(course.program, "IETTI")
+        self.assertEqual(course.cycle, "L")
+        self.assertEqual(course.study_year, 1)
         self.assertEqual(course.semester, 1)
+        self.assertEqual(course.series, "B")
         self.assertEqual(course.academic_year, "2026-2027")
-        self.assertEqual(course.study_year, 3)
-        self.assertEqual(course.study_year_source, "descriere")
 
-    def test_legacy_tip_letters_are_normalized(self):
-        raw = dict(RAW_TEMA, fullname="Bazele ciberneticii economice, Tip-C, Sem-2, Zi (2024-2025)", summary="")
-        course = parse_course(raw)
-        self.assertEqual(course.tip, "CURS")
+    def test_courses_without_year_match_still_parse(self):
+        course = parse_course(RAW_ADMIN)
+        self.assertEqual(course.name, "Administrativ")
+        self.assertEqual(course.faculty, "ETTI")
         self.assertIsNone(course.study_year)
+        self.assertIsNone(course.semester)
+        self.assertIsNone(course.series)
+        self.assertEqual(course.academic_year, "2026-2027")
+
+    def test_unmatched_name_falls_back_to_fullname_and_start_date(self):
+        course = parse_course({"id": 1, "shortname": "", "fullname": "Curs fara tipar",
+                               "categoryname": "", "summary": "", "startdate": 1730000000, "enddate": 0})
+        self.assertEqual(course.name, "Curs fara tipar")
+        self.assertEqual(course.academic_year, "2024-2025")  # 2024-10-27 -> anul universitar 2024-2025
+        self.assertIsNone(course.faculty)
 
     def test_missing_study_year_is_inferred_from_same_subject(self):
-        with_year = parse_course(RAW_TEMA)
-        without = parse_course(dict(RAW_TEMA, id=1, fullname="Cibernetica sistemelor economice, Tip-CURS, Sem-1, Zi (2026-2027)", summary=""))
+        with_year = parse_course(RAW_PCLP)
+        without = parse_course(dict(
+            RAW_PCLP, id=1, shortname="04-ETTI-Administrativ",
+            fullname="04-ETTI: Programarea calculatoarelor și limbaje de programare 1 (2026)",
+        ))
         courses = [with_year, without]
         _infer_missing_years(courses)
-        self.assertEqual(courses[1].study_year, 3)
-        self.assertEqual(courses[1].study_year_source, "dedus din aceeasi materie")
+        self.assertEqual(courses[1].study_year, 1)
 
-    def test_filter_by_year_semester_and_tip(self):
-        a = parse_course(RAW_TEMA)
-        b = Course(**{**a.to_dict(), "id": 2, "tip": "CURS"})
-        c = Course(**{**a.to_dict(), "id": 3, "study_year": 2})
-        self.assertEqual([x.id for x in filter_courses([a, b, c], study_year=3, semester=1)], [77497, 2])
-        self.assertEqual([x.id for x in filter_courses([a, b, c], tip="curs")], [2])
-        self.assertEqual([x.id for x in filter_courses([a, b, c], tip="C")], [2])
+    def test_filter_by_faculty_program_series_year_and_semester(self):
+        a = parse_course(RAW_PCLP)
+        b = parse_course(dict(RAW_PCLP, id=2, shortname="03-AC-L-IA-A2-S2-PA-C",
+                              fullname="03-AC-L-A2-S2: Programare avansată (Seria C - 2026)"))
+        c = parse_course(RAW_ADMIN)
+        courses = [a, b, c]
+        self.assertEqual([x.id for x in filter_courses(courses, study_year=1, semester=1)], [5470])
+        self.assertEqual([x.id for x in filter_courses(courses, faculty="ETTI")], [5470, 7])
+        self.assertEqual([x.id for x in filter_courses(courses, faculty="04")], [5470, 7])
+        self.assertEqual([x.id for x in filter_courses(courses, faculty="electronică")], [5470, 7])
+        self.assertEqual([x.id for x in filter_courses(courses, program="IETTI")], [5470])
+        self.assertEqual([x.id for x in filter_courses(courses, series="c")], [2])
+        self.assertEqual([x.id for x in filter_courses(courses, search="programare")], [5470, 2])
 
 
 class EncodingTests(unittest.TestCase):

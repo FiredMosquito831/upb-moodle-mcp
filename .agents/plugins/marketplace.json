@@ -1,11 +1,11 @@
 {
-  "name": "ase-moodle-marketplace",
+  "name": "upb-moodle-marketplace",
   "plugins": [
     {
-      "name": "ase-moodle",
+      "name": "upb-moodle",
       "source": {
         "source": "local",
-        "path": "./plugins/ase-moodle"
+        "path": "./plugins/upb-moodle"
       }
     }
   ]

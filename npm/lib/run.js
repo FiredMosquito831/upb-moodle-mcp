@@ -1,18 +1,18 @@
 'use strict';
-// Launcher pentru pachetul Python ase-moodle. Nu contine logica aplicatiei:
+// Launcher pentru pachetul Python upb-moodle. Nu contine logica aplicatiei:
 // gaseste un Python 3.10+ cu pachetul instalat si ii paseaza argumentele.
 // Mesajele merg pe stderr: pe stdout vorbeste serverul MCP.
 
 const { spawn, spawnSync } = require('child_process');
 
-const SPEC = 'git+https://github.com/FiredMosquito831/ase-moodle-mcp.git';
+const SPEC = 'git+https://github.com/FiredMosquito831/upb-moodle-mcp.git';
 const INSTALL = `pipx install ${SPEC}`;
-const PROBE = "import sys,importlib.util as u;print(int(sys.version_info>=(3,10)),int(u.find_spec('ase_moodle') is not None))";
+const PROBE = "import sys,importlib.util as u;print(int(sys.version_info>=(3,10)),int(u.find_spec('upb_moodle') is not None))";
 
 // Scripturile Python apelate pentru fiecare comanda.
 const SCRIPTS = {
-  cli: 'import sys; from ase_moodle.cli import main; raise SystemExit(main(sys.argv[1:]))',
-  mcp: 'from ase_moodle.mcp_server import main; main()',
+  cli: 'import sys; from upb_moodle.cli import main; raise SystemExit(main(sys.argv[1:]))',
+  mcp: 'from upb_moodle.mcp_server import main; main()',
 };
 
 function fail(message) {
@@ -27,7 +27,7 @@ function candidates() {
   return [['python3', []], ['python', []]];
 }
 
-// Intoarce primul Python 3.10+ gasit, preferand unul care are pachetul ase-moodle.
+// Intoarce primul Python 3.10+ gasit, preferand unul care are pachetul upb-moodle.
 function findPython() {
   let fallback = null;
   for (const [cmd, pre] of candidates()) {
@@ -48,7 +48,7 @@ function launch(kind, args) {
     fail('Nu gasesc Python 3.10 sau mai nou in PATH. Instaleaza-l de pe python.org.');
   }
   if (!py.hasModule) {
-    fail(`Pachetul ase-moodle nu e instalat pentru ${py.cmd}.\nRuleaza:\n  ${INSTALL}`);
+    fail(`Pachetul upb-moodle nu e instalat pentru ${py.cmd}.\nRuleaza:\n  ${INSTALL}`);
   }
   const child = spawn(py.cmd, [...py.pre, '-c', SCRIPTS[kind], ...args], {
     stdio: 'inherit',

@@ -4,7 +4,7 @@ import os
 import unittest
 from unittest import mock
 
-from ase_moodle import actions, quiz
+from upb_moodle import actions, quiz
 
 MULTICHOICE = """
 <div class="que multichoice"><div class="qtext"><p>Care este capitala Romaniei?</p></div>
@@ -82,7 +82,7 @@ class StartTests(unittest.TestCase):
                     return {"attempt": None, "warnings": [{"message": "Acest test nu este disponibil acum."}]}
                 return super().call(function, params)
 
-        from ase_moodle.client import MoodleError
+        from upb_moodle.client import MoodleError
         with self.assertRaises(MoodleError) as ctx:
             quiz.start_attempt(Closed(), 24292, confirm=True)
         self.assertIn("nu este disponibil", str(ctx.exception))

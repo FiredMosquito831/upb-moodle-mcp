@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 'use strict';
 
-// Ruleaza dupa "npm install": instaleaza pachetul Python ase-moodle prin pipx.
+// Ruleaza dupa "npm install": instaleaza pachetul Python upb-moodle prin pipx.
 // Sursa, in ordine: git (daca exista), arhiva de pe GitHub descarcata cu curl,
 // apoi URL-ul arhivei, pe care pip il descarca singur.
 // Nu blocheaza niciodata npm install: iesirea e mereu 0. Daca ceva lipseste,
-// scrie ce trebuie facut, iar dupa ce rezolvi, ruleaza: npm rebuild -g ase-moodle-mcp
+// scrie ce trebuie facut, iar dupa ce rezolvi, ruleaza: npm rebuild -g upb-moodle-mcp
 
 const { spawnSync } = require('child_process');
 const fs = require('fs');
@@ -13,9 +13,9 @@ const os = require('os');
 const path = require('path');
 const { findPython, INSTALL, SPEC } = require('../lib/run');
 
-const ARCHIVE_URL = 'https://github.com/FiredMosquito831/ase-moodle-mcp/archive/refs/heads/main.tar.gz';
+const ARCHIVE_URL = 'https://github.com/FiredMosquito831/upb-moodle-mcp/archive/refs/heads/main.tar.gz';
 
-const log = (message) => process.stderr.write(`[ase-moodle-mcp] ${message}\n`);
+const log = (message) => process.stderr.write(`[upb-moodle-mcp] ${message}\n`);
 
 function finish(message, code = 0) {
   log(message);
@@ -34,15 +34,15 @@ function pipxCommand() {
 }
 
 // De unde instalam pachetul: git, apoi curl, apoi URL-ul direct.
-// ASE_MOODLE_NO_GIT=1 forteaza fallback-ul (folosit la test).
+// UPB_MOODLE_NO_GIT=1 forteaza fallback-ul (folosit la test).
 function sourceSpec() {
-  if (process.env.ASE_MOODLE_NO_GIT !== '1' && available('git')) {
+  if (process.env.UPB_MOODLE_NO_GIT !== '1' && available('git')) {
     return { spec: SPEC, how: 'git' };
   }
   log('git lipseste sau e dezactivat, descarc arhiva de pe GitHub');
   if (available('curl')) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ase-moodle-'));
-    const file = path.join(dir, 'ase-moodle-mcp.tar.gz');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'upb-moodle-'));
+    const file = path.join(dir, 'upb-moodle-mcp.tar.gz');
     const got = spawnSync('curl', ['-fsSL', '-o', file, ARCHIVE_URL], { stdio: 'inherit', windowsHide: true });
     if (got.status === 0) return { spec: file, how: 'curl' };
     log('curl nu a reusit descarcarea, folosesc URL-ul direct');
@@ -52,13 +52,13 @@ function sourceSpec() {
 
 function main() {
   const py = findPython();
-  const forced = process.env.ASE_MOODLE_FORCE_INSTALL === '1';
+  const forced = process.env.UPB_MOODLE_FORCE_INSTALL === '1';
 
   if (py && py.hasModule && !forced) {
-    return finish('pachetul Python ase-moodle e deja instalat. Urmatorul pas: ase-moodle login');
+    return finish('pachetul Python upb-moodle e deja instalat. Urmatorul pas: upb-moodle login');
   }
   if (!py) {
-    return finish('nu gasesc Python 3.10+. Instaleaza-l de pe python.org, apoi ruleaza: npm rebuild -g ase-moodle-mcp');
+    return finish('nu gasesc Python 3.10+. Instaleaza-l de pe python.org, apoi ruleaza: npm rebuild -g upb-moodle-mcp');
   }
 
   let pipx = pipxCommand();
@@ -77,7 +77,7 @@ function main() {
   }
 
   const source = sourceSpec();
-  log(`instalez pachetul Python ase-moodle prin pipx, sursa: ${source.how} (poate dura cateva minute)`);
+  log(`instalez pachetul Python upb-moodle prin pipx, sursa: ${source.how} (poate dura cateva minute)`);
   const install = spawnSync(pipx.cmd, [...pipx.args, 'install', '--force', source.spec], {
     stdio: 'inherit',
     windowsHide: true,
@@ -85,7 +85,7 @@ function main() {
   if (install.status !== 0) {
     return finish(`pipx nu a reusit instalarea. Incearca manual: ${INSTALL}`);
   }
-  return finish('gata. Deschide un terminal nou, apoi ruleaza: ase-moodle login && ase-moodle install');
+  return finish('gata. Deschide un terminal nou, apoi ruleaza: upb-moodle login && upb-moodle install');
 }
 
 main();

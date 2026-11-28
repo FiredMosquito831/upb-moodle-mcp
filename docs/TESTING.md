@@ -17,7 +17,7 @@ La prima rulare pe un calculator nou, `pip install -e .` instalează și depende
 Linux (sau WSL):
 
 ```bash
-python3 -m venv ~/venv-ase && . ~/venv-ase/bin/activate
+python3 -m venv ~/venv-upb && . ~/venv-upb/bin/activate
 pip install -e . pyflakes
 python -m unittest discover -s tests
 python -m pyflakes src tests
@@ -35,7 +35,7 @@ Numărul de teste crește cu versiunile. Rezultatul așteptat: `OK`, fără `FAI
 | `test_auth.py` | decodarea redirectului SSO, extragerea tokenului din pagină, clipboard, comanda de instalare a browserului (cu Python-ul care rulează) |
 | `test_install.py` | instalatorii pe toate platformele, ambele scopuri, în foldere temporare |
 | `test_integration.py` | CLI și client contra serverului fals: teme, ciorne, quiz, descărcare, notificări |
-| `test_release.py` | versiuni coerente, `scripts/release.py` (același verificator ca `--check`: manifeste, `RELEASE_DATE`, copia SKILL.md, pinurile `ase-moodle==` / `--exclude-newer` din fișierele urmărite; scrierea pe o copie temporară), serverul MCP real prin stdio, comanda `update` |
+| `test_release.py` | versiuni coerente, `scripts/release.py` (același verificator ca `--check`: manifeste, `RELEASE_DATE`, copia SKILL.md, pinurile `upb-moodle==` / `--exclude-newer` din fișierele urmărite; scrierea pe o copie temporară), serverul MCP real prin stdio, comanda `update` |
 | `smoke_mcp.py` | nu e test unittest (nu e colectat de `discover`): handshake MCP prin stdio cu orice comandă de server, 28 de unelte. Folosit de `pypi.yml` și local: `python tests/smoke_mcp.py -- <comanda>` |
 | `test_moodle_functions.py` | lista funcțiilor Moodle din `functions.py` acoperă exact apelurile din cod |
 | `test_platform_docs.py` | permisiuni POSIX, folderul implicit, clipboard Linux, documentația |
@@ -57,14 +57,14 @@ python tests\fake_moodle.py --port 8765
 Apoi, în alt terminal:
 
 ```powershell
-$env:ASE_MOODLE_ENV_FILE = ".env.test"
-ase-moodle whoami
-ase-moodle courses --year 3 --sem 1
+$env:UPB_MOODLE_ENV_FILE = ".env.test"
+upb-moodle whoami
+upb-moodle courses --year 1 --sem 1
 ```
 
 `.env.test` (în repo) conține adresa `http://127.0.0.1:8765` și tokenul de test. Nu are valori reale.
 
-**Regulă:** testele nu trebuie să ruleze niciodată contra contului real. `test_integration.py` setează `ASE_MOODLE_URL` pe serverul fals, iar `ASE_MOODLE_ENV_FILE` pe un fișier inexistent, ca să nu fie citit `.env`-ul tău.
+**Regulă:** testele nu trebuie să ruleze niciodată contra contului real. `test_integration.py` setează `UPB_MOODLE_URL` pe serverul fals, iar `UPB_MOODLE_ENV_FILE` pe un fișier inexistent, ca să nu fie citit `.env`-ul tău.
 
 ## CI
 
@@ -74,9 +74,9 @@ ase-moodle courses --year 3 --sem 1
 2. `python -m pyflakes src tests`
 3. `python -m unittest discover -s tests -v`
 
-Statusul e vizibil cu `gh run list --repo FiredMosquito831/ase-moodle-mcp`.
+Statusul e vizibil cu `gh run list --repo FiredMosquito831/upb-moodle-mcp`.
 
-`.github/workflows/pypi.yml` rulează la un tag `vX.Y.Z` (și manual, ca probă fără publicare): `release.py --check --expect`, build, smoke cu wheel-ul și sdist-ul pe **Windows**, **Ubuntu** și **macOS** (`uvx --isolated --from <fișier> ase-moodle-mcp` + `tests/smoke_mcp.py`), apoi TestPyPI și PyPI cu verificarea SHA-256. Detalii în [DEVELOPMENT.md](DEVELOPMENT.md#lansare-release).
+`.github/workflows/pypi.yml` rulează la un tag `vX.Y.Z` (și manual, ca probă fără publicare): `release.py --check --expect`, build, smoke cu wheel-ul și sdist-ul pe **Windows**, **Ubuntu** și **macOS** (`uvx --isolated --from <fișier> upb-moodle-mcp` + `tests/smoke_mcp.py`), apoi TestPyPI și PyPI cu verificarea SHA-256. Detalii în [DEVELOPMENT.md](DEVELOPMENT.md#lansare-release).
 
 ## Verificare live (manuală)
 
@@ -103,6 +103,6 @@ Ce schimbă contul (fă-le doar cu aprobare): trimiteri, răspunsuri pe forum, m
 
 1. `python -m unittest discover -s tests`
 2. `python -m pyflakes src tests`
-3. Dacă ai modificat `src/ase_moodle/data/SKILL.md`: `ase-moodle sync-plugin`
+3. Dacă ai modificat `src/upb_moodle/data/SKILL.md`: `upb-moodle sync-plugin`
 4. Dacă ai modificat comenzile CLI sau uneltele MCP: actualizează `docs/USAGE.md` sau `docs/MCP.md` (testele de documentație pică altfel)
 5. Commit, push, verifică CI

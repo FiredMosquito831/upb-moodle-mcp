@@ -4,7 +4,7 @@ import base64
 import unittest
 from unittest import mock
 
-from ase_moodle import auth
+from upb_moodle import auth
 
 # Valori SINTETICE pentru teste: nu sunt tokenuri reale. Redirectul se construieste in cod, ca sa nu existe secrete in fisier.
 SAMPLE_TOKEN = "0123456789abcdef0123456789abcdef"
@@ -29,7 +29,7 @@ class DecodeTests(unittest.TestCase):
 
     def test_wrong_scheme_is_rejected(self):
         with self.assertRaises(auth.AuthError):
-            auth.decode_launch_url("https://online.ase.ro/token=abc")
+            auth.decode_launch_url("https://curs.upb.ro/2026/token=abc")
 
     def test_payload_without_valid_token_is_rejected(self):
         import base64
@@ -113,7 +113,7 @@ class LoginHintTests(unittest.TestCase):
                 mock.patch.dict(sys.modules, {"playwright.sync_api": sync_api}), \
                 mock.patch.object(auth, "PROFILE_DIR", Path(tmp) / "profile"), \
                 mock.patch.object(auth, "_browser_channel", return_value=None), \
-                mock.patch("ase_moodle.config._restrict"):
+                mock.patch("upb_moodle.config._restrict"):
             with self.assertRaises(auth.AuthError) as caught:
                 auth.login_browser("https://example.invalid", timeout_s=1)
         return str(caught.exception)

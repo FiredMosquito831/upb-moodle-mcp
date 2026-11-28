@@ -1,17 +1,17 @@
 {
-  "name": "ase-moodle-marketplace",
+  "name": "upb-moodle-marketplace",
   "owner": {
     "name": "FiredMosquito831"
   },
   "metadata": {
-    "description": "Plugin marketplace for BL@ASE Moodle (online.ase.ro) access from Claude Code and other agents",
+    "description": "Plugin marketplace for POLITEHNICA București Moodle (curs.upb.ro/2026) access from Claude Code and other agents",
     "version": "0.2.4"
   },
   "plugins": [
     {
-      "name": "ase-moodle",
-      "description": "Access to BL@ASE Moodle: courses, materials, assignments, forums, grades, quizzes, notifications, deadlines",
-      "source": "./plugins/ase-moodle",
+      "name": "upb-moodle",
+      "description": "Access to POLITEHNICA București Moodle: courses, materials, assignments, forums, grades, quizzes, notifications, deadlines",
+      "source": "./plugins/upb-moodle",
       "strict": false
     }
   ]

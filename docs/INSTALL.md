@@ -8,80 +8,80 @@
 | `git` | da | da | da |
 | `pipx` | `python -m pip install --user pipx` | `python3 -m pip install --user pipx` | la fel |
 | Node.js 18+ și npm | doar pentru varianta npm | doar pentru varianta npm | doar pentru varianta npm |
-| Browser pentru login | Edge sau Chrome instalat (detectat automat) | Chromium (comanda afișată de `ase-moodle login`), sau `--method manual` | Chromium (netestat) |
+| Browser pentru login | Edge sau Chrome instalat (detectat automat) | Chromium (comanda afișată de `upb-moodle login`), sau `--method manual` | Chromium (netestat) |
 | Clipboard pentru `--method manual` | PowerShell (inclus) | `xclip`, `xsel` sau `wl-paste` | `pbpaste` (inclus) |
 | Credential Manager | Windows Credential Manager (inclus) | Secret Service (GNOME Keyring, KWallet), altfel fișier `chmod 600` | Keychain (netestat) |
 | CLI-urile pe care vrei să le configurezi | `claude`, `codex`, `opencode`, `agy` | la fel | la fel |
 
-Nu ai nevoie de toate CLI-urile. `ase-moodle install claude` funcționează și dacă ai doar Claude Code.
+Nu ai nevoie de toate CLI-urile. `upb-moodle install claude` funcționează și dacă ai doar Claude Code.
 
-Alege una dintre variantele 1 și 2. Rezultatul e același: pachetul Python `ase-moodle`, cu comenzile `ase-moodle` și `ase-moodle-mcp` în PATH.
+Alege una dintre variantele 1 și 2. Rezultatul e același: pachetul Python `upb-moodle`, cu comenzile `upb-moodle` și `upb-moodle-mcp` în PATH.
 
 ## Varianta 1: pipx (recomandată)
 
 Pipx instalează aplicațiile Python în medii izolate și le pune în `PATH`. Îl instalezi o singură dată.
 
 ```bash
-pipx install git+https://github.com/FiredMosquito831/ase-moodle-mcp.git
-ase-moodle login
-ase-moodle install
-ase-moodle doctor
+pipx install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git
+upb-moodle login
+upb-moodle install
+upb-moodle doctor
 ```
 
 | Comandă | Ce face |
 |---|---|
-| `pipx install git+…` | instalează `ase-moodle` și serverul MCP, izolat de restul Python-ului |
-| `ase-moodle login` | deschide browserul; te loghezi cu Google o singură dată, iar tokenul se salvează în Credential Manager |
-| `ase-moodle install` | adaugă pluginul în toate CLI-urile găsite: Claude Code, Codex, opencode, Antigravity |
-| `ase-moodle doctor` | verifică instalarea și arată ce lipsește |
+| `pipx install git+…` | instalează `upb-moodle` și serverul MCP, izolat de restul Python-ului |
+| `upb-moodle login` | deschide browserul; te loghezi cu UPB Login o singură dată, iar tokenul se salvează în Credential Manager |
+| `upb-moodle install` | adaugă pluginul în toate CLI-urile găsite: Claude Code, Codex, opencode, Antigravity |
+| `upb-moodle doctor` | verifică instalarea și arată ce lipsește |
 
-`ase-moodle install` pune pluginul global, pentru tot calculatorul. Pentru folderul curent, folosește `ase-moodle install --scope project` (vezi [Instalare pe proiect](#instalare-pe-proiect)).
+`upb-moodle install` pune pluginul global, pentru tot calculatorul. Pentru folderul curent, folosește `upb-moodle install --scope project` (vezi [Instalare pe proiect](#instalare-pe-proiect)).
 
 ## Varianta 2: npm
 
-Pachetul npm `ase-moodle-mcp` e un launcher. Codul e în pachetul Python, pe care îl instalează scriptul de instalare, prin pipx. Ai nevoie de Node.js 18+ și de Python 3.10+. Git e recomandat, nu obligatoriu.
+Pachetul npm `upb-moodle-mcp` e un launcher. Codul e în pachetul Python, pe care îl instalează scriptul de instalare, prin pipx. Ai nevoie de Node.js 18+ și de Python 3.10+. Git e recomandat, nu obligatoriu.
 
 ```bash
-npm install -g ase-moodle-mcp
-ase-moodle login
-ase-moodle install
-ase-moodle doctor
+npm install -g upb-moodle-mcp
+upb-moodle login
+upb-moodle install
+upb-moodle doctor
 ```
 
 Scriptul de instalare (`postinstall`) face, în ordine:
 
-1. Dacă modulul `ase_moodle` există deja în Python, nu face nimic.
+1. Dacă modulul `upb_moodle` există deja în Python, nu face nimic.
 2. Altfel, instalează pipx cu `pip --user`, dacă lipsește, și rulează `pipx ensurepath`.
 3. Instalează pachetul Python prin pipx, din prima sursă disponibilă: `git` (dacă e în PATH), apoi arhiva de pe GitHub descărcată cu `curl`, apoi arhiva direct, pe care pip o descarcă singur.
 
 Scriptul nu oprește niciodată `npm install`. Dacă un pas eșuează, afișează ce trebuie făcut. După ce rezolvi cauza, reia cu:
 
 ```bash
-npm rebuild -g ase-moodle-mcp
+npm rebuild -g upb-moodle-mcp
 ```
 
 Instalarea durează câteva minute, iar npm nu afișează mesajele scriptului până la final. Ca să vezi progresul:
 
 ```bash
-npm install -g --foreground-scripts ase-moodle-mcp
+npm install -g --foreground-scripts upb-moodle-mcp
 ```
 
 **Fără instalare globală.** După ce ai npm, poți rula orice comandă direct:
 
 ```bash
-npx ase-moodle-mcp auth-status
-npx ase-moodle-mcp courses --year 3 --sem 1
+npx upb-moodle-mcp auth-status
+npx upb-moodle-mcp courses --faculty ETTI --year 1 --sem 1
 ```
 
-`npx ase-moodle-mcp` trimite argumentele către CLI, la fel ca `ase-moodle`. La prima rulare instalează și pachetul Python, cum face `npm install`. Pentru clienții MCP folosește instalarea globală, ca să existe o comandă fixă `ase-moodle-mcp` în PATH. Detalii despre cele două binare: [MCP.md](MCP.md).
+`npx upb-moodle-mcp` trimite argumentele către CLI, la fel ca `upb-moodle`. La prima rulare instalează și pachetul Python, cum face `npm install`. Pentru clienții MCP folosește instalarea globală, ca să existe o comandă fixă `upb-moodle-mcp` în PATH. Detalii despre cele două binare: [MCP.md](MCP.md).
 
 ## Varianta 3: script automat
 
 Scripturile din repo fac tot din clonă: instalează pachetul, instalează Chromium (doar Linux și macOS), te loghează, configurează CLI-urile și rulează `doctor`.
 
 ```bash
-git clone https://github.com/FiredMosquito831/ase-moodle-mcp.git
-cd ase-moodle-mcp
+git clone https://github.com/FiredMosquito831/upb-moodle-mcp.git
+cd upb-moodle-mcp
 ```
 
 **Windows (PowerShell):**
@@ -107,15 +107,15 @@ Variabile: `TARGETS="claude codex"`, `SCOPE=project`, `SKIP_LOGIN=1`, `SKIP_BROW
 Pentru dezvoltare, unde vrei ca modificările din cod să fie active imediat:
 
 ```bash
-git clone https://github.com/FiredMosquito831/ase-moodle-mcp.git
-cd ase-moodle-mcp
+git clone https://github.com/FiredMosquito831/upb-moodle-mcp.git
+cd upb-moodle-mcp
 python -m pip install -e .            # pachetul, editabil
-ase-moodle login                      # token (browser sau manual)
-ase-moodle install                    # toate CLI-urile, global
-ase-moodle doctor                     # verificare
+upb-moodle login                      # token (browser sau manual)
+upb-moodle install                    # toate CLI-urile, global
+upb-moodle doctor                     # verificare
 ```
 
-Pe Linux, înainte de `login` (metoda browser), instalează Chromium cu același Python cu care ai instalat pachetul (comanda exactă o afișează și `ase-moodle login`, dacă browserul lipsește):
+Pe Linux, înainte de `login` (metoda browser), instalează Chromium cu același Python cu care ai instalat pachetul (comanda exactă o afișează și `upb-moodle login`, dacă browserul lipsește):
 
 ```bash
 python -m playwright install chromium
@@ -128,9 +128,9 @@ Pe Linux, pentru `--method manual`, ai nevoie de un utilitar de clipboard (`xcli
 Fără pipx, în Python-ul tău global sau într-un venv:
 
 ```bash
-python -m pip install git+https://github.com/FiredMosquito831/ase-moodle-mcp.git
-ase-moodle login
-ase-moodle install
+python -m pip install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git
+upb-moodle login
+upb-moodle install
 ```
 
 ## Instalare pe proiect
@@ -139,7 +139,7 @@ Dacă vrei ca serverul să fie disponibil doar într-un folder:
 
 ```powershell
 cd D:\Projecte\mai-ales-acest-folder
-ase-moodle install claude codex opencode --scope project
+upb-moodle install claude codex opencode --scope project
 ```
 
 Folderul curent e folosit fiindcă nu ai dat `--project-dir`. Antigravity rămâne global. Detalii: [PLATFORMS.md](PLATFORMS.md).
@@ -149,8 +149,8 @@ Folderul curent e folosit fiindcă nu ai dat `--project-dir`. Antigravity rămâ
 ### Cu pipx
 
 ```bash
-pipx install --force git+https://github.com/FiredMosquito831/ase-moodle-mcp.git
-ase-moodle update
+pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git
+upb-moodle update
 ```
 
 `pipx upgrade` nu aduce codul nou din GitHub, deci folosește `--force`.
@@ -158,36 +158,36 @@ ase-moodle update
 ### Cu npm
 
 ```bash
-npm install -g ase-moodle-mcp@latest
-pipx install --force git+https://github.com/FiredMosquito831/ase-moodle-mcp.git
-ase-moodle update
+npm install -g upb-moodle-mcp@latest
+pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git
+upb-moodle update
 ```
 
-Scriptul npm nu actualizează pachetul Python dacă există deja, așa că îl actualizezi separat, cu aceeași metodă ca la instalare. Dacă l-ai instalat cu pip: `python -m pip install --upgrade git+https://github.com/FiredMosquito831/ase-moodle-mcp.git`.
+Scriptul npm nu actualizează pachetul Python dacă există deja, așa că îl actualizezi separat, cu aceeași metodă ca la instalare. Dacă l-ai instalat cu pip: `python -m pip install --upgrade git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`.
 
-Repornește Claude Code după `update`. Dacă actualizarea cere să închizi procese, închide clienții MCP (`ase-moodle doctor` îi numără) și rulează din nou.
+Repornește Claude Code după `update`. Dacă actualizarea cere să închizi procese, închide clienții MCP (`upb-moodle doctor` îi numără) și rulează din nou.
 
 ## Dezinstalare
 
-Pachetul are mai multe părți, instalate separat. Rulează întâi pașii care folosesc `ase-moodle`, apoi șterge pachetul.
+Pachetul are mai multe părți, instalate separat. Rulează întâi pașii care folosesc `upb-moodle`, apoi șterge pachetul.
 
 ```bash
-ase-moodle uninstall                  # scoate pluginul din toate CLI-urile, ambele scopuri
-ase-moodle logout --forget-browser    # șterge tokenul și sesiunea Google din browser
-npm uninstall -g ase-moodle-mcp       # doar dacă ai instalat cu npm: scoate launcherul
-pipx uninstall ase-moodle             # pachetul Python, dacă l-ai instalat cu pipx
+upb-moodle uninstall                  # scoate pluginul din toate CLI-urile, ambele scopuri
+upb-moodle logout --forget-browser    # șterge tokenul și sesiunea UPB din browser
+npm uninstall -g upb-moodle-mcp       # doar dacă ai instalat cu npm: scoate launcherul
+pipx uninstall upb-moodle             # pachetul Python, dacă l-ai instalat cu pipx
 ```
 
-Dacă ai instalat pachetul Python cu pip, în loc de `pipx uninstall` rulează `python -m pip uninstall ase-moodle`.
+Dacă ai instalat pachetul Python cu pip, în loc de `pipx uninstall` rulează `python -m pip uninstall upb-moodle`.
 
-`npm uninstall` nu șterge pachetul Python. Pluginul din proiecte e scris în folderul unde l-ai instalat. Pentru fiecare astfel de folder, rulează `ase-moodle uninstall --project-dir <folder>`.
+`npm uninstall` nu șterge pachetul Python. Pluginul din proiecte e scris în folderul unde l-ai instalat. Pentru fiecare astfel de folder, rulează `upb-moodle uninstall --project-dir <folder>`.
 
 ## Verificare după instalare
 
 ```bash
-ase-moodle auth-status                # ești logat?
-ase-moodle courses --year 3 --sem 1   # citire reală
-ase-moodle doctor                     # starea platformelor
+upb-moodle auth-status                # ești logat?
+upb-moodle courses --year 1 --sem 1   # citire reală
+upb-moodle doctor                     # starea platformelor
 ```
 
 Teste offline (din clona repo-ului): `python -m unittest discover -s tests`.

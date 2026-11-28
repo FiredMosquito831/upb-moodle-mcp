@@ -3,10 +3,10 @@
 
 Utilizare:
     python tests/smoke_mcp.py [--tools 28] [--timeout 180] -- <comanda...>
-    python tests/smoke_mcp.py -- uvx --isolated --from dist/ase_moodle-0.2.4-py3-none-any.whl ase-moodle-mcp
+    python tests/smoke_mcp.py -- uvx --isolated --from dist/upb_moodle-0.2.4-py3-none-any.whl upb-moodle-mcp
 
 Trimite `initialize` imediat (ca un client real), apoi `notifications/initialized` si `tools/list`.
-Nu apeleaza nicio unealta. Serverul primeste ASE_MOODLE_URL=http://127.0.0.1:9 (nimic nu asculta acolo),
+Nu apeleaza nicio unealta. Serverul primeste UPB_MOODLE_URL=http://127.0.0.1:9 (nimic nu asculta acolo),
 un fisier .env inexistent, keyring-ul nul si un home temporar, ca sa nu poata citi tokenul real.
 
 Nu este un test unittest (numele nu incepe cu test_): `unittest discover` nu il colecteaza.
@@ -40,11 +40,11 @@ class SmokeTimeout(SmokeError):
 
 def server_env(home: Path) -> dict[str, str]:
     env = dict(os.environ)
-    for name in ("ASE_MOODLE_TOKEN", "ASE_MOODLE_DOWNLOADS"):
+    for name in ("UPB_MOODLE_TOKEN", "UPB_MOODLE_DOWNLOADS"):
         env.pop(name, None)
     env.update({
-        "ASE_MOODLE_URL": DEAD_MOODLE,
-        "ASE_MOODLE_ENV_FILE": str(home / "nu-exista.env"),
+        "UPB_MOODLE_URL": DEAD_MOODLE,
+        "UPB_MOODLE_ENV_FILE": str(home / "nu-exista.env"),
         "PYTHON_KEYRING_BACKEND": "keyring.backends.null.Keyring",
         "HOME": str(home),
         "USERPROFILE": str(home),
@@ -108,7 +108,7 @@ def _stop(proc: subprocess.Popen) -> int | None:
 
 
 def smoke(command: list[str], timeout: float) -> dict:
-    with tempfile.TemporaryDirectory(prefix="ase-moodle-smoke-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="upb-moodle-smoke-") as tmp:
         home = Path(tmp)
         start = time.monotonic()
         deadline = start + timeout
@@ -121,7 +121,7 @@ def smoke(command: list[str], timeout: float) -> dict:
                 "params": {
                     "protocolVersion": PROTOCOL_VERSION,
                     "capabilities": {},
-                    "clientInfo": {"name": "ase-moodle-smoke", "version": "1"},
+                    "clientInfo": {"name": "upb-moodle-smoke", "version": "1"},
                 },
             })
             init = _wait_for(lines, 1, deadline)

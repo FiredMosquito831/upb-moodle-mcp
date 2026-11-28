@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sursa unica a versiunii: scrie sau verifica fiecare copie a versiunii si a datei de release.
 
-Sursele de adevar sunt `version` din pyproject.toml si `RELEASE_DATE` din src/ase_moodle/__init__.py.
-Restul locurilor (manifeste, copii, pinuri `ase-moodle==` si `--exclude-newer` din fisierele urmarite)
+Sursele de adevar sunt `version` din pyproject.toml si `RELEASE_DATE` din src/upb_moodle/__init__.py.
+Restul locurilor (manifeste, copii, pinuri `upb-moodle==` si `--exclude-newer` din fisierele urmarite)
 se scriu de aici si se verifica de aici (si din tests/test_release.py).
 
 Utilizare (din radacina repo-ului):
@@ -33,8 +33,8 @@ VERSION_RE = re.compile(r"\d+\.\d+\.\d+")
 DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}T00:00:00Z")
 
-# Pinurile din fisierele urmarite. Un placeholder (`ase-moodle==X.Y.Z`, `--exclude-newer <data>`) nu se potriveste.
-PIN_RE = re.compile(r"ase-moodle==(\d[0-9A-Za-z.+!-]*)")
+# Pinurile din fisierele urmarite. Un placeholder (`upb-moodle==X.Y.Z`, `--exclude-newer <data>`) nu se potriveste.
+PIN_RE = re.compile(r"upb-moodle==(\d[0-9A-Za-z.+!-]*)")
 EXCLUDE_NEWER_RE = re.compile(r"--exclude-newer(?![\w-])(?:=|\s+)[\"']?(\d{4}-\d{2}-\d{2}[^\s\"'`)\],;]*)")
 
 # Fisiere care contin pinuri de exemplu sau tiparele insele; nu se scaneaza.
@@ -122,19 +122,20 @@ def locations() -> list:
     """Fiecare copie a versiunii sau a datei. Primele doua sunt sursele de adevar."""
     return [
         TextField("pyproject.toml", r'^version = "(?P<value>[^"]+)"$', "version", "[project].version"),
-        TextField("src/ase_moodle/__init__.py", r'^RELEASE_DATE = "(?P<value>[^"]+)"$', "date", "RELEASE_DATE"),
-        TextField("src/ase_moodle/__init__.py", r'^__version__ = "(?P<value>[^"]+)"$', "version", "__version__"),
-        JsonField("plugins/ase-moodle/.claude-plugin/plugin.json", ("version",), "version", "plugin Claude"),
-        JsonField("plugins/ase-moodle/.codex-plugin/plugin.json", ("version",), "version", "plugin Codex"),
-        JsonField("plugins/ase-moodle/plugin.json", ("version",), "version", "plugin Antigravity"),
+        TextField("src/upb_moodle/__init__.py", r'^RELEASE_DATE = "(?P<value>[^"]+)"$', "date", "RELEASE_DATE"),
+        TextField("src/upb_moodle/__init__.py", r'^__version__ = "(?P<value>[^"]+)"$', "version", "__version__"),
+        JsonField("plugins/upb-moodle/.claude-plugin/plugin.json", ("version",), "version", "plugin Claude"),
+        JsonField("plugins/upb-moodle/.codex-plugin/plugin.json", ("version",), "version", "plugin Codex"),
+        JsonField("plugins/upb-moodle/plugin.json", ("version",), "version", "plugin Antigravity"),
         JsonField(".claude-plugin/marketplace.json", ("metadata", "version"), "version", "marketplace"),
+        JsonField("npm/package.json", ("version",), "version", "pachet npm"),
     ]
 
 
 def copies() -> list[tuple[str, str]]:
     """(sursa, copie): copia trebuie sa fie identica octet cu octet."""
     return [
-        ("src/ase_moodle/data/SKILL.md", "plugins/ase-moodle/skills/ase-moodle/SKILL.md"),
+        ("src/upb_moodle/data/SKILL.md", "plugins/upb-moodle/skills/upb-moodle/SKILL.md"),
     ]
 
 
@@ -175,7 +176,7 @@ def _line(text: str, offset: int) -> int:
 
 
 def scan_pins(root: Path, version: str, date: str) -> list[str]:
-    """Fiecare `ase-moodle==<v>` si `--exclude-newer <d>` dintr-un fisier urmarit trebuie sa fie cel curent."""
+    """Fiecare `upb-moodle==<v>` si `--exclude-newer <d>` dintr-un fisier urmarit trebuie sa fie cel curent."""
     problems = []
     for name in scanned_files(root):
         try:
@@ -184,7 +185,7 @@ def scan_pins(root: Path, version: str, date: str) -> list[str]:
             continue
         for match in PIN_RE.finditer(text):
             if match.group(1) != version:
-                problems.append(f"{name}:{_line(text, match.start())}: ase-moodle=={match.group(1)} (astept ase-moodle=={version})")
+                problems.append(f"{name}:{_line(text, match.start())}: upb-moodle=={match.group(1)} (astept upb-moodle=={version})")
         for match in EXCLUDE_NEWER_RE.finditer(text):
             if match.group(1) != date:
                 problems.append(f"{name}:{_line(text, match.start())}: --exclude-newer {match.group(1)} (astept {date})")
@@ -201,12 +202,12 @@ def check(root: Path = ROOT, expect: str | None = None) -> list[str]:
     if not VERSION_RE.fullmatch(version):
         problems.append(f"pyproject.toml: versiunea {version!r} nu are forma X.Y.Z")
     if not DATE_RE.fullmatch(date):
-        problems.append(f"src/ase_moodle/__init__.py: RELEASE_DATE {date!r} nu are forma YYYY-MM-DDT00:00:00Z")
+        problems.append(f"src/upb_moodle/__init__.py: RELEASE_DATE {date!r} nu are forma YYYY-MM-DDT00:00:00Z")
     else:
         try:
             _dt.datetime.strptime(date, DATE_FORMAT)
         except ValueError:
-            problems.append(f"src/ase_moodle/__init__.py: RELEASE_DATE {date!r} nu este o data valida")
+            problems.append(f"src/upb_moodle/__init__.py: RELEASE_DATE {date!r} nu este o data valida")
     if expect is not None and expect != version:
         problems.append(f"tagul cere versiunea {expect}, dar pyproject.toml are {version}")
     for field in locations()[2:]:
@@ -236,7 +237,7 @@ def _replace_pins(root: Path, version: str, date: str) -> list[str]:
             text = read_text(path)
         except UnicodeDecodeError:
             continue
-        new = PIN_RE.sub(lambda m: "ase-moodle==" + version, text)
+        new = PIN_RE.sub(lambda m: "upb-moodle==" + version, text)
         new = EXCLUDE_NEWER_RE.sub(lambda m: m.group(0)[: m.start(1) - m.start(0)] + date, new)
         if new != text:
             write_text(path, new)

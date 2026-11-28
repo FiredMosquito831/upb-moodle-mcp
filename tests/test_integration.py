@@ -12,9 +12,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from ase_moodle import actions, activities, auth, cli, materials, quiz
-from ase_moodle.client import MoodleClient, MoodleError
-from ase_moodle.courses import fetch_courses
+from upb_moodle import actions, activities, auth, cli, materials, quiz
+from upb_moodle.client import MoodleClient, MoodleError
+from upb_moodle.courses import fetch_courses
 from fake_moodle import TOKEN, FakeMoodle
 
 
@@ -31,10 +31,10 @@ class IntegrationBase(unittest.TestCase):
         cls.fake = FakeMoodle().__enter__()
         cls.tmp = tempfile.TemporaryDirectory()
         cls.env = mock.patch.dict(os.environ, {
-            "ASE_MOODLE_URL": cls.fake.url,
-            "ASE_MOODLE_TOKEN": TOKEN,
-            "ASE_MOODLE_ENV_FILE": str(Path(cls.tmp.name) / "nu-exista.env"),
-            "ASE_MOODLE_DOWNLOADS": str(Path(cls.tmp.name) / "downloads"),
+            "UPB_MOODLE_URL": cls.fake.url,
+            "UPB_MOODLE_TOKEN": TOKEN,
+            "UPB_MOODLE_ENV_FILE": str(Path(cls.tmp.name) / "nu-exista.env"),
+            "UPB_MOODLE_DOWNLOADS": str(Path(cls.tmp.name) / "downloads"),
         })
         cls.env.start()
         cls.client = MoodleClient(cls.fake.url, TOKEN)
@@ -60,11 +60,14 @@ class CliReadTests(IntegrationBase):
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out)["fullname"], "Student Test")
 
-    def test_courses_filter_infers_missing_year_from_same_subject(self):
-        code, out, _ = run_cli("courses", "--year", "3", "--sem", "1")
+    def test_courses_filter_by_year_semester_and_faculty(self):
+        code, out, _ = run_cli("courses", "--year", "2", "--sem", "1")
         self.assertEqual(code, 0)
         ids = sorted(c["id"] for c in json.loads(out))
         self.assertEqual(ids, [101, 102])
+        code, out, _ = run_cli("courses", "--faculty", "ETTI", "--series", "B")
+        self.assertEqual(code, 0)
+        self.assertEqual(sorted(c["id"] for c in json.loads(out)), [101, 102])
 
     def test_assignments_and_deadlines(self):
         code, out, _ = run_cli("assignments")
@@ -103,7 +106,7 @@ class CliReadTests(IntegrationBase):
 
 
 class ForumDiscussionsFallbackTests(IntegrationBase):
-    """Moodle 4.5 a scos mod_forum_get_forum_discussions_paginated; folosim mod_forum_get_forum_discussions."""
+    """Moodle 5.3 (curs.upb.ro/2026) are doar mod_forum_get_forum_discussions; rezerva veche a fost scoasa."""
 
     NEW = "mod_forum_get_forum_discussions"
     OLD = "mod_forum_get_forum_discussions_paginated"
@@ -122,11 +125,14 @@ class ForumDiscussionsFallbackTests(IntegrationBase):
         self.assertEqual(json.loads(out)[0]["discussion_id"], 501)
         self.assertEqual(client.missing_functions, set())
 
-    def test_fallback_to_paginated_when_new_function_missing_gives_same_output(self):
-        new_out, _ = self._discussions({self.OLD})
-        old_out, client = self._discussions({self.NEW})
-        self.assertEqual(old_out, new_out)
-        self.assertEqual(client.missing_functions, {self.NEW})  # pagina urmatoare nu mai incearca functia noua
+    def test_missing_new_function_is_reported(self):
+        # Fara rezerva: daca functia noua lipseste, eroarea Moodle ajunge la utilizator.
+        self.fake.state.missing_functions = {self.NEW}
+        client = MoodleClient(self.fake.url, TOKEN)
+        self.addCleanup(client.close)
+        with self.assertRaises(MoodleError) as caught:
+            activities.forum_discussions(client, 401)
+        self.assertTrue(caught.exception.missing_function)
 
     def test_other_error_is_not_swallowed(self):
         client = MoodleClient(self.fake.url, TOKEN)
@@ -244,7 +250,7 @@ class DownloadTests(IntegrationBase):
         courses = [c for c in fetch_courses(self.client) if c.id == 101]
         root = Path(self.tmp.name) / "deep"
         materials.download_materials(self.client, courses, root, deep=True)
-        folder = next(root.glob("Materie Test - CURS"))
+        folder = next(root.glob("Materie Test (B)"))
         self.assertTrue((folder / "teme.md").exists())
         self.assertTrue((folder / "quizuri.md").exists())
         self.assertTrue((folder / "note.md").exists())

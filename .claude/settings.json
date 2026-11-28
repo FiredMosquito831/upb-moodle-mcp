@@ -1,12 +1,12 @@
 {
   "enabledPlugins": {
-    "ase-moodle@ase-moodle-marketplace": true
+    "upb-moodle@upb-moodle-marketplace": true
   },
   "extraKnownMarketplaces": {
-    "ase-moodle-marketplace": {
+    "upb-moodle-marketplace": {
       "source": {
         "source": "github",
-        "repo": "FiredMosquito831/ase-moodle-mcp"
+        "repo": "FiredMosquito831/upb-moodle-mcp"
       }
     }
   }

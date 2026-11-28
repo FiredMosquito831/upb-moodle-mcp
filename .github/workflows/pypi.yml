@@ -1,6 +1,6 @@
 name: pypi
 
-# Publica pachetul Python ase-moodle pe TestPyPI, apoi pe PyPI, la un tag vX.Y.Z.
+# Publica pachetul Python upb-moodle pe TestPyPI, apoi pe PyPI, la un tag vX.Y.Z.
 # Trusted publishing (OIDC): fara token stocat in GitHub.
 #
 # Ordinea: build -> smoke (Windows, Ubuntu, macOS) -> TestPyPI -> verificare SHA-256
@@ -8,7 +8,7 @@ name: pypi
 # workflow_dispatch = proba: doar build + smoke, nu publica nimic.
 #
 # Setare (o singura data, vezi docs/DEVELOPMENT.md): pending publisher pe test.pypi.org (environment
-# "testpypi") si pe pypi.org (environment "pypi"), pentru FiredMosquito831/ase-moodle-mcp, workflow pypi.yml;
+# "testpypi") si pe pypi.org (environment "pypi"), pentru FiredMosquito831/upb-moodle-mcp, workflow pypi.yml;
 # in GitHub, environment-urile "testpypi" si "pypi" (pypi: required reviewer + regula de tag v*).
 #
 # Important: tagul si publicarea vin inainte de push pe main. Marketplace-ul citeste main, iar un plugin
@@ -64,14 +64,14 @@ jobs:
         run: |
           set -euo pipefail
           test "$(ls dist | wc -l)" -eq 2
-          test -f "dist/ase_moodle-${VERSION}-py3-none-any.whl"
-          test -f "dist/ase_moodle-${VERSION}.tar.gz"
-          unzip -l "dist/ase_moodle-${VERSION}-py3-none-any.whl" > wheel.txt
-          grep -q ' ase_moodle/data/SKILL.md$' wheel.txt
-          grep -q ' ase_moodle/mcp_server.py$' wheel.txt
-          grep -q " ase_moodle-${VERSION}.dist-info/entry_points.txt$" wheel.txt
-          tar -tzf "dist/ase_moodle-${VERSION}.tar.gz" > sdist.txt
-          grep -q "^ase_moodle-${VERSION}/src/ase_moodle/data/SKILL.md$" sdist.txt
+          test -f "dist/upb_moodle-${VERSION}-py3-none-any.whl"
+          test -f "dist/upb_moodle-${VERSION}.tar.gz"
+          unzip -l "dist/upb_moodle-${VERSION}-py3-none-any.whl" > wheel.txt
+          grep -q ' upb_moodle/data/SKILL.md$' wheel.txt
+          grep -q ' upb_moodle/mcp_server.py$' wheel.txt
+          grep -q " upb_moodle-${VERSION}.dist-info/entry_points.txt$" wheel.txt
+          tar -tzf "dist/upb_moodle-${VERSION}.tar.gz" > sdist.txt
+          grep -q "^upb_moodle-${VERSION}/src/upb_moodle/data/SKILL.md$" sdist.txt
 
       - name: SHA-256
         run: |
@@ -126,7 +126,7 @@ jobs:
             name=$(basename "$f")
             echo "::group::$name"
             UV_CACHE_DIR="$RUNNER_TEMP/uv-cache-$name" \
-              python tests/smoke_mcp.py --timeout 300 -- uvx --isolated --from "$WORKSPACE/$f" ase-moodle-mcp
+              python tests/smoke_mcp.py --timeout 300 -- uvx --isolated --from "$WORKSPACE/$f" upb-moodle-mcp
             echo "::endgroup::"
           done
 
@@ -136,7 +136,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/project/ase-moodle/${{ needs.build.outputs.version }}/
+      url: https://test.pypi.org/project/upb-moodle/${{ needs.build.outputs.version }}/
     permissions:
       id-token: write
     steps:
@@ -167,7 +167,7 @@ jobs:
         # Acelasi script ca la pypi-verify (tine-le identice).
         run: |
           set -euo pipefail
-          url="$INDEX/pypi/ase-moodle/$VERSION/json"
+          url="$INDEX/pypi/upb-moodle/$VERSION/json"
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             if curl -fsS "$url" -o release.json && [ "$(jq '.urls | length' release.json | tr -d '\r')" -ge 2 ]; then
               break
@@ -197,15 +197,15 @@ jobs:
               exit 1
             fi
           done
-          cache_control=$(curl -sSI "$INDEX/simple/ase-moodle/" | tr -d '\r' | grep -i '^cache-control:' || true)
-          echo "$INDEX/simple/ase-moodle/ -> ${cache_control:-fara Cache-Control}" | tee -a "$GITHUB_STEP_SUMMARY"
+          cache_control=$(curl -sSI "$INDEX/simple/upb-moodle/" | tr -d '\r' | grep -i '^cache-control:' || true)
+          echo "$INDEX/simple/upb-moodle/ -> ${cache_control:-fara Cache-Control}" | tee -a "$GITHUB_STEP_SUMMARY"
 
   pypi:
     needs: [build, testpypi-verify]
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/ase-moodle/${{ needs.build.outputs.version }}/
+      url: https://pypi.org/project/upb-moodle/${{ needs.build.outputs.version }}/
     permissions:
       id-token: write
     steps:
@@ -252,7 +252,7 @@ jobs:
         # Acelasi script ca la testpypi-verify (tine-le identice).
         run: |
           set -euo pipefail
-          url="$INDEX/pypi/ase-moodle/$VERSION/json"
+          url="$INDEX/pypi/upb-moodle/$VERSION/json"
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             if curl -fsS "$url" -o release.json && [ "$(jq '.urls | length' release.json | tr -d '\r')" -ge 2 ]; then
               break
@@ -282,8 +282,8 @@ jobs:
               exit 1
             fi
           done
-          cache_control=$(curl -sSI "$INDEX/simple/ase-moodle/" | tr -d '\r' | grep -i '^cache-control:' || true)
-          echo "$INDEX/simple/ase-moodle/ -> ${cache_control:-fara Cache-Control}" | tee -a "$GITHUB_STEP_SUMMARY"
+          cache_control=$(curl -sSI "$INDEX/simple/upb-moodle/" | tr -d '\r' | grep -i '^cache-control:' || true)
+          echo "$INDEX/simple/upb-moodle/ -> ${cache_control:-fara Cache-Control}" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Exact ce face un utilizator: serverul de pe PyPI, cu un cache uv gol (proba de dupa upload).
       - name: Serverul de pe PyPI porneste (28 unelte)
@@ -293,11 +293,11 @@ jobs:
           set -euo pipefail
           for attempt in 1 2 3 4 5; do
             if UV_CACHE_DIR="$RUNNER_TEMP/uv-cache-pypi-$attempt" \
-                python tests/smoke_mcp.py --timeout 300 -- uvx --isolated --from "ase-moodle==$VERSION" ase-moodle-mcp; then
+                python tests/smoke_mcp.py --timeout 300 -- uvx --isolated --from "upb-moodle==$VERSION" upb-moodle-mcp; then
               exit 0
             fi
             echo "incercarea $attempt a esuat (indexul poate intarzia), astept 30 s"
             sleep 30
           done
-          echo "::error::ase-moodle==$VERSION de pe PyPI nu a pornit dupa 5 incercari"
+          echo "::error::upb-moodle==$VERSION de pe PyPI nu a pornit dupa 5 incercari"
           exit 1

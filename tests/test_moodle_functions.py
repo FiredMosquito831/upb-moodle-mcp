@@ -1,13 +1,13 @@
-"""Contract: lista din ase_moodle/functions.py contine exact functiile Moodle folosite in cod (fara retea)."""
+"""Contract: lista din upb_moodle/functions.py contine exact functiile Moodle folosite in cod (fara retea)."""
 
 import re
 import unittest
 from pathlib import Path
 
-import ase_moodle
-from ase_moodle.functions import OPTIONAL_FUNCTIONS, REQUIRED_FUNCTIONS, missing_functions
+import upb_moodle
+from upb_moodle.functions import OPTIONAL_FUNCTIONS, REQUIRED_FUNCTIONS, missing_functions
 
-SRC = Path(ase_moodle.__file__).resolve().parent
+SRC = Path(upb_moodle.__file__).resolve().parent
 # Literal de tip sir care incepe cu un prefix de componenta Moodle: core_, mod_, tool_, gradereport_, message_...
 NAME = re.compile(
     r"""["']((?:core|mod|tool|gradereport|message|block|report|enrol|local|auth|qbank|qtype|theme|editor|filter)_[a-z0-9_]*[a-z0-9])["']"""
@@ -29,11 +29,11 @@ class MoodleFunctionListTests(unittest.TestCase):
     def test_every_referenced_function_is_listed(self):
         listed = set(REQUIRED_FUNCTIONS) | set(OPTIONAL_FUNCTIONS)
         missing = {name: where for name, where in referenced_functions().items() if name not in listed}
-        self.assertEqual(missing, {}, "adauga functiile in src/ase_moodle/functions.py")
+        self.assertEqual(missing, {}, "adauga functiile in src/upb_moodle/functions.py")
 
     def test_every_listed_function_is_still_used(self):
         unused = (set(REQUIRED_FUNCTIONS) | set(OPTIONAL_FUNCTIONS)) - set(referenced_functions())
-        self.assertEqual(unused, set(), "scoate din src/ase_moodle/functions.py functiile nefolosite")
+        self.assertEqual(unused, set(), "scoate din src/upb_moodle/functions.py functiile nefolosite")
 
     def test_lists_have_no_duplicates_and_do_not_overlap(self):
         self.assertEqual(len(REQUIRED_FUNCTIONS), len(set(REQUIRED_FUNCTIONS)))
@@ -43,7 +43,7 @@ class MoodleFunctionListTests(unittest.TestCase):
     def test_scanner_finds_known_calls(self):
         found = referenced_functions()
         self.assertIn("mod_forum_get_forum_discussions", found)
-        self.assertIn("mod_chat_get_chats_by_courses", found)
+        self.assertIn("mod_feedbackadm_get_feedbackadms_by_courses", found)
         self.assertIn("core_webservice_get_site_info", found)
 
     def test_missing_functions_splits_required_and_optional(self):

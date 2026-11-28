@@ -1,12 +1,12 @@
 {
-  "name": "ase-moodle-mcp",
-  "version": "0.2.2",
-  "description": "MCP server and CLI for Moodle BL@ASE (online.ase.ro): courses, assignments, forums, grades, quizzes and deadlines for Claude Code, Codex, opencode and Antigravity.",
+  "name": "upb-moodle-mcp",
+  "version": "0.2.4",
+  "description": "MCP server and CLI for Moodle POLITEHNICA București (curs.upb.ro/2026): courses, materials, assignments, forums, grades, quizzes, notifications and deadlines for Claude Code, Codex, opencode and Antigravity.",
   "keywords": [
     "moodle",
-    "bl-ase",
-    "ase",
-    "online-ase",
+    "politehnica",
+    "upb",
+    "curs-upb",
     "mcp",
     "model-context-protocol",
     "claude-code",
@@ -18,21 +18,28 @@
     "student-tools"
   ],
   "license": "Apache-2.0",
-  "author": "FiredMosquito831 (https://github.com/FiredMosquito831)",
-  "homepage": "https://ase-moodle-mcp.danubelabs.net/",
+  "author": {
+    "name": "FiredMosquito831",
+    "url": "https://github.com/FiredMosquito831"
+  },
+  "homepage": "https://upb-moodle-mcp.danubelabs.net/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/FiredMosquito831/ase-moodle-mcp.git"
+    "url": "git+https://github.com/FiredMosquito831/upb-moodle-mcp.git",
+    "directory": "npm"
   },
   "bugs": {
-    "url": "https://github.com/FiredMosquito831/ase-moodle-mcp/issues"
+    "url": "https://github.com/FiredMosquito831/upb-moodle-mcp/issues"
   },
+  "type": "commonjs",
   "bin": {
-    "ase-moodle": "bin/ase-moodle.js",
-    "ase-moodle-mcp": "bin/ase-moodle-mcp.js"
+    "upb-moodle": "bin/upb-moodle.js",
+    "upb-moodle-mcp": "bin/upb-moodle-mcp.js"
   },
   "scripts": {
-    "postinstall": "node scripts/postinstall.js"
+    "postinstall": "node scripts/postinstall.js",
+    "check": "node --check bin/upb-moodle.js && node --check bin/upb-moodle-mcp.js && node --check lib/run.js && node --check scripts/postinstall.js",
+    "pack:dry": "npm pack --dry-run"
   },
   "files": [
     "bin/",

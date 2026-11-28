@@ -25,12 +25,15 @@ DAY = 86400
 STUDENT = {"userid": 1, "fullname": "Student Test", "username": "student.test", "sitename": "Moodle Test", "release": "4.1 (fake)"}
 
 COURSES = [
-    {"id": 101, "shortname": "Materie-CURS Sem1 (2026-2027)", "fullname": "Materie Test, Tip-CURS, Sem-1, Zi (2026-2027)",
-     "categoryname": "Licenta", "summary": "<p>Program Test / Anul 3 - 2026-2027</p>", "startdate": 1, "enddate": 2},
-    {"id": 102, "shortname": "Materie-SEMINAR Sem1 (2026-2027)", "fullname": "Materie Test, Tip-SEMINAR, Sem-1, Zi (2026-2027)",
-     "categoryname": "Licenta", "summary": "", "startdate": 1, "enddate": 2},
-    {"id": 103, "shortname": "Alta-CURS Sem2 (2025-2026)", "fullname": "Alta Materie, Tip-CURS, Sem-2, Zi (2025-2026)",
-     "categoryname": "Licenta", "summary": "<p>Program Test / Anul 2 - 2025-2026</p>", "startdate": 1, "enddate": 2},
+    {"id": 101, "shortname": "04-ETTI-L-IETTI-A2-S1-MT-B",
+     "fullname": "04-ETTI-L-A2-S1: Materie Test (Seria B - 2026)",
+     "categoryname": "Seria B", "summary": "", "startdate": 1790542800, "enddate": 1802556000},
+    {"id": 102, "shortname": "04-ETTI-L-IETTI-A2-S1-MT2-B",
+     "fullname": "04-ETTI-L-A2-S1: Materie Test 2 (Seria B - 2026)",
+     "categoryname": "Seria B", "summary": "", "startdate": 1790542800, "enddate": 1802556000},
+    {"id": 103, "shortname": "03-AC-L-IA-A1-S2-AM-C",
+     "fullname": "03-AC-L-A1-S2: Alta Materie (Seria C - 2025)",
+     "categoryname": "Seria C", "summary": "", "startdate": 1761800400, "enddate": 1772402400},
 ]
 
 FORUM_ID, DISCUSSION_ID, POST_ID = 401, 501, 601
@@ -278,7 +281,7 @@ class FakeMoodle:
 
     def _fn_core_calendar_get_action_events_by_timesort(self, p):
         return {"events": [{"name": "Tema cu ciorne", "modulename": "assign", "timesort": _now() + 5 * DAY,
-                            "course": {"shortname": "Materie-CURS"}, "url": "https://example.invalid/assign/201",
+                            "course": {"shortname": "04-ETTI-L-IETTI-A2-S1-MT-B"}, "url": "https://example.invalid/assign/201",
                             "overdue": False}], "firstid": 0, "lastid": 0}
 
     def _fn_mod_quiz_get_quizzes_by_courses(self, p):

@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from ase_moodle import config
+from upb_moodle import config
 
 TOKEN_A = "0123456789abcdef0123456789abcdef"
 TOKEN_B = "fedcba9876543210fedcba9876543210"
@@ -45,9 +45,9 @@ class ConfigTests(unittest.TestCase):
             p.start()
         self.env = mock.patch.dict(os.environ, {}, clear=False)
         self.env.start()
-        for key in ("ASE_MOODLE_TOKEN", "ASE_MOODLE_URL", "ASE_MOODLE_ENV_FILE", "ASE_MOODLE_DOWNLOADS"):
+        for key in ("UPB_MOODLE_TOKEN", "UPB_MOODLE_URL", "UPB_MOODLE_ENV_FILE", "UPB_MOODLE_DOWNLOADS"):
             os.environ.pop(key, None)
-        os.environ["ASE_MOODLE_ENV_FILE"] = str(self.dir / "nu-exista.env")
+        os.environ["UPB_MOODLE_ENV_FILE"] = str(self.dir / "nu-exista.env")
 
     def tearDown(self):
         self.env.stop()
@@ -56,7 +56,7 @@ class ConfigTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_environment_beats_everything(self):
-        os.environ["ASE_MOODLE_TOKEN"] = TOKEN_A
+        os.environ["UPB_MOODLE_TOKEN"] = TOKEN_A
         self.keyring.set_password(config.KEYRING_SERVICE, config.DEFAULT_BASE_URL, TOKEN_B)
         settings = config.load_settings()
         self.assertEqual((settings.token, settings.source), (TOKEN_A, "env"))
@@ -64,10 +64,10 @@ class ConfigTests(unittest.TestCase):
     def test_dotenv_file_is_read_and_parsed(self):
         env_file = self.dir / "local.env"
         env_file.write_text(
-            "# comentariu\n\nASE_MOODLE_TOKEN='%s'\nASE_MOODLE_URL=\"https://example.invalid/\"\n" % TOKEN_A,
+            "# comentariu\n\nUPB_MOODLE_TOKEN='%s'\nUPB_MOODLE_URL=\"https://example.invalid/\"\n" % TOKEN_A,
             encoding="utf-8",
         )
-        os.environ["ASE_MOODLE_ENV_FILE"] = str(env_file)
+        os.environ["UPB_MOODLE_ENV_FILE"] = str(env_file)
         settings = config.load_settings()
         self.assertEqual(settings.token, TOKEN_A)
         self.assertEqual(settings.base_url, "https://example.invalid")
@@ -107,7 +107,7 @@ class ConfigTests(unittest.TestCase):
     def test_missing_token_gives_actionable_message(self):
         with self.assertRaises(config.SettingsError) as ctx:
             config.load_settings()
-        self.assertIn("ase-moodle login", str(ctx.exception))
+        self.assertIn("upb-moodle login", str(ctx.exception))
 
     def test_dotenv_parser_ignores_garbage_lines(self):
         env_file = self.dir / "x.env"

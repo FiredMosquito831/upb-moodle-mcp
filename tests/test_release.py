@@ -14,7 +14,7 @@ from unittest import mock
 from fake_moodle import TOKEN, FakeMoodle
 from test_harnesses import Recorder, make_env
 
-from ase_moodle import install
+from upb_moodle import install
 
 REPO = Path(__file__).resolve().parents[1]
 SRC = REPO / "src"
@@ -23,13 +23,14 @@ SRC = REPO / "src"
 class VersionTests(unittest.TestCase):
     def test_all_versions_match(self):
         pyproject = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
-        init = re.search(r'__version__ = "([^"]+)"', (SRC / "ase_moodle" / "__init__.py").read_text(encoding="utf-8")).group(1)
+        init = re.search(r'__version__ = "([^"]+)"', (SRC / "upb_moodle" / "__init__.py").read_text(encoding="utf-8")).group(1)
         manifests = {
-            "plugin claude": json.loads((REPO / "plugins/ase-moodle/.claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"],
-            "plugin codex": json.loads((REPO / "plugins/ase-moodle/.codex-plugin/plugin.json").read_text(encoding="utf-8"))["version"],
-            "plugin antigravity": json.loads((REPO / "plugins/ase-moodle/plugin.json").read_text(encoding="utf-8"))["version"],
+            "plugin claude": json.loads((REPO / "plugins/upb-moodle/.claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"],
+            "plugin codex": json.loads((REPO / "plugins/upb-moodle/.codex-plugin/plugin.json").read_text(encoding="utf-8"))["version"],
+            "plugin antigravity": json.loads((REPO / "plugins/upb-moodle/plugin.json").read_text(encoding="utf-8"))["version"],
             "marketplace": json.loads((REPO / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["metadata"]["version"],
         }
+        manifests["pachet npm"] = json.loads((REPO / "npm/package.json").read_text(encoding="utf-8"))["version"]
         mismatched = {k: v for k, v in manifests.items() if v != pyproject}
         self.assertEqual(init, pyproject)
         self.assertEqual(mismatched, {}, f"versiunile nu coincid cu pyproject ({pyproject})")
@@ -44,7 +45,7 @@ def load_release_script():
     """scripts/release.py nu e un pachet: il incarc dupa cale."""
     import importlib.util
 
-    spec = importlib.util.spec_from_file_location("ase_moodle_release_script", REPO / "scripts" / "release.py")
+    spec = importlib.util.spec_from_file_location("upb_moodle_release_script", REPO / "scripts" / "release.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module  # dataclasses cauta modulul in sys.modules
     spec.loader.exec_module(module)
@@ -56,13 +57,14 @@ class ReleaseScriptTests(unittest.TestCase):
 
     FILES = [
         "pyproject.toml",
-        "src/ase_moodle/__init__.py",
-        "src/ase_moodle/data/SKILL.md",
-        "plugins/ase-moodle/.claude-plugin/plugin.json",
-        "plugins/ase-moodle/.codex-plugin/plugin.json",
-        "plugins/ase-moodle/plugin.json",
-        "plugins/ase-moodle/skills/ase-moodle/SKILL.md",
+        "src/upb_moodle/__init__.py",
+        "src/upb_moodle/data/SKILL.md",
+        "plugins/upb-moodle/.claude-plugin/plugin.json",
+        "plugins/upb-moodle/.codex-plugin/plugin.json",
+        "plugins/upb-moodle/plugin.json",
+        "plugins/upb-moodle/skills/upb-moodle/SKILL.md",
         ".claude-plugin/marketplace.json",
+        "npm/package.json",
         "README.md",
     ]
 
@@ -96,28 +98,28 @@ class ReleaseScriptTests(unittest.TestCase):
         self.assertEqual(self.release.check(self.root), [])
 
     def test_manifest_version_mismatch_names_the_file(self):
-        self.edit("plugins/ase-moodle/.codex-plugin/plugin.json", f'"version": "{self.version}"', '"version": "9.9.9"')
-        self.assertReported("plugins/ase-moodle/.codex-plugin/plugin.json")
+        self.edit("plugins/upb-moodle/.codex-plugin/plugin.json", f'"version": "{self.version}"', '"version": "9.9.9"')
+        self.assertReported("plugins/upb-moodle/.codex-plugin/plugin.json")
 
     def test_release_date_format(self):
-        self.edit("src/ase_moodle/__init__.py", f'RELEASE_DATE = "{self.date}"', 'RELEASE_DATE = "2026-10-30"')
-        self.assertReported("src/ase_moodle/__init__.py")
+        self.edit("src/upb_moodle/__init__.py", f'RELEASE_DATE = "{self.date}"', 'RELEASE_DATE = "2026-10-30"')
+        self.assertReported("src/upb_moodle/__init__.py")
 
     def test_skill_copy_must_be_identical(self):
-        self.edit("plugins/ase-moodle/skills/ase-moodle/SKILL.md", "\n", "\r\n")
-        self.assertReported("plugins/ase-moodle/skills/ase-moodle/SKILL.md")
+        self.edit("plugins/upb-moodle/skills/upb-moodle/SKILL.md", "\n", "\r\n")
+        self.assertReported("plugins/upb-moodle/skills/upb-moodle/SKILL.md")
 
     def test_wrong_pin_in_a_doc(self):
         (self.root / "docs" / "X.md").write_bytes(
-            f"uvx --from ase-moodle==0.0.1 --exclude-newer {self.date} ase-moodle-mcp\n".encode())
+            f"uvx --from upb-moodle==0.0.1 --exclude-newer {self.date} upb-moodle-mcp\n".encode())
         problems = self.release.check(self.root)
         self.assertEqual([p.split(":")[0] for p in problems], ["docs/X.md"])
-        (self.root / "docs" / "X.md").write_bytes(b"uvx --exclude-newer 2020-01-01T00:00:00Z --from ase-moodle==X.Y.Z\n")
+        (self.root / "docs" / "X.md").write_bytes(b"uvx --exclude-newer 2020-01-01T00:00:00Z --from upb-moodle==X.Y.Z\n")
         self.assertReported("docs/X.md")
 
     def test_placeholders_are_not_pins(self):
         (self.root / "docs" / "X.md").write_bytes(
-            b"uvx --from ase-moodle==X.Y.Z --exclude-newer <data> --exclude-newer-package ase-moodle=false\n")
+            b"uvx --from upb-moodle==X.Y.Z --exclude-newer <data> --exclude-newer-package upb-moodle=false\n")
         self.assertEqual(self.release.check(self.root), [])
 
     def test_expect_must_equal_the_version(self):
@@ -126,14 +128,14 @@ class ReleaseScriptTests(unittest.TestCase):
 
     def test_apply_writes_every_location_and_keeps_lf(self):
         (self.root / "docs" / "X.md").write_bytes(
-            f"a\nuvx --from ase-moodle=={self.version} --exclude-newer {self.date} ase-moodle-mcp\n".encode())
-        self.edit("plugins/ase-moodle/skills/ase-moodle/SKILL.md", "\n", "\n\n")
+            f"a\nuvx --from upb-moodle=={self.version} --exclude-newer {self.date} upb-moodle-mcp\n".encode())
+        self.edit("plugins/upb-moodle/skills/upb-moodle/SKILL.md", "\n", "\n\n")
         changed = self.release.apply(self.root, "7.8.9", "2031-02-03T00:00:00Z")
         self.assertEqual(self.release.check(self.root), [])
         self.assertEqual(self.release.sources(self.root), ("7.8.9", "2031-02-03T00:00:00Z"))
         self.assertIn("docs/X.md", changed)
         self.assertEqual((self.root / "docs" / "X.md").read_bytes(),
-                         b"a\nuvx --from ase-moodle==7.8.9 --exclude-newer 2031-02-03T00:00:00Z ase-moodle-mcp\n")
+                         b"a\nuvx --from upb-moodle==7.8.9 --exclude-newer 2031-02-03T00:00:00Z upb-moodle-mcp\n")
         for name in self.FILES:
             self.assertNotIn(b"\r\n", (self.root / name).read_bytes(), name)
         marketplace = json.loads((self.root / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
@@ -147,12 +149,12 @@ class ReleaseScriptTests(unittest.TestCase):
 
 
 class EntryPointTests(unittest.TestCase):
-    """ase-moodle-mcp fara argumente porneste serverul; cu argumente ruleaza CLI-ul."""
+    """upb-moodle-mcp fara argumente porneste serverul; cu argumente ruleaza CLI-ul."""
 
     def test_arguments_run_the_cli(self):
-        from ase_moodle import mcp_server
+        from upb_moodle import mcp_server
 
-        with mock.patch("ase_moodle.cli.main", return_value=0) as cli_main, \
+        with mock.patch("upb_moodle.cli.main", return_value=0) as cli_main, \
                 mock.patch.object(mcp_server.mcp, "run") as run:
             with self.assertRaises(SystemExit) as stop:
                 mcp_server.main(["auth-status"])
@@ -161,11 +163,11 @@ class EntryPointTests(unittest.TestCase):
         self.assertEqual(stop.exception.code, 0)
 
     def test_no_arguments_start_the_mcp_server(self):
-        from ase_moodle import mcp_server
+        from upb_moodle import mcp_server
 
-        with mock.patch("ase_moodle.cli.main") as cli_main, \
+        with mock.patch("upb_moodle.cli.main") as cli_main, \
                 mock.patch.object(mcp_server.mcp, "run") as run, \
-                mock.patch.object(sys, "argv", ["ase-moodle-mcp"]):
+                mock.patch.object(sys, "argv", ["upb-moodle-mcp"]):
             mcp_server.main()
         run.assert_called_once()
         cli_main.assert_not_called()
@@ -177,10 +179,10 @@ class UpdateTests(unittest.TestCase):
             run = Recorder()
             install.update(["claude", "codex"], make_env(Path(tmp), run=run, source=str(REPO)))
         joined = [" ".join(c) for c in run.commands]
-        self.assertTrue(any("claude plugin marketplace update ase-moodle-marketplace" in c for c in joined))
-        self.assertTrue(any(c.startswith("claude plugin update ase-moodle@ase-moodle-marketplace") for c in joined))
-        self.assertTrue(any("codex plugin marketplace upgrade ase-moodle-marketplace" in c for c in joined))
-        self.assertTrue(any(c.startswith("codex plugin add ase-moodle@ase-moodle-marketplace") for c in joined))
+        self.assertTrue(any("claude plugin marketplace update upb-moodle-marketplace" in c for c in joined))
+        self.assertTrue(any(c.startswith("claude plugin update upb-moodle@upb-moodle-marketplace") for c in joined))
+        self.assertTrue(any("codex plugin marketplace upgrade upb-moodle-marketplace" in c for c in joined))
+        self.assertTrue(any(c.startswith("codex plugin add upb-moodle@upb-moodle-marketplace") for c in joined))
 
     def test_update_rejects_unknown_target(self):
         with self.assertRaises(ValueError):
@@ -198,15 +200,15 @@ class McpStdioTests(unittest.TestCase):
             env = dict(os.environ)
             env.update({
                 "PYTHONPATH": str(SRC),
-                "ASE_MOODLE_URL": fake.url,
-                "ASE_MOODLE_TOKEN": TOKEN,
-                "ASE_MOODLE_ENV_FILE": str(REPO / "nu-exista.env"),
+                "UPB_MOODLE_URL": fake.url,
+                "UPB_MOODLE_TOKEN": TOKEN,
+                "UPB_MOODLE_ENV_FILE": str(REPO / "nu-exista.env"),
             })
-            work = Path(tempfile.gettempdir()) / "ase-moodle-mcp-test.txt"
+            work = Path(tempfile.gettempdir()) / "upb-moodle-mcp-test.txt"
             work.write_text("test", encoding="utf-8")
 
             async def scenario():
-                params = StdioServerParameters(command=sys.executable, args=["-m", "ase_moodle.mcp_server"], env=env)
+                params = StdioServerParameters(command=sys.executable, args=["-m", "upb_moodle.mcp_server"], env=env)
                 async with stdio_client(params) as (read, write):
                     async with ClientSession(read, write) as session:
                         await session.initialize()
@@ -218,7 +220,7 @@ class McpStdioTests(unittest.TestCase):
                             "submit_assignment_file",
                             {"assign_id": 202, "file_path": str(work), "confirm": True},
                         )
-                        listing = await session.call_tool("list_courses", {"study_year": 3, "semester": 1})
+                        listing = await session.call_tool("list_courses", {"study_year": 2, "semester": 1})
                         return tools, prompts, resources, who, blocked, listing
 
             tools, prompts, resources, who, blocked, listing = asyncio.run(scenario())

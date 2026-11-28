@@ -1,26 +1,26 @@
 # Depanare
 
-Pornește mereu de la `ase-moodle doctor` și `ase-moodle auth-status`. Ele spun ce e instalat, ce token există și unde se află.
+Pornește mereu de la `upb-moodle doctor` și `upb-moodle auth-status`. Ele spun ce e instalat, ce token există și unde se află.
 
 ## Autentificare
 
 ### „Lipsește tokenul”
 
-Nu ai rulat `ase-moodle login`, sau tokenul a fost șters.
+Nu ai rulat `upb-moodle login`, sau tokenul a fost șters.
 
 ```powershell
-ase-moodle login
+upb-moodle login
 ```
 
 ### Login-ul din browser expiră (`Nu am primit tokenul în timpul limitei`)
 
-- Fereastra s-a deschis, dar nu te-ai logat (sau n-ai ajuns pe pagina cu tokenul). Rulează din nou și loghează-te cu Google.
-- Crește timpul: `ase-moodle login --timeout 600`.
-- Încearcă metoda manuală: `ase-moodle login --method manual`.
+- Fereastra s-a deschis, dar nu te-ai logat (sau n-ai ajuns pe pagina cu tokenul). Rulează din nou și loghează-te cu UPB Login (utilizator, parolă și codul unic).
+- Crește timpul: `upb-moodle login --timeout 600`.
+- Dacă ai deja un token, folosește `upb-moodle login --token-stdin` (metoda manuală are nevoie de un token obținut de tine, vezi mai jos).
 
 ### „Browserul pentru login nu e instalat”
 
-Pe Linux (și pe macOS) Playwright are nevoie de Chromium. Mesajul de eroare conține comanda exactă, cu Python-ul mediului în care rulează `ase-moodle` (pipx, uv, venv sau Python-ul global), de forma:
+Pe Linux (și pe macOS) Playwright are nevoie de Chromium. Mesajul de eroare conține comanda exactă, cu Python-ul mediului în care rulează `upb-moodle` (pipx, uv, venv sau Python-ul global), de forma:
 
 ```bash
 /cale/catre/mediu/bin/python -m playwright install chromium
@@ -28,51 +28,51 @@ Pe Linux (și pe macOS) Playwright are nevoie de Chromium. Mesajul de eroare con
 
 Rulează comanda din mesaj, nu un `python` oarecare din PATH: alt Python poate avea altă versiune de Playwright și instalează altă revizie de Chromium.
 
-Sau folosește `--method manual`.
+### Browserul se deschide, dar UPB refuză login-ul
 
-### Browserul se deschide, dar Google refuză login-ul
-
-Unele conturi Google cer verificare suplimentară. Termin-o în fereastră. Dacă Google afișează „browserul nu e sigur”, folosește `--method manual`: tokenul îl copiezi din browserul tău obișnuit.
+- Verifică utilizatorul și parola pe `login.upb.ro`. Codul unic expiră repede: dacă fereastra a stat mult deschisă, rulează din nou `upb-moodle login`.
+- Dacă ai mai multe conturi UPB (student, master, doctorat), folosește contul care are cursurile în Moodle.
+- Dacă Keycloak cere o metodă de verificare pe care nu o ai la îndemână, autentifică-te întâi în browserul tău obișnuit pe `curs.upb.ro/2026`, apoi rulează din nou comanda.
 
 ### Metoda manual nu găsește tokenul
 
+- Pagina **Chei de securitate nu afișează tokenul mobil** pe Moodle 5.3 (doar cheia RSS), deci nu ai ce copia de acolo. Folosește metoda browser sau `--token-stdin` cu un token obținut de la administratorul platformei.
 - Pe Linux, instalează `xclip`, `xsel` sau `wl-paste`. Fără ele, clipboard-ul nu se citește.
 - Verifică că ai copiat exact șirul de 32 de caractere (fără spații).
-- Pentru test, `ase-moodle login --token-stdin` acceptă tokenul direct.
 
 ### `auth-status` spune că tokenul nu merge
 
 Tokenul a fost resetat în Moodle sau a expirat. Obține unul nou:
 
 ```powershell
-ase-moodle login
+upb-moodle login
 ```
 
 ### Credential Manager nu e disponibil (Linux)
 
-`doctor` arată `token source: file`. Tokenul e în `~/.ase-moodle/config.json`, cu `chmod 600`. Dacă vrei Secret Service, instalează GNOME Keyring sau KWallet și rulează din nou `ase-moodle login`.
+`doctor` arată `token source: file`. Tokenul e în `~/.upb-moodle/config.json`, cu `chmod 600`. Dacă vrei Secret Service, instalează GNOME Keyring sau KWallet și rulează din nou `upb-moodle login`.
 
 ## Instalare
 
 ### `doctor` arată `error` pentru o platformă
 
-- `nu apare în lista`: pluginul nu e instalat. Rulează `ase-moodle install <platforma>`.
+- `nu apare în lista`: pluginul nu e instalat. Rulează `upb-moodle install <platforma>`.
 - `<cli> nu este în PATH`: CLI-ul nu e instalat sau nu e în PATH. Instalează-l sau sari peste el (`install` îl marchează `skipped`).
 
-### `ase-moodle-mcp` nu e în PATH
+### `upb-moodle-mcp` nu e în PATH
 
 Pachetul nu e instalat, sau directorul executabilelor pipx nu e în PATH.
 
 ```bash
-pipx install --force git+https://github.com/FiredMosquito831/ase-moodle-mcp.git
+pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git
 pipx ensurepath          # apoi deschide un terminal nou
 ```
 
 Dacă ai instalat cu `pip` într-un venv, activează venv-ul înainte de comandă.
 
-### `pipx install` eșuează pe Windows cu „Access denied” pe `ase-moodle-mcp.exe`
+### `pipx install` eșuează pe Windows cu „Access denied” pe `upb-moodle-mcp.exe`
 
-Un client MCP rulează și blochează executabilul. Închide Claude Code, Codex, opencode sau Antigravity (sau doar procesele `ase-moodle-mcp`), apoi rulează din nou. `doctor` le numără.
+Un client MCP rulează și blochează executabilul. Închide Claude Code, Codex, opencode sau Antigravity (sau doar procesele `upb-moodle-mcp`), apoi rulează din nou. `doctor` le numără.
 
 ### Claude Code nu vede update-ul
 
@@ -83,16 +83,16 @@ Repornește Claude Code. Pluginul se încarcă la pornire.
 Verifică în ordine:
 
 1. **Repornește Claude Code în folderul proiectului.** O sesiune deschisă înainte de o schimbare de scop păstrează lista veche de servere.
-2. **În sesiune, rulează `/mcp`.** Ar trebui să apară `plugin:ase-moodle:ase-moodle` cu statusul conectat.
-3. **Verifică din terminal:** `ase-moodle claude doctor --project-dir <folderul-proiectului>`. Pentru scopul de proiect ar trebui să vezi `plugin (project)` cu `ok` și `mcp server` cu `conectat`.
-4. **Verifică fișierul:** `.claude/settings.json` din folder trebuie să conțină `ase-moodle@ase-moodle-marketplace` în `enabledPlugins`.
+2. **În sesiune, rulează `/mcp`.** Ar trebui să apară `plugin:upb-moodle:upb-moodle` cu statusul conectat.
+3. **Verifică din terminal:** `upb-moodle claude doctor --project-dir <folderul-proiectului>`. Pentru scopul de proiect ar trebui să vezi `plugin (project)` cu `ok` și `mcp server` cu `conectat`.
+4. **Verifică fișierul:** `.claude/settings.json` din folder trebuie să conțină `upb-moodle@upb-moodle-marketplace` în `enabledPlugins`.
 5. **Dacă Claude Code cere aprobarea marketplace-ului sau a folderului,** acceptă. Fără asta, pluginul de proiect e ignorat.
 
-Dacă tot nu apare după asta, `ase-moodle claude install --scope project` rescrie configurarea. Operația e idempotentă.
+Dacă tot nu apare după asta, `upb-moodle claude install --scope project` rescrie configurarea. Operația e idempotentă.
 
 ### Codex nu încarcă serverul pentru proiect
 
-Codex cere să marchezi folderul ca proiect de încredere. Deschide folderul și acceptă cererea. Verifică și că fișierul `.codex/config.toml` există și conține `[mcp_servers.ase-moodle]`.
+Codex cere să marchezi folderul ca proiect de încredere. Deschide folderul și acceptă cererea. Verifică și că fișierul `.codex/config.toml` există și conține `[mcp_servers.upb-moodle]`.
 
 ### `opencode.json` nu e JSON valid
 
@@ -102,27 +102,27 @@ Instalatorul se oprește și nu-l modifică. Corectează fișierul (virgule, ghi
 
 Așa e: Antigravity nu are instalare pe proiect. Rămâne global. Vezi [PLATFORMS.md](PLATFORMS.md).
 
-### Două servere `ase-moodle` apar în client
+### Două servere `upb-moodle` apar în client
 
-Instalare veche (globală) și instalare de proiect. Rulează `ase-moodle install <platforma> --scope <scopul-dorit>`: scopul celălalt se curăță automat.
+Instalare veche (globală) și instalare de proiect. Rulează `upb-moodle install <platforma> --scope <scopul-dorit>`: scopul celălalt se curăță automat.
 
 ## npm și npx
 
-### `npm install` s-a terminat, dar `ase-moodle login` spune că lipsește pachetul Python
+### `npm install` s-a terminat, dar `upb-moodle login` spune că lipsește pachetul Python
 
-Scriptul de instalare n-a reușit (pipx, git sau rețea). Rulează `npm install -g --foreground-scripts ase-moodle-mcp` ca să vezi mesajul de eroare, rezolvă cauza, apoi reia cu `npm rebuild -g ase-moodle-mcp`. Dacă tot nu merge, instalează direct: `pipx install git+https://github.com/FiredMosquito831/ase-moodle-mcp.git`.
+Scriptul de instalare n-a reușit (pipx, git sau rețea). Rulează `npm install -g --foreground-scripts upb-moodle-mcp` ca să vezi mesajul de eroare, rezolvă cauza, apoi reia cu `npm rebuild -g upb-moodle-mcp`. Dacă tot nu merge, instalează direct: `pipx install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`.
 
 ### `npm install` pare blocat câteva minute
 
-Normal la prima instalare: scriptul descarcă și instalează pachetul Python, iar npm nu afișează mesajele lui până la final. Pentru progres: `npm install -g --foreground-scripts ase-moodle-mcp`.
+Normal la prima instalare: scriptul descarcă și instalează pachetul Python, iar npm nu afișează mesajele lui până la final. Pentru progres: `npm install -g --foreground-scripts upb-moodle-mcp`.
 
-### `ase-moodle` nu e recunoscut după `npm install -g`
+### `upb-moodle` nu e recunoscut după `npm install -g`
 
 Deschide un terminal nou, ca să se încarce PATH-ul. Dacă tot nu merge, verifică directorul global npm: `npm prefix -g` (pe Windows) sau `npm prefix -g`/`bin` (Linux, macOS) trebuie să fie în PATH.
 
-### `ase-moodle-mcp login` nu afișează nimic și pare blocat
+### `upb-moodle-mcp login` nu afișează nimic și pare blocat
 
-Pachetul Python e mai vechi de 0.2.1. Versiunile vechi ignoră argumentele și pornesc serverul MCP, care așteaptă intrare. Apasă Ctrl+C și actualizează pachetul Python: `pipx install --force git+https://github.com/FiredMosquito831/ase-moodle-mcp.git` (sau `python -m pip install --upgrade git+…`). Apoi `ase-moodle-mcp login` face același lucru ca `ase-moodle login`.
+Pachetul Python e mai vechi de 0.2.1. Versiunile vechi ignoră argumentele și pornesc serverul MCP, care așteaptă intrare. Apasă Ctrl+C și actualizează pachetul Python: `pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git` (sau `python -m pip install --upgrade git+…`). Apoi `upb-moodle-mcp login` face același lucru ca `upb-moodle login`.
 
 ### `npm update` nu a actualizat pachetul Python
 
@@ -145,7 +145,7 @@ Vezi [SAFETY.md](SAFETY.md).
 
 ### `Tema N nu apare printre cursurile tale`
 
-ID-ul nu e al tău, sau nu e din cursurile la care ești înscris. Verifică cu `ase-moodle assignments`.
+ID-ul nu e al tău, sau nu e din cursurile la care ești înscris. Verifică cu `upb-moodle assignments`.
 
 ### Quiz: `Campuri necunoscute`
 
@@ -167,6 +167,14 @@ Quizul e închis, sau ai atins limita de încercări. Mesajul Moodle explică.
 
 Link-ul a expirat sau nu ai acces. Mesajul e în `_rezumat.json`.
 
+### Activitățile VPL apar în `index.md`, dar nu se descarcă
+
+Normal: `mod_vpl` (Virtual Programming Lab, folosit la laboratoare) nu are funcții Web Service. Pachetul le listează în structura cursului, dar nu le poate deschide, citi sau trimite. Intră pe site pentru ele.
+
+### `optionale lipsa: ...` pentru un modul care apare în curs
+
+Unele module (de exemplu VPL) nu au deloc funcții Web Service, deci nu apar nici în listă. Nu e o eroare.
+
 ## Linux
 
 ### Testele eșuează
@@ -186,17 +194,17 @@ sudo apt install wl-clipboard # Wayland
 
 ### `doctor` arată `functii Moodle` cu `warning`
 
-- `obligatorii lipsa: ...`: site-ul (de obicei după o actualizare Moodle) nu mai are funcțiile listate. Uneltele care le folosesc vor da eroare. Actualizează pachetul (`ase-moodle update`); dacă tot lipsesc, deschide un issue cu linia din `doctor`.
-- `optionale lipsa: ...` singur nu e o problemă: pachetul are o rezervă sau sare acel tip de material la descărcare.
-- `nu s-a putut verifica site-ul`: site-ul nu răspunde sau tokenul nu merge. Verifică `ase-moodle auth-status`.
+- `obligatorii lipsa: ...`: site-ul (de obicei după o actualizare Moodle) nu mai are funcțiile listate. Uneltele care le folosesc vor da eroare. Actualizează pachetul (`upb-moodle update`); dacă tot lipsesc, deschide un issue cu linia din `doctor`.
+- `optionale lipsa: ...` singur nu e o problemă: pachetul sare peste acel tip de material la descărcare.
+- `nu s-a putut verifica site-ul`: site-ul nu răspunde sau tokenul nu merge. Verifică `upb-moodle auth-status`.
 
 ### `doctor` raportează metadatele pachetului rupte
 
 Rulează `python -m pip install -e .` după ce închizi procesele MCP. Metadatele se repară.
 
-### Comanda `ase-moodle` nu există
+### Comanda `upb-moodle` nu există
 
-Pachetul nu e instalat în Python-ul din PATH. Folosește `python -m ase_moodle.cli ...` sau instalează din nou.
+Pachetul nu e instalat în Python-ul din PATH. Folosește `python -m upb_moodle.cli ...` sau instalează din nou.
 
 ### Unde sunt log-urile
 
@@ -204,4 +212,4 @@ Pachetul nu scrie fișiere de log. Erorile apar pe stderr (CLI) sau în răspuns
 
 ## Când ceva nu e clar
 
-Rulează `ase-moodle doctor` și salvează output-ul (nu conține tokenul). Cu el, problema e de obicei ușor de găsit.
+Rulează `upb-moodle doctor` și salvează output-ul (nu conține tokenul). Cu el, problema e de obicei ușor de găsit.
