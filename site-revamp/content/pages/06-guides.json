@@ -77,6 +77,22 @@
       ]
     },
     {
+      "type": "figure",
+      "diagram": "download-layout",
+      "heading": {
+        "ro": "Structura folderului de descărcare",
+        "en": "The download folder layout"
+      },
+      "caption": {
+        "ro": "Un folder pentru fiecare curs, cu rezumate în Markdown și datele brute în `_raw`.",
+        "en": "One folder per course, with Markdown summaries and the raw data in `_raw`."
+      },
+      "alt": {
+        "ro": "Diagramă: folderul `~/UPB-Moodle` conține câte un folder pentru fiecare curs, numit după materie și serie, cu secțiunile cursului ca subfoldere; în folderul cursului sunt index.md, teme.md, forumuri/, quizuri.md, note.md, linkuri.txt și _raw/*.json.",
+        "en": "Diagram: the `~/UPB-Moodle` folder holds one folder per course, named after the subject and series, with the course sections as subfolders; the course folder holds index.md, teme.md, forumuri/, quizuri.md, note.md, linkuri.txt and _raw/*.json."
+      }
+    },
+    {
       "type": "steps",
       "heading": {
         "ro": "Vezi ce ai de făcut săptămâna asta",
@@ -298,6 +314,11 @@
     {
       "text": "Prompturile pregătesc contextul, iar trimiterea rămâne o acțiune separată, cu confirmare.",
       "evidence": "src/upb_moodle/mcp_server.py:322",
+      "status": "verified"
+    },
+    {
+      "text": "Folderul de descărcare conține index.md, teme.md, forumuri, quizuri.md, note.md, linkuri.txt și _raw.",
+      "evidence": "docs/CONFIGURATION.md:62",
       "status": "verified"
     }
   ]

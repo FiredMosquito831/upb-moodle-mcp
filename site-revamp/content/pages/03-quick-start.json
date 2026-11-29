@@ -89,6 +89,22 @@
       ]
     },
     {
+      "type": "figure",
+      "diagram": "auth-flow",
+      "heading": {
+        "ro": "Fluxul de autentificare",
+        "en": "The authentication flow"
+      },
+      "caption": {
+        "ro": "O singură login în browser: UPB Login, redirectul cu token, verificarea și salvarea în seiful sistemului.",
+        "en": "One browser login: UPB Login, the token redirect, the check and the save into the system keychain."
+      },
+      "alt": {
+        "ro": "Diagramă: `upb-moodle login` deschide un profil de browser dedicat; te loghezi prin UPB Login (Keycloak, cu cod unic); Moodle redirecționează către moodlemobile://token=…; tokenul e verificat cu un apel real și salvat în Credential Manager sau Secret Service.",
+        "en": "Diagram: `upb-moodle login` opens a dedicated browser profile; you sign in through UPB Login (Keycloak, with a one-time code); Moodle redirects to moodlemobile://token=…; the token is verified with a real call and saved in Credential Manager or Secret Service."
+      }
+    },
+    {
       "type": "code",
       "heading": {
         "ro": "O verificare reală",
@@ -242,6 +258,11 @@
     {
       "text": "Cu --token-stdin, tokenul vine dintr-un pipe și nu apare în istoricul shell-ului.",
       "evidence": "docs/AUTH.md:44",
+      "status": "verified"
+    },
+    {
+      "text": "Tokenul e verificat cu un apel real și salvat în Credential Manager sau Secret Service.",
+      "evidence": "docs/AUTH.md:17",
       "status": "verified"
     }
   ]

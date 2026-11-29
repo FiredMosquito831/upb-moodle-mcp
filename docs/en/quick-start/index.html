@@ -128,6 +128,7 @@
 <section id="the-steps"><h2><span class="prompt" aria-hidden="true">#</span> The steps</h2><ol class="steps"><li><h3>Get the token</h3><p><code>upb-moodle login</code> opens a dedicated browser profile on <code>launch.php</code>, the Moodle Mobile login page. You sign in with UPB Login: user, password and one-time code. The package does not touch the fields and does not store the password.</p><pre><code>upb-moodle login</code></pre></li><li><h3>Check the token</h3><p>The command performs a real call and answers with <code>logged_in</code> and your name. It does not print the token.</p><pre><code>upb-moodle auth-status
 upb-moodle whoami</code></pre></li><li><h3>Configure the client</h3><p><code>upb-moodle install</code> adds the plugin or the MCP server to every CLI it finds. For one client: <code>upb-moodle install claude</code>. For one folder: add <code>--scope project</code>.</p><pre><code>upb-moodle install
 upb-moodle doctor</code></pre></li><li><h3>Ask the first question</h3><p>Restart the client, then ask in plain language. In Claude Code, <code>/mcp</code> shows the connected server. The agent picks the <code>deadlines</code> tool for the question below.</p><pre><code>Ce termene am în următoarele 7 zile?</code></pre></li></ol></section>
+<section id="the-authentication-flow"><h2><span class="prompt" aria-hidden="true">#</span> The authentication flow</h2><figure class="diagram"><img src="/assets/diagrams/auth-flow-en.svg" alt="Diagram: `upb-moodle login` opens a dedicated browser profile; you sign in through UPB Login (Keycloak, with a one-time code); Moodle redirects to moodlemobile://token=…; the token is verified with a real call and saved in Credential Manager or Secret Service." width="960" height="540" loading="lazy"><figcaption>One browser login: UPB Login, the token redirect, the check and the save into the system keychain.</figcaption></figure><p class="figure-alt">Diagram: <code>upb-moodle login</code> opens a dedicated browser profile; you sign in through UPB Login (Keycloak, with a one-time code); Moodle redirects to moodlemobile://token=…; the token is verified with a real call and saved in Credential Manager or Secret Service.</p></section>
 <section id="a-real-check"><h2><span class="prompt" aria-hidden="true">#</span> A real check</h2><figure class="code"><div class="code-head"><span>terminal · JSON</span></div><pre><code>{
   &quot;fullname&quot;: &quot;Student Test&quot;,
   &quot;userid&quot;: 1,
@@ -146,6 +147,7 @@ upb-moodle doctor</code></pre></li><li><h3>Ask the first question</h3><p>Restart
     <h2>Contents</h2>
     <ol>
       <li><a href="#the-steps">The steps</a></li>
+      <li><a href="#the-authentication-flow">The authentication flow</a></li>
       <li><a href="#a-real-check">A real check</a></li>
       <li><a href="#the-first-useful-commands">The first useful commands</a></li>
       <li><a href="#what-you-see-in-the-agent">What you see in the agent</a></li>

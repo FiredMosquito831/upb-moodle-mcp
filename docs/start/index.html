@@ -128,6 +128,7 @@
 <section id="pasii"><h2><span class="prompt" aria-hidden="true">#</span> Pașii</h2><ol class="steps"><li><h3>Obține tokenul</h3><p><code>upb-moodle login</code> deschide un profil de browser dedicat pe <code>launch.php</code>, pagina de login a aplicației Moodle Mobile. Te loghezi cu UPB Login: utilizator, parolă și cod unic. Pachetul nu atinge câmpurile și nu salvează parola.</p><pre><code>upb-moodle login</code></pre></li><li><h3>Verifică tokenul</h3><p>Comanda face un apel real și răspunde cu <code>logged_in</code> și numele tău. Nu afișează tokenul.</p><pre><code>upb-moodle auth-status
 upb-moodle whoami</code></pre></li><li><h3>Configurează clientul</h3><p><code>upb-moodle install</code> adaugă pluginul sau serverul MCP în toate CLI-urile găsite. Pentru un singur client: <code>upb-moodle install claude</code>. Pentru un singur folder: adaugă <code>--scope project</code>.</p><pre><code>upb-moodle install
 upb-moodle doctor</code></pre></li><li><h3>Pune prima întrebare</h3><p>Repornește clientul, apoi întreabă în limbaj natural. În Claude Code, <code>/mcp</code> arată serverul conectat. Agentul alege singur unealta <code>deadlines</code> pentru întrebarea de mai jos.</p><pre><code>Ce termene am în următoarele 7 zile?</code></pre></li></ol></section>
+<section id="fluxul-de-autentificare"><h2><span class="prompt" aria-hidden="true">#</span> Fluxul de autentificare</h2><figure class="diagram"><img src="/assets/diagrams/auth-flow-ro.svg" alt="Diagramă: `upb-moodle login` deschide un profil de browser dedicat; te loghezi prin UPB Login (Keycloak, cu cod unic); Moodle redirecționează către moodlemobile://token=…; tokenul e verificat cu un apel real și salvat în Credential Manager sau Secret Service." width="960" height="540" loading="lazy"><figcaption>O singură login în browser: UPB Login, redirectul cu token, verificarea și salvarea în seiful sistemului.</figcaption></figure><p class="figure-alt">Diagramă: <code>upb-moodle login</code> deschide un profil de browser dedicat; te loghezi prin UPB Login (Keycloak, cu cod unic); Moodle redirecționează către moodlemobile://token=…; tokenul e verificat cu un apel real și salvat în Credential Manager sau Secret Service.</p></section>
 <section id="o-verificare-reala"><h2><span class="prompt" aria-hidden="true">#</span> O verificare reală</h2><figure class="code"><div class="code-head"><span>terminal · JSON</span></div><pre><code>{
   &quot;fullname&quot;: &quot;Student Test&quot;,
   &quot;userid&quot;: 1,
@@ -146,6 +147,7 @@ upb-moodle doctor</code></pre></li><li><h3>Pune prima întrebare</h3><p>Reporne�
     <h2>Cuprins</h2>
     <ol>
       <li><a href="#pasii">Pașii</a></li>
+      <li><a href="#fluxul-de-autentificare">Fluxul de autentificare</a></li>
       <li><a href="#o-verificare-reala">O verificare reală</a></li>
       <li><a href="#primele-comenzi-utile">Primele comenzi utile</a></li>
       <li><a href="#ce-vezi-in-agent">Ce vezi în agent</a></li>
