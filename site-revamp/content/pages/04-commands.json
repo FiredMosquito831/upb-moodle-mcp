@@ -1,0 +1,289 @@
+{
+  "id": "commands",
+  "order": 40,
+  "nav": {
+    "ro": "Comenzi",
+    "en": "Commands"
+  },
+  "priority": "0.8",
+  "words": [600, 1000],
+  "path": {
+    "ro": "/comenzi/",
+    "en": "/en/commands/"
+  },
+  "title": {
+    "ro": "Comenzi CLI upb-moodle",
+    "en": "upb-moodle CLI commands"
+  },
+  "description": {
+    "ro": "Toate comenzile CLI upb-moodle, generate din parserul real: cursuri, teme, forumuri, note, quizuri, notificări, termene și instalare.",
+    "en": "Every upb-moodle CLI command, generated from the real parser: courses, assignments, forums, grades, quizzes, notifications, deadlines and install."
+  },
+  "h1": {
+    "ro": "Comenzile CLI",
+    "en": "CLI commands"
+  },
+  "eyebrow": {
+    "ro": "{commands} de comenzi · JSON pe stdout",
+    "en": "{commands} commands · JSON on stdout"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Referința de comenzi CLI upb-moodle este generată din parserul real: numele, opțiunile și textul de ajutor vin din `src/upb_moodle/cli.py`. Toate comenzile scriu JSON pe stdout, iar erorile merg pe stderr.",
+        "en": "The upb-moodle CLI command reference is generated from the real parser: the names, options and help text come from `src/upb_moodle/cli.py`. Every command writes JSON on stdout, and errors go to stderr."
+      }
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Cum citești tabelul",
+        "en": "How to read the table"
+      },
+      "paragraphs": [
+        {
+          "ro": "Fiecare rând este o subcomandă cu opțiunile ei. Opțiunile cu valoare arată tipul după nume: `--year N` primește un număr, `--faculty TEXT` un text, `--answers JSON` un obiect JSON. Opțiunile fără valoare sunt steaguri.",
+          "en": "Each row is a subcommand with its options. Options that take a value show the kind after the name: `--year N` takes a number, `--faculty TEXT` takes text, `--answers JSON` takes a JSON object. Options without a value are flags."
+        },
+        {
+          "ro": "Comenzile per harness (`claude`, `codex`, `opencode`, `opencode2`, `antigravity`) au doar opțiunile care au sens pentru acel CLI. Un scop nesuportat este refuzat de parser, nu ignorat.",
+          "en": "Per-harness commands (`claude`, `codex`, `opencode`, `opencode2`, `antigravity`) carry only the options that make sense for that CLI. An unsupported scope is refused by the parser, not ignored."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "heading": {
+        "ro": "Coduri de ieșire",
+        "en": "Exit codes"
+      },
+      "headers": [
+        {
+          "ro": "Cod",
+          "en": "Code"
+        },
+        {
+          "ro": "Înseamnă",
+          "en": "Meaning"
+        }
+      ],
+      "rows": [
+        ["0", {
+          "ro": "reușit",
+          "en": "success"
+        }],
+        ["1", {
+          "ro": "eroare Moodle, token lipsă, fișier inexistent sau ciorne dezactivate",
+          "en": "Moodle error, missing token, missing file or drafts disabled"
+        }],
+        ["2", {
+          "ro": "scriere blocată: lipsește `--yes`",
+          "en": "write blocked: `--yes` is missing"
+        }],
+        ["3", {
+          "ro": "`install`, `update` sau `doctor` a găsit o problemă",
+          "en": "`install`, `update` or `doctor` found a problem"
+        }]
+      ],
+      "caption": {
+        "ro": "Codurile sunt cele din `docs/USAGE.md` și din `main()` din `cli.py`.",
+        "en": "The codes are the ones in `docs/USAGE.md` and in `main()` in `cli.py`."
+      }
+    },
+    {
+      "type": "generated",
+      "what": "commands"
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Rulare",
+        "en": "Running"
+      },
+      "paragraphs": [
+        {
+          "ro": "Comenzile merg ca `upb-moodle <comandă>` după instalare, ca `npx -y upb-moodle-mcp <comandă>` fără instalare globală, sau ca `python -m upb_moodle.cli <comandă>` din clonă. Binarul `upb-moodle-mcp` cu argumente rulează același CLI; fără argumente pornește serverul MCP.",
+          "en": "Commands run as `upb-moodle <command>` after installation, as `npx -y upb-moodle-mcp <command>` without a global install, or as `python -m upb_moodle.cli <command>` from a clone. The `upb-moodle-mcp` binary with arguments runs the same CLI; without arguments it starts the MCP server."
+        },
+        {
+          "ro": "Comenzile cu text (`submit-text`, `reply`, `new-discussion`) primesc textul din `--text`, dintr-un `--file` sau din stdin. Comenzile care modifică contul cer `--yes`.",
+          "en": "Commands with text (`submit-text`, `reply`, `new-discussion`) take the text from `--text`, from a `--file` or from stdin. Commands that change the account need `--yes`."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "note",
+      "title": {
+        "ro": "Descărcarea nu cere confirmare",
+        "en": "Downloading needs no confirmation"
+      },
+      "text": {
+        "ro": "`download` scrie doar pe disc, în folderul ales, deci nu cere `--yes`. Scrierile în cont (teme, forumuri, notificări, quizuri, `call` pentru funcții care scriu) cer confirmarea.",
+        "en": "`download` writes only to disk, in the chosen folder, so it needs no `--yes`. Writes to the account (assignments, forums, notifications, quizzes, `call` for writing functions) need confirmation."
+      }
+    }
+  ],
+  "commands": {
+    "groups": [
+      {
+        "id": "account",
+        "label": {
+          "ro": "Cont",
+          "en": "Account"
+        },
+        "names": ["login", "logout", "auth-status", "whoami"]
+      },
+      {
+        "id": "courses",
+        "label": {
+          "ro": "Cursuri și materiale",
+          "en": "Courses and materials"
+        },
+        "names": ["courses", "outline", "download"]
+      },
+      {
+        "id": "assignments",
+        "label": {
+          "ro": "Teme",
+          "en": "Assignments"
+        },
+        "names": ["assignments", "assignment", "submit", "submit-text"]
+      },
+      {
+        "id": "forums",
+        "label": {
+          "ro": "Forumuri",
+          "en": "Forums"
+        },
+        "names": ["forums", "forum", "discussion", "reply", "new-discussion"]
+      },
+      {
+        "id": "grades",
+        "label": {
+          "ro": "Note",
+          "en": "Grades"
+        },
+        "names": ["grades"]
+      },
+      {
+        "id": "quizzes",
+        "label": {
+          "ro": "Quizuri",
+          "en": "Quizzes"
+        },
+        "names": ["quizzes", "quiz-attempts", "quiz-start", "quiz-questions", "quiz-answer", "quiz-review"]
+      },
+      {
+        "id": "notifications",
+        "label": {
+          "ro": "Notificări și termene",
+          "en": "Notifications and deadlines"
+        },
+        "names": ["notifications", "read-notification", "deadlines"]
+      },
+      {
+        "id": "api",
+        "label": {
+          "ro": "API Moodle",
+          "en": "Moodle API"
+        },
+        "names": ["functions", "call"]
+      },
+      {
+        "id": "install",
+        "label": {
+          "ro": "Instalare și întreținere",
+          "en": "Install and maintenance"
+        },
+        "names": ["install", "uninstall", "update", "doctor", "sync-plugin"]
+      },
+      {
+        "id": "harnesses",
+        "label": {
+          "ro": "Comenzi per harness",
+          "en": "Per-harness commands"
+        },
+        "names": ["claude", "codex", "opencode", "opencode2", "antigravity"]
+      }
+    ],
+    "en": {
+      "login": "Obtain the token in a browser, or save an existing one from --token or stdin.",
+      "logout": "Delete the saved token, and optionally the UPB browser session.",
+      "auth-status": "Check that the saved token works, with a real call.",
+      "whoami": "Show the connected account, the site and the number of available Web Service functions.",
+      "courses": "List the enrolled courses, filtered by faculty, programme, year, semester, series or name.",
+      "outline": "The raw course structure: sections, modules, contents and file URLs.",
+      "download": "Download course materials in parallel into a folder; a second run skips what is complete.",
+      "assignments": "List assignments with due dates, submission types and instructions.",
+      "assignment": "Submission state for one assignment: drafts, submitted files or text, grade, feedback.",
+      "submit": "Upload a file as the assignment submission; a draft unless --submit.",
+      "submit-text": "Write the online-text submission for an assignment.",
+      "forums": "List the forums of the given courses or of every course.",
+      "forum": "The discussions of one forum.",
+      "discussion": "The posts of one discussion, with text and attachments.",
+      "reply": "Reply to a forum post; needs --yes after you approve the message.",
+      "new-discussion": "Start a new forum discussion; needs --yes after you approve the message.",
+      "grades": "Grades for every course, or the grade items of one course.",
+      "quizzes": "List quizzes with open and close times and attempt limits.",
+      "quiz-attempts": "Your attempts at one quiz, with state and grades.",
+      "quiz-start": "Start or resume an attempt; it counts against the attempt limit.",
+      "quiz-questions": "The questions of an attempt, with the answer field names and options.",
+      "quiz-answer": "Save answers, or submit the attempt with --finish (irreversible).",
+      "quiz-review": "Review a finished attempt: questions, answers and marks.",
+      "notifications": "Recent notifications and the unread count.",
+      "read-notification": "Mark a notification as read; needs --yes.",
+      "deadlines": "Upcoming deadlines in the next N days, sorted by time.",
+      "functions": "Every Web Service function available to the token, with an optional regex filter.",
+      "call": "Call any Moodle Web Service function with a JSON parameters object.",
+      "install": "Configure the plugin or the MCP server in the chosen CLIs.",
+      "uninstall": "Remove the configuration from the chosen CLIs and scope.",
+      "update": "Bring the latest marketplace version into the chosen CLIs.",
+      "doctor": "Check the installation, the token and the MCP processes; changes nothing.",
+      "sync-plugin": "Development: copy the canonical SKILL.md into the plugin.",
+      "claude": "Claude Code only: install, update, uninstall or doctor for this harness.",
+      "codex": "Codex only: install, update, uninstall or doctor for this harness.",
+      "opencode": "opencode only: install, update, uninstall or doctor for this harness.",
+      "opencode2": "OpenCode 2 only: install, update, uninstall or doctor, using mcp.servers.",
+      "antigravity": "Google Antigravity only: install, update, uninstall or doctor; global only."
+    }
+  },
+  "claims": [
+    {
+      "text": "Referința de comenzi este generată din parserul real.",
+      "evidence": "src/upb_moodle/cli.py:305",
+      "status": "verified"
+    },
+    {
+      "text": "Toate comenzile scriu JSON pe stdout, iar erorile merg pe stderr.",
+      "evidence": "docs/USAGE.md:3",
+      "status": "verified"
+    },
+    {
+      "text": "Codurile de ieșire sunt 0, 1, 2 și 3.",
+      "evidence": "docs/USAGE.md:5",
+      "status": "verified"
+    },
+    {
+      "text": "Comenzile care modifică contul cer --yes.",
+      "evidence": "docs/USAGE.md:14",
+      "status": "verified"
+    },
+    {
+      "text": "Comenzile cu text primesc textul din --text, --file sau stdin.",
+      "evidence": "docs/USAGE.md:16",
+      "status": "verified"
+    },
+    {
+      "text": "Comenzile per harness au doar opțiunile care au sens pentru acel CLI.",
+      "evidence": "docs/HARNESSES.md:15",
+      "status": "verified"
+    },
+    {
+      "text": "Binarul upb-moodle-mcp cu argumente rulează același CLI; fără argumente pornește serverul MCP.",
+      "evidence": "src/upb_moodle/mcp_server.py:366",
+      "status": "verified"
+    }
+  ]
+}

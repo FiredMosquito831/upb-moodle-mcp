@@ -1,0 +1,124 @@
+{
+  "harness-map": {
+    "ro": {
+      "title": "Cum ajunge o cerere la Moodle",
+      "desc": "Cinci clienți — Claude Code, Codex, opencode, OpenCode 2 și Google Antigravity — pornesc serverul MCP upb-moodle-mcp prin stdio. Serverul apelează Moodle POLITEHNICA București prin HTTPS. CLI-ul upb-moodle folosește același token și vorbește direct cu Moodle.",
+      "clients": "Clienți",
+      "clients_list": [
+        ["Claude Code", "plugin + MCP"],
+        ["Codex", "plugin + MCP"],
+        ["opencode", "MCP + SKILL.md"],
+        ["OpenCode 2", "MCP · mcp.servers"],
+        ["Google Antigravity", "MCP + plugin"]
+      ],
+      "server": "upb-moodle-mcp",
+      "server_sub": "server MCP · stdio",
+      "server_tools": "unelte, prompturi, resurse",
+      "server_confirm": "confirm=true pentru scrieri",
+      "moodle": "Moodle POLITEHNICA",
+      "moodle_sub": "curs.upb.ro/2026 · REST",
+      "cli": "upb-moodle CLI",
+      "cli_sub": "JSON pe stdout",
+      "legend": "Legendă",
+      "legend_mcp": "MCP prin stdio",
+      "legend_https": "HTTPS către Moodle",
+      "legend_token": "același token",
+      "token": "același token"
+    },
+    "en": {
+      "title": "How a request reaches Moodle",
+      "desc": "Five clients — Claude Code, Codex, opencode, OpenCode 2 and Google Antigravity — start the upb-moodle-mcp MCP server over stdio. The server calls POLITEHNICA Bucharest Moodle over HTTPS. The upb-moodle CLI uses the same token and talks to Moodle directly.",
+      "clients": "Clients",
+      "clients_list": [
+        ["Claude Code", "plugin + MCP"],
+        ["Codex", "plugin + MCP"],
+        ["opencode", "MCP + SKILL.md"],
+        ["OpenCode 2", "MCP · mcp.servers"],
+        ["Google Antigravity", "MCP + plugin"]
+      ],
+      "server": "upb-moodle-mcp",
+      "server_sub": "MCP server · stdio",
+      "server_tools": "tools, prompts, resources",
+      "server_confirm": "confirm=true for writes",
+      "moodle": "POLITEHNICA Moodle",
+      "moodle_sub": "curs.upb.ro/2026 · REST",
+      "cli": "upb-moodle CLI",
+      "cli_sub": "JSON on stdout",
+      "legend": "Legend",
+      "legend_mcp": "MCP over stdio",
+      "legend_https": "HTTPS to Moodle",
+      "legend_token": "same token",
+      "token": "same token"
+    }
+  },
+  "auth-flow": {
+    "ro": {
+      "title": "Fluxul de autentificare",
+      "desc": "Login-ul deschide un profil de browser dedicat. Te loghezi o singură dată prin UPB Login (Keycloak, cu cod unic), Moodle redirecționează către moodlemobile://token=…, pachetul verifică tokenul cu un apel real și îl salvează în seiful sistemului. Rulările următoare sunt automate.",
+      "steps": [
+        ["upb-moodle login", "deschide un profil de browser dedicat"],
+        ["UPB Login (Keycloak)", "utilizator, parolă și cod unic; parola nu e salvată"],
+        ["launch.php", "Moodle redirecționează către moodlemobile://token=…"],
+        ["verificare", "tokenul e testat cu un apel real"],
+        ["salvare", "Credential Manager sau Secret Service"]
+      ],
+      "manual_title": "--method manual",
+      "manual_lines": ["Citește din clipboard un token", "de 32 de caractere, obținut din", "altă parte. Pe Moodle 5.3 pagina", "Chei de securitate arată doar cheia RSS."],
+      "after_lines": ["După prima login, comanda", "nu mai cere nimic cât timp", "sesiunea UPB din browser e valabilă."],
+      "legend": "Legendă",
+      "legend_once": "o singură dată",
+      "legend_each": "la fiecare rulare"
+    },
+    "en": {
+      "title": "The authentication flow",
+      "desc": "Login opens a dedicated browser profile. You sign in once through UPB Login (Keycloak, with a one-time code), Moodle redirects to moodlemobile://token=…, the package verifies the token with a real call and saves it in the system keychain. Later runs are automatic.",
+      "steps": [
+        ["upb-moodle login", "opens a dedicated browser profile"],
+        ["UPB Login (Keycloak)", "user, password and one-time code; the password is never stored"],
+        ["launch.php", "Moodle redirects to moodlemobile://token=…"],
+        ["verification", "the token is tested with a real call"],
+        ["storage", "Credential Manager or Secret Service"]
+      ],
+      "manual_title": "--method manual",
+      "manual_lines": ["Reads a 32-character token from", "the clipboard, obtained elsewhere.", "On Moodle 5.3 the Security keys", "page shows only the RSS key."],
+      "after_lines": ["After the first login, the", "command asks for nothing while", "the UPB browser session is valid."],
+      "legend": "Legend",
+      "legend_once": "once",
+      "legend_each": "on every run"
+    }
+  },
+  "download-layout": {
+    "ro": {
+      "title": "Structura folderului de descărcare",
+      "desc": "Fiecare curs are un folder propriu, numit după materie și serie, cu index.md, teme.md, forumuri, quizuri.md, note.md, linkuri.txt și datele brute în _raw. Fișierele cu aceeași dimensiune sunt sărite, deci a doua rulare nu descarcă nimic.",
+      "root": "~/UPB-Moodle/",
+      "course": "Analiza matematica (B)/",
+      "section": "29.09 - 04.10/",
+      "file": "curs.pdf",
+      "items": ["index.md", "teme.md", "forumuri/", "quizuri.md", "note.md", "linkuri.txt", "_raw/"],
+      "raw": "*.json",
+      "note_title": "La rulările următoare",
+      "note_lines": ["Fișierele cu aceeași dimensiune", "sunt sărite. Descărcarea se reia", "doar pentru ce lipsește."],
+      "legend": "Legendă",
+      "legend_folder": "folder",
+      "legend_md": "rezumat citibil",
+      "legend_raw": "date Moodle brute"
+    },
+    "en": {
+      "title": "The download folder layout",
+      "desc": "Each course gets its own folder, named after the subject and series, with index.md, teme.md, forumuri, quizuri.md, note.md, linkuri.txt and the raw data in _raw. Files of the same size are skipped, so a second run downloads nothing.",
+      "root": "~/UPB-Moodle/",
+      "course": "Analiza matematica (B)/",
+      "section": "29.09 - 04.10/",
+      "file": "curs.pdf",
+      "items": ["index.md", "teme.md", "forumuri/", "quizuri.md", "note.md", "linkuri.txt", "_raw/"],
+      "raw": "*.json",
+      "note_title": "On later runs",
+      "note_lines": ["Files of the same size are", "skipped. Only what is missing is", "downloaded again."],
+      "legend": "Legend",
+      "legend_folder": "folder",
+      "legend_md": "readable summary",
+      "legend_raw": "raw Moodle data"
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "_readme": "Per-page SEO for upb-moodle-mcp, Romanian and English. Every keyword must be truthful: the product must actually do it. Titles are validated at 60 characters or fewer, descriptions at 120-160, per page and per language.",
+  "site": {
+    "ro": {
+      "title": "upb-moodle: Moodle POLITEHNICA pentru agenți AI",
+      "description": "Server MCP, CLI și plugin pentru Moodle POLITEHNICA București: cursuri, materiale, teme, forumuri, note, quizuri și termene în Claude Code, Codex și opencode.",
+      "keywords": [
+        "upb moodle mcp",
+        "moodle upb",
+        "politehnica bucuresti moodle",
+        "curs upb ro",
+        "automatizare moodle",
+        "agent ai moodle",
+        "mcp server romania",
+        "server mcp moodle",
+        "moodle claude code",
+        "moodle codex",
+        "moodle opencode",
+        "moodle antigravity"
+      ],
+      "primary": [
+        "server MCP pentru Moodle",
+        "automatizare Moodle",
+        "Moodle POLITEHNICA București"
+      ],
+      "llms": "Server MCP, CLI și plugin pentru Moodle POLITEHNICA București, cu {tools} de unelte, {commands} de comenzi și cinci harness-uri."
+    },
+    "en": {
+      "title": "upb-moodle: POLITEHNICA Moodle MCP server for AI agents",
+      "description": "MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle at curs.upb.ro/2026: courses, materials, assignments, forums, grades, quizzes, deadlines.",
+      "keywords": [
+        "upb moodle mcp",
+        "moodle mcp server",
+        "politehnica bucharest moodle",
+        "curs upb ro",
+        "moodle automation",
+        "ai agent moodle",
+        "mcp server romania",
+        "moodle claude code",
+        "moodle codex",
+        "moodle opencode",
+        "moodle antigravity",
+        "moodle cli"
+      ],
+      "primary": [
+        "MCP server for Moodle",
+        "Moodle automation",
+        "POLITEHNICA Bucharest Moodle"
+      ],
+      "llms": "MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle, with {tools} tools, {commands} commands and five harnesses."
+    }
+  },
+  "pages": {
+    "install": {
+      "ro": {
+        "title": "Instalare upb-moodle în Claude Code și Codex",
+        "description": "Cum instalezi serverul MCP upb-moodle în Claude Code, Codex, opencode sau Antigravity, cu pipx sau npm, plus actualizare și dezinstalare.",
+        "keywords": [
+          "instalare upb moodle",
+          "instalare mcp claude code",
+          "moodle mcp instalare",
+          "upb moodle setup",
+          "instalare pipx moodle",
+          "instalare npm moodle mcp",
+          "configurare claude code moodle",
+          "configurare codex moodle"
+        ],
+        "primary": [
+          "instalare upb-moodle"
+        ],
+        "llms": "Instalare cu pipx, npm, scriptul din repo sau pip, plus actualizare și dezinstalare."
+      },
+      "en": {
+        "title": "Install upb-moodle in Claude Code and Codex",
+        "description": "How to install the upb-moodle MCP server in Claude Code, Codex, opencode or Antigravity, with pipx or npm, plus update and uninstall.",
+        "keywords": [
+          "install upb moodle",
+          "install mcp server claude code",
+          "moodle mcp install",
+          "upb moodle setup",
+          "moodle mcp pipx",
+          "moodle mcp npm",
+          "configure moodle claude code",
+          "configure codex moodle"
+        ],
+        "primary": [
+          "install upb-moodle"
+        ],
+        "llms": "Install with pipx, npm, the script in the repo or pip, plus update and uninstall."
+      }
+    },
+    "quick-start": {
+      "ro": {
+        "title": "Primii pași cu upb-moodle",
+        "description": "Prima autentificare, primul curs, prima temă: ghidul pas cu pas pentru a folosi serverul upb-moodle în agentul tău AI, cu comenzile exacte.",
+        "keywords": [
+          "primii pasi upb moodle",
+          "autentificare upb login",
+          "login moodle upb",
+          "ghid upb moodle",
+          "keycloak moodle login",
+          "primul curs moodle",
+          "verificare instalare moodle",
+          "descarcare semestru moodle"
+        ],
+        "primary": [
+          "primii pași cu upb-moodle"
+        ],
+        "llms": "Prima autentificare, verificarea, configurarea clientului și primul apel, cu comenzi reale."
+      },
+      "en": {
+        "title": "Quick start with upb-moodle",
+        "description": "First sign-in, first course, first assignment: the step-by-step guide to using the upb-moodle MCP server in your AI agent, with the exact commands.",
+        "keywords": [
+          "upb moodle quick start",
+          "upb login moodle",
+          "moodle login automation",
+          "moodle agent setup",
+          "keycloak moodle login",
+          "first moodle course",
+          "moodle install check",
+          "download moodle semester"
+        ],
+        "primary": [
+          "quick start with upb-moodle"
+        ],
+        "llms": "First sign-in, the check, the client configuration and the first call, with real commands."
+      }
+    },
+    "commands": {
+      "ro": {
+        "title": "Comenzi CLI upb-moodle",
+        "description": "Toate comenzile CLI upb-moodle, generate din parserul real: cursuri, teme, forumuri, note, quizuri, notificări, termene și instalare.",
+        "keywords": [
+          "comenzi upb moodle",
+          "cli moodle",
+          "upb moodle comenzi",
+          "moodle cli romania",
+          "comenzi moodle json",
+          "coduri de ieșire upb moodle",
+          "comenzi teme moodle",
+          "comenzi quizuri moodle",
+          "descarcare cursuri upb"
+        ],
+        "primary": [
+          "comenzi CLI upb-moodle"
+        ],
+        "llms": "Toate cele {commands} de comenzi CLI, generate din parser, cu opțiuni și coduri de ieșire."
+      },
+      "en": {
+        "title": "upb-moodle CLI commands",
+        "description": "Every upb-moodle CLI command, generated from the real parser: courses, assignments, forums, grades, quizzes, notifications, deadlines and install.",
+        "keywords": [
+          "upb moodle cli",
+          "moodle cli commands",
+          "moodle command line",
+          "upb moodle commands",
+          "moodle json output",
+          "upb moodle exit codes",
+          "moodle assignments cli",
+          "moodle quiz cli",
+          "download moodle courses cli"
+        ],
+        "primary": [
+          "upb-moodle CLI"
+        ],
+        "llms": "All {commands} CLI commands, generated from the parser, with options and exit codes."
+      }
+    },
+    "tools": {
+      "ro": {
+        "title": "Unelte MCP upb-moodle",
+        "description": "Referința uneltelor MCP, generată din definițiile reale: 28 de unelte cu parametri și tip, 4 prompturi și 2 resurse pentru Moodle POLITEHNICA.",
+        "keywords": [
+          "unelte mcp moodle",
+          "mcp tools moodle",
+          "upb moodle unelte",
+          "moodle mcp tools",
+          "prompturi mcp moodle",
+          "resurse mcp moodle",
+          "unelte citire scriere moodle",
+          "api moodle unelte"
+        ],
+        "primary": [
+          "unelte MCP"
+        ],
+        "llms": "Cele {tools} de unelte MCP, {prompts} prompturi și {resources} resurse, cu parametri și tip."
+      },
+      "en": {
+        "title": "upb-moodle MCP tools",
+        "description": "The MCP tool reference, generated from the real definitions: 28 tools with parameters and type, 4 prompts and 2 resources for POLITEHNICA Moodle.",
+        "keywords": [
+          "moodle mcp tools",
+          "upb moodle tools",
+          "mcp tool reference moodle",
+          "moodle api tools",
+          "moodle mcp prompts",
+          "moodle mcp resources",
+          "moodle tool annotations",
+          "upb-moodle tool reference"
+        ],
+        "primary": [
+          "MCP tools"
+        ],
+        "llms": "The {tools} MCP tools, {prompts} prompts and {resources} resources, with parameters and type."
+      }
+    },
+    "guides": {
+      "ro": {
+        "title": "Ghiduri upb-moodle",
+        "description": "Ghiduri practice pentru upb-moodle: descărcarea materialelor, termene, teme și trimiteri, forumuri, quizuri și note, fiecare verificat în cod.",
+        "keywords": [
+          "ghiduri upb moodle",
+          "teme moodle upb",
+          "quizuri moodle upb",
+          "note moodle upb",
+          "descarcare materiale moodle",
+          "ghid descarcare semestru",
+          "ghid forum moodle",
+          "termene moodle",
+          "ghid trimitere tema moodle"
+        ],
+        "primary": [
+          "ghiduri upb-moodle"
+        ],
+        "llms": "Șase sarcini pas cu pas: descărcare, termene, teme, forumuri, quizuri, note."
+      },
+      "en": {
+        "title": "upb-moodle guides",
+        "description": "Practical guides for upb-moodle: downloading materials, deadlines, assignments and submissions, forums, quizzes and grades, each verified against the code.",
+        "keywords": [
+          "moodle mcp guides",
+          "moodle assignments guide",
+          "moodle quiz guide",
+          "moodle grades",
+          "moodle materials download",
+          "download moodle semester guide",
+          "moodle forum guide",
+          "moodle deadlines guide",
+          "moodle assignment submission guide"
+        ],
+        "primary": [
+          "upb-moodle guides"
+        ],
+        "llms": "Six tasks step by step: download, deadlines, assignments, forums, quizzes, grades."
+      }
+    },
+    "faq": {
+      "ro": {
+        "title": "Întrebări frecvente upb-moodle",
+        "description": "Răspunsuri la întrebările frecvente despre upb-moodle: autentificare, token, siguranță, platforme, Node.js și ce se întâmplă cu datele tale.",
+        "keywords": [
+          "intrebari upb moodle",
+          "faq moodle mcp",
+          "upb moodle token",
+          "upb moodle siguranta",
+          "upb moodle gratuit",
+          "upb moodle linux",
+          "upb moodle nodejs",
+          "upb moodle doctor"
+        ],
+        "primary": [
+          "întrebări frecvente upb-moodle"
+        ],
+        "llms": "Autentificare, token, siguranță, platforme și limite, cu răspunsuri verificate."
+      },
+      "en": {
+        "title": "upb-moodle FAQ",
+        "description": "Answers to the common questions about upb-moodle: sign-in, the saved token, safety, platforms, Node.js and what happens to your Moodle data.",
+        "keywords": [
+          "moodle mcp faq",
+          "upb moodle token",
+          "moodle mcp safety",
+          "upb moodle questions",
+          "upb moodle free",
+          "upb moodle linux macos",
+          "upb moodle nodejs",
+          "upb moodle doctor"
+        ],
+        "primary": [
+          "upb-moodle FAQ"
+        ],
+        "llms": "Sign-in, token, safety, platforms and limits, with verified answers."
+      }
+    },
+    "troubleshooting": {
+      "ro": {
+        "title": "Probleme frecvente upb-moodle",
+        "description": "Soluții verificate pentru problemele frecvente upb-moodle: login expirat, token invalid, browser lipsă, cursuri care nu apar și erori npm.",
+        "keywords": [
+          "probleme upb moodle",
+          "moodle login failed",
+          "upb moodle erori",
+          "moodle token expirat",
+          "upb moodle path",
+          "upb moodle browser login",
+          "upb moodle confirmare",
+          "upb moodle descarcare"
+        ],
+        "primary": [
+          "probleme frecvente upb-moodle"
+        ],
+        "llms": "Login, token, instalare, scrieri, descărcare, npm și Linux, cu soluțiile verificate."
+      },
+      "en": {
+        "title": "upb-moodle troubleshooting",
+        "description": "Verified fixes for the common upb-moodle problems: expired login, invalid token, missing browser, courses that do not appear and npm errors.",
+        "keywords": [
+          "moodle mcp troubleshooting",
+          "moodle login failed",
+          "upb moodle errors",
+          "moodle token expired",
+          "upb moodle path",
+          "upb moodle browser login",
+          "upb moodle confirmation",
+          "upb moodle download"
+        ],
+        "primary": [
+          "upb-moodle troubleshooting"
+        ],
+        "llms": "Sign-in, token, install, writes, download, npm and Linux, with the verified fixes."
+      }
+    },
+    "about": {
+      "ro": {
+        "title": "Despre upb-moodle",
+        "description": "Cine construiește upb-moodle, în ce stare este proiectul, ce este verificat pe contul real și ce nu: un proiect independent, neafiliat cu UPB.",
+        "keywords": [
+          "despre upb moodle",
+          "upb moodle autor",
+          "upb moodle proiect",
+          "upb moodle stare",
+          "upb moodle limite",
+          "upb moodle contributii",
+          "upb moodle teste",
+          "upb moodle open source"
+        ],
+        "primary": [
+          "despre upb-moodle"
+        ],
+        "llms": "Autor, stare, ce este verificat pe contul real, limite și cum a fost construit."
+      },
+      "en": {
+        "title": "About upb-moodle",
+        "description": "Who builds upb-moodle, what state the project is in, what is verified on the real account and what is not: an independent project, not affiliated with UPB.",
+        "keywords": [
+          "about upb moodle",
+          "upb moodle author",
+          "upb moodle project",
+          "upb moodle status",
+          "upb moodle limits",
+          "upb moodle contributing",
+          "upb moodle tests",
+          "upb moodle open source"
+        ],
+        "primary": [
+          "about upb-moodle"
+        ],
+        "llms": "Author, status, what is verified on the real account, limits and how it was built."
+      }
+    },
+    "license": {
+      "ro": {
+        "title": "Licență upb-moodle",
+        "description": "Licența Apache-2.0 pentru upb-moodle, atribuirile din fișierul NOTICE, derivarea din ase-moodle-mcp și nota de neafiliere față de UPB și Moodle.",
+        "keywords": [
+          "licenta upb moodle",
+          "apache 2.0 moodle mcp",
+          "licenta apache 2.0",
+          "nota copyright upb moodle",
+          "neafiliere politehnica",
+          "moodle marca",
+          "cod sursa upb moodle",
+          "distribuire cod upb moodle"
+        ],
+        "primary": [
+          "licență upb-moodle"
+        ],
+        "llms": "Apache License 2.0, notele din NOTICE, derivarea din ase-moodle-mcp și neafilierea față de UPB și Moodle."
+      },
+      "en": {
+        "title": "upb-moodle license",
+        "description": "The Apache-2.0 licence for upb-moodle, the attribution in the NOTICE file, the derivation from ase-moodle-mcp and the non-affiliation notice for UPB and Moodle.",
+        "keywords": [
+          "upb moodle license",
+          "apache 2.0 moodle mcp",
+          "apache license 2.0",
+          "upb moodle copyright notice",
+          "politehnica non affiliation",
+          "moodle trademark",
+          "upb moodle source code",
+          "upb moodle redistribution"
+        ],
+        "primary": [
+          "upb-moodle license"
+        ],
+        "llms": "Apache License 2.0, the NOTICE attributions, the derivation from ase-moodle-mcp and the non-affiliation with UPB and Moodle."
+      }
+    }
+  },
+  "not_found": {
+    "ro": {
+      "title": "Pagina nu există | upb-moodle",
+      "description": "Pagina căutată nu există pe site-ul upb-moodle. Întoarce-te la pagina principală sau la referința de instalare, comenzi și unelte.",
+      "keywords": [
+        "upb moodle pagina lipsa",
+        "upb moodle 404",
+        "upb moodle navigare",
+        "upb moodle comenzi",
+        "upb moodle unelte",
+        "upb moodle ghiduri",
+        "upb moodle documentatie",
+        "upb moodle ajutor"
+      ],
+      "primary": [
+        "upb-moodle"
+      ]
+    },
+    "en": {
+      "title": "Page not found | upb-moodle",
+      "description": "The page you are looking for does not exist on the upb-moodle site. Go back to the home page or to the install, commands and tools reference.",
+      "keywords": [
+        "upb moodle page not found",
+        "upb moodle 404",
+        "upb moodle navigation",
+        "upb moodle commands",
+        "upb moodle tools",
+        "upb moodle guides",
+        "upb moodle documentation",
+        "upb moodle help"
+      ],
+      "primary": [
+        "upb-moodle"
+      ]
+    }
+  }
+}

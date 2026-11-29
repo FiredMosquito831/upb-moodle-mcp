@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>upb-moodle troubleshooting</title>
+  <meta name="description" content="Verified fixes for the common upb-moodle problems: expired login, invalid token, missing browser, courses that do not appear and npm errors.">
+  <meta name="keywords" content="moodle mcp troubleshooting, moodle login failed, upb moodle errors, moodle token expired, upb moodle path, upb moodle browser login, upb moodle confirmation, upb moodle download">
+<link rel="canonical" href="https://upb-moodle-mcp.danubelabs.net/en/troubleshooting/"><link rel="alternate" hreflang="ro" href="https://upb-moodle-mcp.danubelabs.net/probleme/"><link rel="alternate" hreflang="en" href="https://upb-moodle-mcp.danubelabs.net/en/troubleshooting/"><link rel="alternate" hreflang="x-default" href="https://upb-moodle-mcp.danubelabs.net/probleme/">  <meta name="theme-color" content="#070B16">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="upb-moodle">
+  <meta property="og:title" content="upb-moodle troubleshooting">
+  <meta property="og:description" content="Verified fixes for the common upb-moodle problems: expired login, invalid token, missing browser, courses that do not appear and npm errors.">
+  <meta property="og:url" content="https://upb-moodle-mcp.danubelabs.net/en/troubleshooting/">
+  <meta property="og:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="upb-moodle troubleshooting">
+  <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ro_RO">  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="upb-moodle troubleshooting">
+  <meta name="twitter:description" content="Verified fixes for the common upb-moodle problems: expired login, invalid token, missing browser, courses that do not appear and npm errors.">
+  <meta name="twitter:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "upb-moodle troubleshooting",
+    "url": "https://upb-moodle-mcp.danubelabs.net/en/troubleshooting/",
+    "description": "Verified fixes for the common upb-moodle problems: expired login, invalid token, missing browser, courses that do not appear and npm errors.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://upb-moodle-mcp.danubelabs.net/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Troubleshooting",
+        "item": "https://upb-moodle-mcp.danubelabs.net/en/troubleshooting/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "upb-moodle troubleshooting",
+    "name": "upb-moodle troubleshooting",
+    "url": "https://upb-moodle-mcp.danubelabs.net/en/troubleshooting/",
+    "inLanguage": "en",
+    "description": "Verified fixes for the common upb-moodle problems: expired login, invalid token, missing browser, courses that do not appear and npm errors.",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    },
+    "proficiencyLevel": "Expert",
+    "author": {
+      "@type": "Person",
+      "name": "FiredMosquito831",
+      "url": "https://github.com/FiredMosquito831"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  }
+]</script></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="mark-bg" width="32" height="32" rx="8"/>
+          <path class="mark-ink" d="M9 9.5h14M9 15.5h10M9 21.5h7" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mark-ink-fill" cx="23" cy="21.5" r="2.4"/>
+        </svg>
+        <span class="brand-name">upb-moodle</span>
+        <span class="brand-tag">UPB</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation">
+        <ul>
+          <li><a href="/en/install/">Install</a></li>
+          <li><a href="/en/quick-start/">Quick start</a></li>
+          <li><a href="/en/commands/">Commands</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li><a href="/en/guides/">Guides</a></li>
+          <li><a href="/en/faq/">FAQ</a></li>
+          <li><a href="/en/troubleshooting/" aria-current="page">Troubleshooting</a></li>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/license/">License</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="/probleme/" hreflang="ro" lang="ro" aria-label="Română">RO</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/en/">Home</a></li>
+    <li><span aria-current="page">Troubleshooting</span></li>
+  </ol>
+</nav>
+<div class="page-head">
+<p class="eyebrow">symptom · cause · fix</p>  <h1>Troubleshooting</h1>
+</div>
+<div class="layout with-toc">
+  <div class="prose">
+    <p class="lead">upb-moodle troubleshooting starts from two commands: <code>upb-moodle doctor</code> and <code>upb-moodle auth-status</code>. They say what is installed, what token exists and where it is, without printing the token.</p>
+<section id="the-first-check"><h2><span class="prompt" aria-hidden="true">#</span> The first check</h2><div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">What it shows</th></tr></thead><tbody><tr><td><code>upb-moodle auth-status</code></td><td>whether the saved token works, with a real call</td></tr><tr><td><code>upb-moodle doctor</code></td><td>the platforms, the installed scopes, the token source, <code>.env</code>, the MCP processes, the version</td></tr><tr><td><code>upb-moodle whoami</code></td><td>the connected account, the site and the number of available functions</td></tr></tbody></table></div></section>
+<section id="sign-in"><h2><span class="prompt" aria-hidden="true">#</span> Sign-in</h2><p><strong>“The token is missing.”</strong> You have not run <code>upb-moodle login</code>, or the token was deleted. Run <code>upb-moodle login</code> again.</p><p><strong>The browser login times out.</strong> The window opened, but you did not sign in or did not reach the token page. Run it again and sign in with UPB Login, including the one-time code. You can raise the timeout with <code>upb-moodle login --timeout 600</code>.</p><p><strong>“The browser for login is not installed.”</strong> On Linux and macOS, Playwright needs Chromium. The error message contains the exact command, with the Python of the environment where <code>upb-moodle</code> runs. Run that command, not some <code>python</code> from PATH.</p><p><strong>The manual method cannot find the token.</strong> On Moodle 5.3, the Security keys page shows only the RSS key, not the mobile token. The manual method is useful only if you have the token from elsewhere, for example from the platform administrator. On Linux it needs <code>xclip</code>, <code>xsel</code> or <code>wl-paste</code>.</p><p><strong><code>auth-status</code> says the token does not work.</strong> The token was reset or expired. Get a new one with <code>upb-moodle login</code>.</p></section>
+<section id="install-and-clients"><h2><span class="prompt" aria-hidden="true">#</span> Install and clients</h2><p><strong><code>upb-moodle-mcp</code> is not in PATH.</strong> The package is not installed, or the pipx executables folder is not in PATH. Run <code>pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git</code>, then <code>pipx ensurepath</code>, and open a new terminal.</p><p><strong><code>pipx install</code> fails on Windows with “Access denied”</strong> on the executable. An MCP client is running and holds the file. Close Claude Code, Codex, opencode or Antigravity, then run it again. <code>doctor</code> counts the processes.</p><p><strong>Claude Code does not see the update or the project server.</strong> Restart Claude Code from the project folder and run <code>/mcp</code>. Then check from a terminal: <code>upb-moodle claude doctor --project-dir &lt;folder&gt;</code>. <code>.claude/settings.json</code> must contain <code>upb-moodle@upb-moodle-marketplace</code> in <code>enabledPlugins</code>.</p><p><strong>Codex does not load the project server.</strong> Codex asks you to mark the folder as a trusted project. Without that, <code>.codex/config.toml</code> is not loaded. Also check that the file contains <code>[mcp_servers.upb-moodle]</code>.</p><p><strong><code>opencode.json</code> is not valid JSON.</strong> The installer stops and does not modify it. Fix the file and run again; the <code>.bak</code> copy from the previous run is still there. <code>--mode mcp</code> does not bring the skills: the <code>mcp</code> mode adds only the server.</p></section>
+<section id="writes-and-confirmations"><h2><span class="prompt" aria-hidden="true">#</span> Writes and confirmations</h2><p><strong><code>needs_confirmation</code> (code 2).</strong> The write has no confirmation. If you run the command yourself, add <code>--yes</code> after checking what you send. If an agent runs it, the agent must show you the content and ask for approval.</p><p><strong>“Assignment N has no drafts.”</strong> Saving would send the file immediately. Choose a final submission (<code>--submit</code>), or <code>--allow-direct</code> only if you really want a direct save.</p><p><strong>Quiz: “Unknown fields.”</strong> The field names in <code>quiz-answer</code> do not match the ones from <code>quiz-questions</code>. Copy the names exactly. <strong>“The attempt could not be started”</strong> means the quiz is closed or you hit the attempt limit.</p></section>
+<section id="download"><h2><span class="prompt" aria-hidden="true">#</span> Download</h2><p><strong>Missing materials.</strong> Run it again: files of the same size are skipped, the missing ones are downloaded. Check <code>_rezumat.json</code> in the download folder for errors and warnings. A course with no files is normal if it only has forums or links.</p><p><strong><code>FAILED</code> on a file.</strong> The link expired or you do not have access. The exact message is in <code>_rezumat.json</code>.</p><p><strong>VPL activities appear in <code>index.md</code> but are not downloaded.</strong> Normal: <code>mod_vpl</code> has no Web Service functions. The package lists them in the course structure, but cannot open, read or submit them.</p></section>
+<section id="npm-and-linux"><h2><span class="prompt" aria-hidden="true">#</span> npm and Linux</h2><p><strong>After <code>npm install</code>, <code>upb-moodle login</code> says the Python package is missing.</strong> The install script did not succeed (pipx, git or network). Run <code>npm install -g --foreground-scripts upb-moodle-mcp</code> to see the message, fix the cause, then retry with <code>npm rebuild -g upb-moodle-mcp</code>.</p><p><strong><code>upb-moodle-mcp login</code> prints nothing.</strong> The Python package is older than 0.2.1 and ignores the arguments, starting the MCP server. Press Ctrl+C and update the Python package.</p><p><strong><code>xclip</code>, <code>xsel</code> or <code>wl-paste</code> is missing.</strong> Install it from the package manager: <code>sudo apt install xclip</code> for X11 or <code>sudo apt install wl-clipboard</code> for Wayland.</p></section>
+<aside class="callout callout-note"><p class="callout-title">When nothing matches</p><p>Run <code>upb-moodle doctor</code> and keep its output: it does not contain the token and shows almost everything needed. With it, the problem is usually found in a few steps.</p></aside>
+  </div>
+  <aside class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#the-first-check">The first check</a></li>
+      <li><a href="#sign-in">Sign-in</a></li>
+      <li><a href="#install-and-clients">Install and clients</a></li>
+      <li><a href="#writes-and-confirmations">Writes and confirmations</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#npm-and-linux">npm and Linux</a></li>
+    </ol>
+  </aside>
+</div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p><strong>upb-moodle</strong> — MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle (curs.upb.ro/2026).</p>
+          <p><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">github.com/FiredMosquito831/upb-moodle-mcp</a></p>
+        </div>
+        <div class="footer-col">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/install/">Install</a></li>
+            <li><a href="/en/quick-start/">Quick start</a></li>
+            <li><a href="/en/commands/">Commands</a></li>
+            <li><a href="/en/tools/">Tools</a></li>
+            <li><a href="/en/guides/">Guides</a></li>
+            <li><a href="/en/faq/">FAQ</a></li>
+            <li><a href="/en/troubleshooting/">Troubleshooting</a></li>
+            <li><a href="/en/about/">About</a></li>
+            <li><a href="/en/license/">License</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">GitHub</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/tree/main/docs">Docs in the repo</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/issues">Issues</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/LICENSE">LICENSE</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/NOTICE">NOTICE</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Licensed under the Apache License 2.0 (Apache-2.0).</p>
+        <p>upb-moodle is an independent project. It is not affiliated with, endorsed by, or sponsored by POLITEHNICA Bucharest or Moodle. Moodle is a trademark of its owner.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

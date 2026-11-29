@@ -1,0 +1,248 @@
+{
+  "id": "quick-start",
+  "order": 30,
+  "nav": {
+    "ro": "Primii pași",
+    "en": "Quick start"
+  },
+  "priority": "0.9",
+  "words": [500, 800],
+  "path": {
+    "ro": "/start/",
+    "en": "/en/quick-start/"
+  },
+  "title": {
+    "ro": "Primii pași cu upb-moodle",
+    "en": "Quick start with upb-moodle"
+  },
+  "description": {
+    "ro": "Prima autentificare, primul curs, prima temă: ghidul pas cu pas pentru a folosi serverul upb-moodle în agentul tău AI, cu comenzile exacte.",
+    "en": "First sign-in, first course, first assignment: the step-by-step guide to using the upb-moodle MCP server in your AI agent, with the exact commands."
+  },
+  "h1": {
+    "ro": "Primii pași",
+    "en": "Quick start"
+  },
+  "eyebrow": {
+    "ro": "login · verificare · primul apel",
+    "en": "login · check · first call"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Primii pași cu upb-moodle sunt patru: obții tokenul, verifici instalarea, configurezi clientul și pui prima întrebare. Durează cât un login în browser, plus o comandă.",
+        "en": "The quick start with upb-moodle is four steps: get the token, check the install, configure the client and ask the first question. It takes one browser login plus one command."
+      }
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Pașii",
+        "en": "The steps"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Obține tokenul",
+            "en": "Get the token"
+          },
+          "text": {
+            "ro": "`upb-moodle login` deschide un profil de browser dedicat pe `launch.php`, pagina de login a aplicației Moodle Mobile. Te loghezi cu UPB Login: utilizator, parolă și cod unic. Pachetul nu atinge câmpurile și nu salvează parola.",
+            "en": "`upb-moodle login` opens a dedicated browser profile on `launch.php`, the Moodle Mobile login page. You sign in with UPB Login: user, password and one-time code. The package does not touch the fields and does not store the password."
+          },
+          "code": "upb-moodle login"
+        },
+        {
+          "title": {
+            "ro": "Verifică tokenul",
+            "en": "Check the token"
+          },
+          "text": {
+            "ro": "Comanda face un apel real și răspunde cu `logged_in` și numele tău. Nu afișează tokenul.",
+            "en": "The command performs a real call and answers with `logged_in` and your name. It does not print the token."
+          },
+          "code": "upb-moodle auth-status\nupb-moodle whoami"
+        },
+        {
+          "title": {
+            "ro": "Configurează clientul",
+            "en": "Configure the client"
+          },
+          "text": {
+            "ro": "`upb-moodle install` adaugă pluginul sau serverul MCP în toate CLI-urile găsite. Pentru un singur client: `upb-moodle install claude`. Pentru un singur folder: adaugă `--scope project`.",
+            "en": "`upb-moodle install` adds the plugin or the MCP server to every CLI it finds. For one client: `upb-moodle install claude`. For one folder: add `--scope project`."
+          },
+          "code": "upb-moodle install\nupb-moodle doctor"
+        },
+        {
+          "title": {
+            "ro": "Pune prima întrebare",
+            "en": "Ask the first question"
+          },
+          "text": {
+            "ro": "Repornește clientul, apoi întreabă în limbaj natural. În Claude Code, `/mcp` arată serverul conectat. Agentul alege singur unealta `deadlines` pentru întrebarea de mai jos.",
+            "en": "Restart the client, then ask in plain language. In Claude Code, `/mcp` shows the connected server. The agent picks the `deadlines` tool for the question below."
+          },
+          "code": "Ce termene am în următoarele 7 zile?"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "heading": {
+        "ro": "O verificare reală",
+        "en": "A real check"
+      },
+      "label": {
+        "ro": "terminal · JSON",
+        "en": "terminal · JSON"
+      },
+      "text": "{\n  \"fullname\": \"Student Test\",\n  \"userid\": 1,\n  \"username\": \"student.test\",\n  \"site\": \"Moodle Test\",\n  \"moodle_release\": \"4.1 (fake)\",\n  \"available_functions\": 24\n}",
+      "caption": {
+        "ro": "Ieșire reală a `upb-moodle whoami`, împotriva serverului Moodle fals din teste. Datele sunt sintetice.",
+        "en": "Real output of `upb-moodle whoami`, against the fake Moodle server used by the tests. The data is synthetic."
+      }
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Primele comenzi utile",
+        "en": "The first useful commands"
+      },
+      "paragraphs": [
+        {
+          "ro": "Din terminal, fără agent: `upb-moodle courses --faculty ETTI --year 2 --sem 1` listează cursurile, `upb-moodle assignments` arată temele, `upb-moodle deadlines --days 14` arată termenele, iar `upb-moodle grades` arată notele. Toate scriu JSON pe stdout.",
+          "en": "From a terminal, without an agent: `upb-moodle courses --faculty ETTI --year 2 --sem 1` lists the courses, `upb-moodle assignments` shows the assignments, `upb-moodle deadlines --days 14` shows the deadlines, and `upb-moodle grades` shows the grades. All of them write JSON on stdout."
+        },
+        {
+          "ro": "Pentru materiale: `upb-moodle download --year 2 --sem 1 --out D:\\Materiale`. Folderul implicit este `~/UPB-Moodle`, iar `--out` are prioritate. Descărcarea scrie fișiere, pagini, teme, forumuri, quizuri, note și datele brute.",
+          "en": "For materials: `upb-moodle download --year 2 --sem 1 --out D:\\Materiale`. The default folder is `~/UPB-Moodle`, and `--out` takes priority. The download writes files, pages, assignments, forums, quizzes, grades and the raw data."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Ce vezi în agent",
+        "en": "What you see in the agent"
+      },
+      "paragraphs": [
+        {
+          "ro": "Uneltele de citire rulează direct: cursuri, teme, forumuri, note, quizuri, notificări, termene. Pentru o scriere, agentul îți arată exact conținutul și cere aprobarea; abia apoi trimite `confirm=true`. Dacă nu ai aprobat, serverul refuză și nu atinge contul.",
+          "en": "Read tools run directly: courses, assignments, forums, grades, quizzes, notifications, deadlines. For a write, the agent shows you the exact content and asks for approval; only then does it send `confirm=true`. If you did not approve, the server refuses and does not touch the account."
+        },
+        {
+          "ro": "Dacă un client nu vede serverul, repornește-l. Claude Code încarcă pluginul la pornire, iar opencode citește `opencode.json` la pornire. `upb-moodle doctor` arată ce e conectat și ce lipsește.",
+          "en": "If a client does not see the server, restart it. Claude Code loads the plugin at startup, and opencode reads `opencode.json` at startup. `upb-moodle doctor` shows what is connected and what is missing."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Ce se întâmplă în spate",
+        "en": "What happens behind the scenes"
+      },
+      "paragraphs": [
+        {
+          "ro": "Fiecare apel pornește de la aceeași configurație: tokenul din Credential Manager sau Secret Service, URL-ul din `config.json` sau din `UPB_MOODLE_URL`. Dacă tokenul lipsește, unealta îți spune să rulezi `moodle_login`. Tokenul nu se scrie în folderul proiectului. Cu `--token-stdin`, tokenul vine dintr-un pipe și nu apare în istoricul shell-ului.",
+          "en": "Every call starts from the same configuration: the token from Credential Manager or Secret Service, the URL from `config.json` or from `UPB_MOODLE_URL`. If the token is missing, the tool tells you to run `moodle_login`. The token is never written into the project folder. With `--token-stdin`, the token comes from a pipe and does not appear in the shell history."
+        },
+        {
+          "ro": "Comenzile CLI și uneltele MCP ajung la aceleași funcții: `client.py` vorbește cu Moodle prin REST, `activities.py` face citirile, `actions.py` face scrierile cu confirmare, iar `materials.py` și `quiz.py` acoperă descărcarea și quizurile. De aceea o comandă din terminal și o întrebare în agent dau același rezultat.",
+          "en": "CLI commands and MCP tools reach the same functions: `client.py` talks to Moodle over REST, `activities.py` does the reads, `actions.py` does the writes with confirmation, and `materials.py` and `quiz.py` cover downloading and quizzes. That is why a terminal command and a question in the agent give the same result."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "note",
+      "title": {
+        "ro": "Dacă login-ul nu găsește browserul",
+        "en": "If login cannot find a browser"
+      },
+      "text": {
+        "ro": "Pe Linux, login-ul are nevoie de Chromium. Mesajul de eroare conține comanda exactă, cu Python-ul mediului în care rulează `upb-moodle`. Rulează acea comandă, nu un `python` oarecare din PATH.",
+        "en": "On Linux, login needs Chromium. The error message contains the exact command, with the Python of the environment where `upb-moodle` runs. Run that command, not some `python` from PATH."
+      }
+    },
+    {
+      "type": "actions",
+      "items": [
+        {
+          "label": {
+            "ro": "Toate comenzile",
+            "en": "Every command"
+          },
+          "href": {
+            "ro": "/comenzi/",
+            "en": "/en/commands/"
+          }
+        },
+        {
+          "label": {
+            "ro": "Uneltele MCP",
+            "en": "The MCP tools"
+          },
+          "href": {
+            "ro": "/unelte/",
+            "en": "/en/tools/"
+          }
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Login-ul deschide un profil de browser dedicat pe launch.php.",
+      "evidence": "docs/AUTH.md:17",
+      "status": "verified"
+    },
+    {
+      "text": "UPB Login cere utilizator, parolă și cod unic, iar parola nu e salvată.",
+      "evidence": "docs/AUTH.md:5",
+      "status": "verified"
+    },
+    {
+      "text": "auth-status face un apel real și nu afișează tokenul.",
+      "evidence": "docs/AUTH.md:54",
+      "status": "verified"
+    },
+    {
+      "text": "upb-moodle install adaugă pluginul sau serverul MCP în CLI-urile găsite.",
+      "evidence": "docs/INSTALL.md:35",
+      "status": "verified"
+    },
+    {
+      "text": "Folderul implicit pentru descărcare este ~/UPB-Moodle, iar --out are prioritate.",
+      "evidence": "docs/CONFIGURATION.md:60",
+      "status": "verified"
+    },
+    {
+      "text": "Dacă lipsește Chromium, mesajul de eroare conține comanda exactă de instalare.",
+      "evidence": "docs/TROUBLESHOOTING.md:23",
+      "status": "verified"
+    },
+    {
+      "text": "Scrierile cer confirm=true, iar fără el serverul refuză.",
+      "evidence": "docs/SAFETY.md:11",
+      "status": "verified"
+    },
+    {
+      "text": "Tokenul și URL-ul vin din mediu, .env, seiful sistemului sau config.json, iar tokenul nu se scrie în folderul proiectului.",
+      "evidence": "docs/CONFIGURATION.md:3",
+      "status": "verified"
+    },
+    {
+      "text": "Comenzile CLI și uneltele MCP ajung la aceleași funcții din client.py, activities.py, actions.py, materials.py și quiz.py.",
+      "evidence": "docs/DEVELOPMENT.md:31",
+      "status": "verified"
+    },
+    {
+      "text": "Cu --token-stdin, tokenul vine dintr-un pipe și nu apare în istoricul shell-ului.",
+      "evidence": "docs/AUTH.md:44",
+      "status": "verified"
+    }
+  ]
+}

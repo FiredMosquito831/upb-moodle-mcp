@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalare upb-moodle în Claude Code și Codex</title>
+  <meta name="description" content="Cum instalezi serverul MCP upb-moodle în Claude Code, Codex, opencode sau Antigravity, cu pipx sau npm, plus actualizare și dezinstalare.">
+  <meta name="keywords" content="instalare upb moodle, instalare mcp claude code, moodle mcp instalare, upb moodle setup, instalare pipx moodle, instalare npm moodle mcp, configurare claude code moodle, configurare codex moodle">
+<link rel="canonical" href="https://upb-moodle-mcp.danubelabs.net/instalare/"><link rel="alternate" hreflang="ro" href="https://upb-moodle-mcp.danubelabs.net/instalare/"><link rel="alternate" hreflang="en" href="https://upb-moodle-mcp.danubelabs.net/en/install/"><link rel="alternate" hreflang="x-default" href="https://upb-moodle-mcp.danubelabs.net/instalare/">  <meta name="theme-color" content="#070B16">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="upb-moodle">
+  <meta property="og:title" content="Instalare upb-moodle în Claude Code și Codex">
+  <meta property="og:description" content="Cum instalezi serverul MCP upb-moodle în Claude Code, Codex, opencode sau Antigravity, cu pipx sau npm, plus actualizare și dezinstalare.">
+  <meta property="og:url" content="https://upb-moodle-mcp.danubelabs.net/instalare/">
+  <meta property="og:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Instalare upb-moodle în Claude Code și Codex">
+  <meta property="og:locale" content="ro_RO">
+<meta property="og:locale:alternate" content="en_US">  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Instalare upb-moodle în Claude Code și Codex">
+  <meta name="twitter:description" content="Cum instalezi serverul MCP upb-moodle în Claude Code, Codex, opencode sau Antigravity, cu pipx sau npm, plus actualizare și dezinstalare.">
+  <meta name="twitter:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Instalare upb-moodle în Claude Code și Codex",
+    "url": "https://upb-moodle-mcp.danubelabs.net/instalare/",
+    "description": "Cum instalezi serverul MCP upb-moodle în Claude Code, Codex, opencode sau Antigravity, cu pipx sau npm, plus actualizare și dezinstalare.",
+    "inLanguage": "ro",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://upb-moodle-mcp.danubelabs.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Instalarea",
+        "item": "https://upb-moodle-mcp.danubelabs.net/instalare/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Instalare upb-moodle în Claude Code și Codex",
+    "name": "Instalare upb-moodle în Claude Code și Codex",
+    "url": "https://upb-moodle-mcp.danubelabs.net/instalare/",
+    "inLanguage": "ro",
+    "description": "Cum instalezi serverul MCP upb-moodle în Claude Code, Codex, opencode sau Antigravity, cu pipx sau npm, plus actualizare și dezinstalare.",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    },
+    "proficiencyLevel": "Beginner",
+    "author": {
+      "@type": "Person",
+      "name": "FiredMosquito831",
+      "url": "https://github.com/FiredMosquito831"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  }
+]</script></head>
+<body>
+  <a class="skip" href="#main">Sari la conținut</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="mark-bg" width="32" height="32" rx="8"/>
+          <path class="mark-ink" d="M9 9.5h14M9 15.5h10M9 21.5h7" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mark-ink-fill" cx="23" cy="21.5" r="2.4"/>
+        </svg>
+        <span class="brand-name">upb-moodle</span>
+        <span class="brand-tag">UPB</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigare">
+        <ul>
+          <li><a href="/instalare/" aria-current="page">Instalare</a></li>
+          <li><a href="/start/">Primii pași</a></li>
+          <li><a href="/comenzi/">Comenzi</a></li>
+          <li><a href="/unelte/">Unelte</a></li>
+          <li><a href="/ghiduri/">Ghiduri</a></li>
+          <li><a href="/intrebari/">Întrebări</a></li>
+          <li><a href="/probleme/">Probleme</a></li>
+          <li><a href="/despre/">Despre</a></li>
+          <li><a href="/licenta/">Licență</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="/en/install/" hreflang="en" lang="en" aria-label="English">EN</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="Firimituri">
+  <ol>
+    <li><a href="/">Acasă</a></li>
+    <li><span aria-current="page">Instalarea</span></li>
+  </ol>
+</nav>
+<div class="page-head">
+<p class="eyebrow">pipx · npm · script · pip</p>  <h1>Instalarea</h1>
+</div>
+<div class="layout with-toc">
+  <div class="prose">
+    <p class="lead">Instalare upb-moodle are două rezultate: pachetul Python <code>upb-moodle</code> și comenzile <code>upb-moodle</code> și <code>upb-moodle-mcp</code> în PATH. Alege pipx (recomandat) sau npm; rezultatul e același.</p>
+<section id="ce-ai-nevoie"><h2><span class="prompt" aria-hidden="true">#</span> Ce ai nevoie</h2><div class="table-wrap"><table><thead><tr><th scope="col">Componentă</th><th scope="col">Windows</th><th scope="col">Linux</th><th scope="col">macOS</th></tr></thead><tbody><tr><td>Python</td><td>3.10+ (testat cu 3.13)</td><td>3.10+ (testat cu 3.12, Ubuntu 24.04)</td><td>3.10+ (netestat)</td></tr><tr><td>git</td><td>da</td><td>da</td><td>da</td></tr><tr><td>Node.js și npm</td><td>18+, doar pentru varianta npm</td><td>18+, doar pentru varianta npm</td><td>18+, doar pentru varianta npm</td></tr><tr><td>Browser pentru login</td><td>Edge sau Chrome (detectat automat)</td><td>Chromium, instalat cu comanda afișată de <code>login</code></td><td>Chromium (netestat)</td></tr><tr><td>CLI-uri de configurat</td><td><code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>agy</code></td><td><code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>agy</code></td><td><code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>agy</code></td></tr></tbody></table></div></section>
+<section id="varianta-1-pipx"><h2><span class="prompt" aria-hidden="true">#</span> Varianta 1: pipx</h2><ol class="steps"><li><h3>Instalează pipx o singură dată</h3><p>Pipx pune aplicațiile Python în medii izolate și le adaugă în PATH.</p><pre><code>python -m pip install --user pipx
+python -m pipx ensurepath</code></pre></li><li><h3>Instalează upb-moodle din GitHub</h3><p>Comanda următoare aduce pachetul Python și ambele comenzi.</p><pre><code>pipx install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git</code></pre></li><li><h3>Loghează-te și configurează clienții</h3><p>Login-ul deschide browserul o singură dată. <code>install</code> scrie configurația fiecărui CLI găsit.</p><pre><code>upb-moodle login
+upb-moodle install
+upb-moodle doctor</code></pre></li></ol></section>
+<section id="varianta-2-npm"><h2><span class="prompt" aria-hidden="true">#</span> Varianta 2: npm</h2><p>Pachetul npm <code>upb-moodle-mcp</code> este un launcher. Codul este în pachetul Python, pe care scriptul <code>postinstall</code> îl instalează prin pipx. Ai nevoie de Node.js 18+ și de Python 3.10+.</p><p>La prima instalare durează câteva minute, iar npm nu afișează mesajele scriptului până la final. Pentru progres, folosește <code>--foreground-scripts</code>.</p></section>
+<section><figure class="code"><div class="code-head"><span>terminal · npm</span></div><pre><code>npm install -g upb-moodle-mcp
+upb-moodle login
+upb-moodle install
+upb-moodle doctor
+
+# aceleasi comenzi fara instalare globala
+npx -y upb-moodle-mcp auth-status</code></pre><figcaption>Instalarea prin npm pune și pachetul Python, prin pipx. <code>npx</code> rulează CLI-ul fără instalare globală.</figcaption></figure></section>
+<section id="variantele-3-5"><h2><span class="prompt" aria-hidden="true">#</span> Variantele 3-5</h2><p><strong>Scriptul din repo</strong> face tot din clonă: instalează pachetul, instalează Chromium pe Linux și macOS, te loghează, configurează CLI-urile și rulează <code>doctor</code>. Pe Windows: <code>powershell -ExecutionPolicy Bypass -File scripts\bootstrap.ps1</code>. Pe Linux și macOS: <code>bash scripts/bootstrap.sh</code>.</p><p><strong>Din clonă, pas cu pas</strong>, pentru dezvoltare: <code>python -m pip install -e .</code>, apoi <code>upb-moodle login</code>, <code>upb-moodle install</code>, <code>upb-moodle doctor</code>. <strong>Cu pip direct</strong>, în Python-ul global sau într-un venv: <code>python -m pip install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git</code>.</p></section>
+<section id="doar-pentru-un-folder"><h2><span class="prompt" aria-hidden="true">#</span> Doar pentru un folder</h2><p>Implicit, instalarea este globală: serverul e disponibil în orice folder. Pentru un singur proiect, rulează <code>upb-moodle install claude codex opencode --scope project</code> din folderul respectiv. Antigravity rămâne global. Schimbarea de scop curăță celălalt scop, ca să nu existe două servere cu același nume.</p></section>
+<section id="actualizare-si-dezinstalare"><h2><span class="prompt" aria-hidden="true">#</span> Actualizare și dezinstalare</h2><p><code>pipx upgrade</code> nu aduce codul nou din GitHub. Folosește <code>pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git</code>, apoi <code>upb-moodle update</code>. Repornește Claude Code după update.</p><p>Dezinstalarea are mai mulți pași, pentru că pluginul și pachetul sunt instalate separat: <code>upb-moodle uninstall</code>, <code>upb-moodle logout --forget-browser</code>, apoi <code>npm uninstall -g upb-moodle-mcp</code> (dacă ai folosit npm) și <code>pipx uninstall upb-moodle</code> (dacă ai folosit pipx).</p></section>
+<aside class="callout callout-note"><p class="callout-title">Verifică înainte de primul apel</p><p><code>upb-moodle auth-status</code> confirmă tokenul, <code>upb-moodle courses --year 1 --sem 1</code> face o citire reală, iar <code>upb-moodle doctor</code> arată starea fiecărei platforme.</p></aside>
+  </div>
+  <aside class="toc" aria-label="Cuprins">
+    <h2>Cuprins</h2>
+    <ol>
+      <li><a href="#ce-ai-nevoie">Ce ai nevoie</a></li>
+      <li><a href="#varianta-1-pipx">Varianta 1: pipx</a></li>
+      <li><a href="#varianta-2-npm">Varianta 2: npm</a></li>
+      <li><a href="#variantele-3-5">Variantele 3-5</a></li>
+      <li><a href="#doar-pentru-un-folder">Doar pentru un folder</a></li>
+      <li><a href="#actualizare-si-dezinstalare">Actualizare și dezinstalare</a></li>
+    </ol>
+  </aside>
+</div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p><strong>upb-moodle</strong> — server MCP, CLI și plugin pentru Moodle POLITEHNICA București (curs.upb.ro/2026).</p>
+          <p><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">github.com/FiredMosquito831/upb-moodle-mcp</a></p>
+        </div>
+        <div class="footer-col">
+          <h2>Pagini</h2>
+          <ul>
+            <li><a href="/">Acasă</a></li>
+            <li><a href="/instalare/">Instalare</a></li>
+            <li><a href="/start/">Primii pași</a></li>
+            <li><a href="/comenzi/">Comenzi</a></li>
+            <li><a href="/unelte/">Unelte</a></li>
+            <li><a href="/ghiduri/">Ghiduri</a></li>
+            <li><a href="/intrebari/">Întrebări</a></li>
+            <li><a href="/probleme/">Probleme</a></li>
+            <li><a href="/despre/">Despre</a></li>
+            <li><a href="/licenta/">Licență</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Proiect</h2>
+          <ul>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">GitHub</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/tree/main/docs">Documentația din repo</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/issues">Issues</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/LICENSE">LICENSE</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/NOTICE">NOTICE</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Licențiat sub Apache License 2.0 (Apache-2.0).</p>
+        <p>upb-moodle este un proiect independent. Nu este afiliat cu, aprobat de sau sponsorizat de POLITEHNICA București sau de Moodle. Moodle este o marcă a proprietarului ei.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+{
+  "id": "guides",
+  "order": 60,
+  "nav": {
+    "ro": "Ghiduri",
+    "en": "Guides"
+  },
+  "priority": "0.8",
+  "words": [600, 1000],
+  "path": {
+    "ro": "/ghiduri/",
+    "en": "/en/guides/"
+  },
+  "title": {
+    "ro": "Ghiduri upb-moodle",
+    "en": "upb-moodle guides"
+  },
+  "description": {
+    "ro": "Ghiduri practice pentru upb-moodle: descărcarea materialelor, termene, teme și trimiteri, forumuri, quizuri și note, fiecare verificat în cod.",
+    "en": "Practical guides for upb-moodle: downloading materials, deadlines, assignments and submissions, forums, quizzes and grades, each verified against the code."
+  },
+  "h1": {
+    "ro": "Ghiduri",
+    "en": "Guides"
+  },
+  "eyebrow": {
+    "ro": "șase sarcini · comenzi reale",
+    "en": "six tasks · real commands"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Ghiduri upb-moodle: șase sarcini obișnuite, fiecare cu pașii și comenzile reale. Alege ghidul de care ai nevoie; fiecare spune și ce anume cere confirmarea ta.",
+        "en": "upb-moodle guides: six ordinary tasks, each with the steps and the real commands. Pick the guide you need; each one also says what needs your confirmation."
+      }
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Descarcă materialele unui semestru",
+        "en": "Download a semester's materials"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Verifică filtrele",
+            "en": "Check the filters"
+          },
+          "text": {
+            "ro": "Listează întâi cursurile, ca să vezi exact ce se potrivește: `--faculty` acceptă numărul (`04`), prescurtarea (`ETTI`) sau numele, iar `--program`, `--year`, `--sem`, `--series` și `--ay` restrâng lista.",
+            "en": "List the courses first, to see exactly what matches: `--faculty` accepts the number (`04`), the code (`ETTI`) or the name, and `--program`, `--year`, `--sem`, `--series` and `--ay` narrow the list."
+          },
+          "code": "upb-moodle courses --faculty ETTI --year 2 --sem 1"
+        },
+        {
+          "title": {
+            "ro": "Descarcă",
+            "en": "Download"
+          },
+          "text": {
+            "ro": "Descărcarea scrie foldere `<Materie> (<Serie>)`, cu secțiunile cursului ca subfoldere. `--shallow` ia doar structura și fișierele, fără teme, forumuri, quizuri și note.",
+            "en": "The download writes `<Subject> (<Series>)` folders, with the course sections as subfolders. `--shallow` takes only the structure and the files, without assignments, forums, quizzes and grades."
+          },
+          "code": "upb-moodle download --year 2 --sem 1 --out D:\\Materiale"
+        },
+        {
+          "title": {
+            "ro": "Rulează din nou dacă s-a întrerupt",
+            "en": "Run again if it stopped"
+          },
+          "text": {
+            "ro": "Fișierele cu aceeași dimensiune sunt sărite, deci o rulare repetată nu descarcă din nou ce e complet. `_rezumat.json` din folderul rădăcină are erorile și avertismentele.",
+            "en": "Files of the same size are skipped, so a repeated run does not download what is complete again. `_rezumat.json` in the root folder has the errors and warnings."
+          }
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Vezi ce ai de făcut săptămâna asta",
+        "en": "See what you have to do this week"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Termenele și notificările",
+            "en": "Deadlines and notifications"
+          },
+          "text": {
+            "ro": "`deadlines` întoarce evenimentele următoarelor zile, în ordine. `notifications --unread` arată doar ce nu ai citit, iar răspunsul include numărul de necitite.",
+            "en": "`deadlines` returns the next days' events, in order. `notifications --unread` shows only what you have not read, and the answer includes the unread count."
+          },
+          "code": "upb-moodle deadlines --days 7\nupb-moodle notifications --unread"
+        },
+        {
+          "title": {
+            "ro": "În agent",
+            "en": "In the agent"
+          },
+          "text": {
+            "ro": "Promptul gata `weekly_brief` face exact această trecere: termene, notificări necitite și teme deschise, fără să scrie nimic în Moodle.",
+            "en": "The ready-made `weekly_brief` prompt does exactly this pass: deadlines, unread notifications and open assignments, without writing anything to Moodle."
+          }
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Trimite o temă",
+        "en": "Submit an assignment"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Citește cerința și starea",
+            "en": "Read the requirement and the state"
+          },
+          "text": {
+            "ro": "`assignment <id>` spune dacă tema are ciorne (`drafts_enabled`), ce ai trimis deja, nota și feedbackul. ID-ul apare în `assignments`.",
+            "en": "`assignment <id>` says whether the assignment has drafts (`drafts_enabled`), what you already submitted, the grade and the feedback. The id appears in `assignments`."
+          },
+          "code": "upb-moodle assignments\nupb-moodle assignment 201"
+        },
+        {
+          "title": {
+            "ro": "Salvează ciorna, apoi trimite",
+            "en": "Save the draft, then submit"
+          },
+          "text": {
+            "ro": "Fără `--submit`, fișierul rămâne ciornă, dacă tema are ciorne. Cu `--submit`, trimiterea este finală. Pe o temă fără ciorne, salvarea ar trimite imediat, așa că pachetul refuză; `--allow-direct` forțează, doar la cererea ta explicită.",
+            "en": "Without `--submit`, the file stays a draft, if the assignment has drafts. With `--submit`, the submission is final. On an assignment without drafts, saving would submit immediately, so the package refuses; `--allow-direct` forces it, only at your explicit request."
+          },
+          "code": "upb-moodle submit 201 referat.pdf --yes\nupb-moodle submit 201 referat.pdf --submit --yes"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Răspunde pe un forum",
+        "en": "Reply on a forum"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Găsește discuția",
+            "en": "Find the discussion"
+          },
+          "text": {
+            "ro": "`forums` listează forumurile, `forum <id>` discuțiile, iar `discussion <id>` postările, cu text și atașamente.",
+            "en": "`forums` lists the forums, `forum <id>` the discussions, and `discussion <id>` the posts, with text and attachments."
+          },
+          "code": "upb-moodle forums --course 101\nupb-moodle forum 12\nupb-moodle discussion 34"
+        },
+        {
+          "title": {
+            "ro": "Scrie răspunsul",
+            "en": "Write the reply"
+          },
+          "text": {
+            "ro": "`reply` cere `--subject` și textul din `--text`, `--file` sau stdin. Fără `--yes`, comanda se oprește cu codul 2 și nu trimite nimic.",
+            "en": "`reply` needs `--subject` and the text from `--text`, `--file` or stdin. Without `--yes`, the command stops with code 2 and sends nothing."
+          },
+          "code": "upb-moodle reply 34 --subject \"Raspuns\" --text \"Textul\" --yes"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Răspunde la un quiz",
+        "en": "Answer a quiz"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Pornește încercarea",
+            "en": "Start the attempt"
+          },
+          "text": {
+            "ro": "`quiz-start` pornește sau reia o încercare și contează în limita permisă de Moodle. `quiz-questions` arată întrebările, cu numele câmpului de răspuns.",
+            "en": "`quiz-start` starts or resumes an attempt and counts against Moodle's limit. `quiz-questions` shows the questions, with the answer field name."
+          },
+          "code": "upb-moodle quizzes --course 101\nupb-moodle quiz-start 7 --yes\nupb-moodle quiz-questions 30"
+        },
+        {
+          "title": {
+            "ro": "Salvează, apoi trimite",
+            "en": "Save, then submit"
+          },
+          "text": {
+            "ro": "`quiz-answer` fără `--finish` doar salvează. Trimiterea (`--finish`) este ireversibilă și cere o a doua aprobare. Numele câmpurilor trebuie copiate exact din `quiz-questions`.",
+            "en": "`quiz-answer` without `--finish` only saves. Submitting (`--finish`) is irreversible and needs a second approval. The field names must be copied exactly from `quiz-questions`."
+          },
+          "code": "upb-moodle quiz-answer 30 --answers '{\"q123:1_answer\": \"2\"}' --yes\nupb-moodle quiz-answer 30 --answers '{\"q123:1_answer\": \"2\"}' --finish --yes"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Vezi notele",
+        "en": "See the grades"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Toate cursurile sau unul singur",
+            "en": "All courses or one"
+          },
+          "text": {
+            "ro": "`grades` fără opțiuni întoarce notele tuturor cursurilor. Cu `--course <id>`, întoarce elementele de notare ale cursului: note, intervale, procente și feedback.",
+            "en": "`grades` without options returns every course's grades. With `--course <id>`, it returns the course's grade items: grades, ranges, percentages and feedback."
+          },
+          "code": "upb-moodle grades\nupb-moodle grades --course 101"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Ordinea recomandată",
+        "en": "Recommended order"
+      },
+      "paragraphs": [
+        {
+          "ro": "Pentru un semestru nou, ordinea care funcționează: listează cursurile, descarcă materialele, verifică termenele, apoi deschide temele pe rând. Descărcarea nu schimbă contul, deci poate rula oricând; scrierile așteaptă aprobarea ta. Fiecare pas are comanda lui în secțiunile de mai sus.",
+          "en": "For a new semester, the order that works: list the courses, download the materials, check the deadlines, then open the assignments one by one. Downloading does not change the account, so it can run at any time; writes wait for your approval. Each step has its command in the sections above."
+        },
+        {
+          "ro": "Dacă lucrezi cu agentul, începe cu promptul `weekly_brief` luni dimineață și cu `prepare_assignment` înainte de fiecare temă. Prompturile nu fac scrieri singure: ele pregătesc contextul, iar trimiterea rămâne o acțiune separată, cu confirmare.",
+          "en": "If you work with the agent, start with the `weekly_brief` prompt on Monday morning and with `prepare_assignment` before each assignment. The prompts do not write on their own: they prepare the context, and the submission stays a separate action, with confirmation."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": {
+        "ro": "Integritate academică",
+        "en": "Academic integrity"
+      },
+      "text": {
+        "ro": "Verifică regulile cursului înainte să folosești quizurile sau trimiterile. Multe cursuri interzic ajutorul automat. Răspunderea pentru conținutul trimis este a studentului.",
+        "en": "Check the course rules before using quizzes or submissions. Many courses forbid automated help. Responsibility for the submitted content is the student's."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "Descărcarea scrie foldere <Materie> (<Serie>), cu secțiunile cursului ca subfoldere.",
+      "evidence": "src/upb_moodle/materials.py:323",
+      "status": "verified"
+    },
+    {
+      "text": "--shallow ia doar structura și fișierele, fără teme, forumuri, quizuri și note.",
+      "evidence": "docs/USAGE.md:61",
+      "status": "verified"
+    },
+    {
+      "text": "_rezumat.json din folderul rădăcină conține erorile și avertismentele.",
+      "evidence": "docs/TROUBLESHOOTING.md:175",
+      "status": "verified"
+    },
+    {
+      "text": "Promptul weekly_brief acoperă termene, notificări necitite și teme deschise, fără să scrie nimic.",
+      "evidence": "src/upb_moodle/mcp_server.py:312",
+      "status": "verified"
+    },
+    {
+      "text": "Fără --yes, o scriere se oprește cu codul 2.",
+      "evidence": "docs/USAGE.md:11",
+      "status": "verified"
+    },
+    {
+      "text": "Trimiterea unui quiz cu --finish este ireversibilă.",
+      "evidence": "docs/USAGE.md:131",
+      "status": "verified"
+    },
+    {
+      "text": "grades --course întoarce elementele de notare ale unui curs, cu feedback.",
+      "evidence": "docs/USAGE.md:107",
+      "status": "verified"
+    },
+    {
+      "text": "Verifică regulile cursului înainte să folosești quizurile; răspunderea este a studentului.",
+      "evidence": "docs/SAFETY.md:51",
+      "status": "verified"
+    },
+    {
+      "text": "Descărcarea de materiale nu schimbă contul și nu cere confirmare.",
+      "evidence": "docs/SAFETY.md:21",
+      "status": "verified"
+    },
+    {
+      "text": "Prompturile pregătesc contextul, iar trimiterea rămâne o acțiune separată, cu confirmare.",
+      "evidence": "src/upb_moodle/mcp_server.py:322",
+      "status": "verified"
+    }
+  ]
+}

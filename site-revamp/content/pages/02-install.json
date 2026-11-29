@@ -1,0 +1,313 @@
+{
+  "id": "install",
+  "order": 20,
+  "nav": {
+    "ro": "Instalare",
+    "en": "Install"
+  },
+  "priority": "0.9",
+  "words": [500, 800],
+  "path": {
+    "ro": "/instalare/",
+    "en": "/en/install/"
+  },
+  "title": {
+    "ro": "Instalare upb-moodle în Claude Code și Codex",
+    "en": "Install upb-moodle in Claude Code and Codex"
+  },
+  "description": {
+    "ro": "Cum instalezi serverul MCP upb-moodle în Claude Code, Codex, opencode sau Antigravity, cu pipx sau npm, plus actualizare și dezinstalare.",
+    "en": "How to install the upb-moodle MCP server in Claude Code, Codex, opencode or Antigravity, with pipx or npm, plus update and uninstall."
+  },
+  "h1": {
+    "ro": "Instalarea",
+    "en": "Install"
+  },
+  "eyebrow": {
+    "ro": "pipx · npm · script · pip",
+    "en": "pipx · npm · script · pip"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Instalare upb-moodle are două rezultate: pachetul Python `upb-moodle` și comenzile `upb-moodle` și `upb-moodle-mcp` în PATH. Alege pipx (recomandat) sau npm; rezultatul e același.",
+        "en": "Install upb-moodle and you get two results: the Python package `upb-moodle` and the `upb-moodle` and `upb-moodle-mcp` commands in PATH. Choose pipx (recommended) or npm; the result is the same."
+      }
+    },
+    {
+      "type": "table",
+      "heading": {
+        "ro": "Ce ai nevoie",
+        "en": "What you need"
+      },
+      "headers": [
+        {
+          "ro": "Componentă",
+          "en": "Component"
+        },
+        {
+          "ro": "Windows",
+          "en": "Windows"
+        },
+        {
+          "ro": "Linux",
+          "en": "Linux"
+        },
+        {
+          "ro": "macOS",
+          "en": "macOS"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ro": "Python",
+            "en": "Python"
+          },
+          "3.10+ (testat cu 3.13)",
+          "3.10+ (testat cu 3.12, Ubuntu 24.04)",
+          {
+            "ro": "3.10+ (netestat)",
+            "en": "3.10+ (untested)"
+          }
+        ],
+        [
+          {
+            "ro": "git",
+            "en": "git"
+          },
+          {
+            "ro": "da",
+            "en": "yes"
+          },
+          {
+            "ro": "da",
+            "en": "yes"
+          },
+          {
+            "ro": "da",
+            "en": "yes"
+          }
+        ],
+        [
+          {
+            "ro": "Node.js și npm",
+            "en": "Node.js and npm"
+          },
+          {
+            "ro": "18+, doar pentru varianta npm",
+            "en": "18+, only for the npm variant"
+          },
+          {
+            "ro": "18+, doar pentru varianta npm",
+            "en": "18+, only for the npm variant"
+          },
+          {
+            "ro": "18+, doar pentru varianta npm",
+            "en": "18+, only for the npm variant"
+          }
+        ],
+        [
+          {
+            "ro": "Browser pentru login",
+            "en": "Browser for login"
+          },
+          {
+            "ro": "Edge sau Chrome (detectat automat)",
+            "en": "Edge or Chrome (detected automatically)"
+          },
+          {
+            "ro": "Chromium, instalat cu comanda afișată de `login`",
+            "en": "Chromium, installed with the command `login` prints"
+          },
+          {
+            "ro": "Chromium (netestat)",
+            "en": "Chromium (untested)"
+          }
+        ],
+        [
+          {
+            "ro": "CLI-uri de configurat",
+            "en": "CLIs to configure"
+          },
+          "`claude`, `codex`, `opencode`, `agy`",
+          "`claude`, `codex`, `opencode`, `agy`",
+          "`claude`, `codex`, `opencode`, `agy`"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": {
+        "ro": "Varianta 1: pipx",
+        "en": "Option 1: pipx"
+      },
+      "items": [
+        {
+          "title": {
+            "ro": "Instalează pipx o singură dată",
+            "en": "Install pipx once"
+          },
+          "text": {
+            "ro": "Pipx pune aplicațiile Python în medii izolate și le adaugă în PATH.",
+            "en": "pipx puts Python applications in isolated environments and adds them to PATH."
+          },
+          "code": "python -m pip install --user pipx\npython -m pipx ensurepath"
+        },
+        {
+          "title": {
+            "ro": "Instalează upb-moodle din GitHub",
+            "en": "Install upb-moodle from GitHub"
+          },
+          "text": {
+            "ro": "Comanda următoare aduce pachetul Python și ambele comenzi.",
+            "en": "The next command brings the Python package and both commands."
+          },
+          "code": "pipx install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git"
+        },
+        {
+          "title": {
+            "ro": "Loghează-te și configurează clienții",
+            "en": "Sign in and configure the clients"
+          },
+          "text": {
+            "ro": "Login-ul deschide browserul o singură dată. `install` scrie configurația fiecărui CLI găsit.",
+            "en": "Login opens the browser once. `install` writes each found CLI's configuration."
+          },
+          "code": "upb-moodle login\nupb-moodle install\nupb-moodle doctor"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Varianta 2: npm",
+        "en": "Option 2: npm"
+      },
+      "paragraphs": [
+        {
+          "ro": "Pachetul npm `upb-moodle-mcp` este un launcher. Codul este în pachetul Python, pe care scriptul `postinstall` îl instalează prin pipx. Ai nevoie de Node.js 18+ și de Python 3.10+.",
+          "en": "The npm package `upb-moodle-mcp` is a launcher. The code is in the Python package, which the `postinstall` script installs through pipx. You need Node.js 18+ and Python 3.10+."
+        },
+        {
+          "ro": "La prima instalare durează câteva minute, iar npm nu afișează mesajele scriptului până la final. Pentru progres, folosește `--foreground-scripts`.",
+          "en": "The first install takes a few minutes, and npm does not show the script's messages until the end. For progress, use `--foreground-scripts`."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": {
+        "ro": "terminal · npm",
+        "en": "terminal · npm"
+      },
+      "text": "npm install -g upb-moodle-mcp\nupb-moodle login\nupb-moodle install\nupb-moodle doctor\n\n# aceleasi comenzi fara instalare globala\nnpx -y upb-moodle-mcp auth-status",
+      "caption": {
+        "ro": "Instalarea prin npm pune și pachetul Python, prin pipx. `npx` rulează CLI-ul fără instalare globală.",
+        "en": "The npm install also puts the Python package in place, through pipx. `npx` runs the CLI without a global install."
+      }
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Variantele 3-5",
+        "en": "Options 3-5"
+      },
+      "paragraphs": [
+        {
+          "ro": "**Scriptul din repo** face tot din clonă: instalează pachetul, instalează Chromium pe Linux și macOS, te loghează, configurează CLI-urile și rulează `doctor`. Pe Windows: `powershell -ExecutionPolicy Bypass -File scripts\\bootstrap.ps1`. Pe Linux și macOS: `bash scripts/bootstrap.sh`.",
+          "en": "**The script in the repo** does everything from a clone: installs the package, installs Chromium on Linux and macOS, signs you in, configures the CLIs and runs `doctor`. On Windows: `powershell -ExecutionPolicy Bypass -File scripts\\bootstrap.ps1`. On Linux and macOS: `bash scripts/bootstrap.sh`."
+        },
+        {
+          "ro": "**Din clonă, pas cu pas**, pentru dezvoltare: `python -m pip install -e .`, apoi `upb-moodle login`, `upb-moodle install`, `upb-moodle doctor`. **Cu pip direct**, în Python-ul global sau într-un venv: `python -m pip install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`.",
+          "en": "**From a clone, step by step**, for development: `python -m pip install -e .`, then `upb-moodle login`, `upb-moodle install`, `upb-moodle doctor`. **With pip directly**, in the global Python or a venv: `python -m pip install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Doar pentru un folder",
+        "en": "One folder only"
+      },
+      "paragraphs": [
+        {
+          "ro": "Implicit, instalarea este globală: serverul e disponibil în orice folder. Pentru un singur proiect, rulează `upb-moodle install claude codex opencode --scope project` din folderul respectiv. Antigravity rămâne global. Schimbarea de scop curăță celălalt scop, ca să nu existe două servere cu același nume.",
+          "en": "By default the install is global: the server is available in any folder. For a single project, run `upb-moodle install claude codex opencode --scope project` from that folder. Antigravity stays global. Changing the scope cleans the other scope, so two servers with the same name do not coexist."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Actualizare și dezinstalare",
+        "en": "Update and uninstall"
+      },
+      "paragraphs": [
+        {
+          "ro": "`pipx upgrade` nu aduce codul nou din GitHub. Folosește `pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`, apoi `upb-moodle update`. Repornește Claude Code după update.",
+          "en": "`pipx upgrade` does not bring new code from GitHub. Use `pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`, then `upb-moodle update`. Restart Claude Code after an update."
+        },
+        {
+          "ro": "Dezinstalarea are mai mulți pași, pentru că pluginul și pachetul sunt instalate separat: `upb-moodle uninstall`, `upb-moodle logout --forget-browser`, apoi `npm uninstall -g upb-moodle-mcp` (dacă ai folosit npm) și `pipx uninstall upb-moodle` (dacă ai folosit pipx).",
+          "en": "Uninstalling has several steps, because the plugin and the package are installed separately: `upb-moodle uninstall`, `upb-moodle logout --forget-browser`, then `npm uninstall -g upb-moodle-mcp` (if you used npm) and `pipx uninstall upb-moodle` (if you used pipx)."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "note",
+      "title": {
+        "ro": "Verifică înainte de primul apel",
+        "en": "Check before the first call"
+      },
+      "text": {
+        "ro": "`upb-moodle auth-status` confirmă tokenul, `upb-moodle courses --year 1 --sem 1` face o citire reală, iar `upb-moodle doctor` arată starea fiecărei platforme.",
+        "en": "`upb-moodle auth-status` confirms the token, `upb-moodle courses --year 1 --sem 1` performs a real read, and `upb-moodle doctor` shows each platform's state."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "Instalarea lasă comenzile upb-moodle și upb-moodle-mcp în PATH.",
+      "evidence": "docs/INSTALL.md:18",
+      "status": "verified"
+    },
+    {
+      "text": "Python 3.10+, testat pe Windows cu 3.13 și pe Linux Ubuntu 24.04 cu 3.12.",
+      "evidence": "docs/INSTALL.md:7",
+      "status": "verified"
+    },
+    {
+      "text": "Pachetul npm este un launcher care instalează pachetul Python prin pipx.",
+      "evidence": "docs/INSTALL.md:42",
+      "status": "verified"
+    },
+    {
+      "text": "La prima instalare prin npm durează câteva minute, iar npm nu afișează progresul.",
+      "evidence": "docs/INSTALL.md:63",
+      "status": "verified"
+    },
+    {
+      "text": "pipx upgrade nu aduce codul nou din GitHub; se folosește pipx install --force.",
+      "evidence": "docs/INSTALL.md:193",
+      "status": "verified"
+    },
+    {
+      "text": "Antigravity se instalează doar global.",
+      "evidence": "docs/PLATFORMS.md:28",
+      "status": "verified"
+    },
+    {
+      "text": "Schimbarea de scop curăță celălalt scop.",
+      "evidence": "docs/INSTALL.md:193",
+      "status": "verified"
+    },
+    {
+      "text": "Dezinstalarea completă are mai mulți pași: uninstall, logout, npm uninstall, pipx uninstall.",
+      "evidence": "docs/INSTALL.md:211",
+      "status": "verified"
+    }
+  ]
+}

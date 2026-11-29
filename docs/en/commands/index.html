@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>upb-moodle CLI commands</title>
+  <meta name="description" content="Every upb-moodle CLI command, generated from the real parser: courses, assignments, forums, grades, quizzes, notifications, deadlines and install.">
+  <meta name="keywords" content="upb moodle cli, moodle cli commands, moodle command line, upb moodle commands, moodle json output, upb moodle exit codes, moodle assignments cli, moodle quiz cli, download moodle courses cli">
+<link rel="canonical" href="https://upb-moodle-mcp.danubelabs.net/en/commands/"><link rel="alternate" hreflang="ro" href="https://upb-moodle-mcp.danubelabs.net/comenzi/"><link rel="alternate" hreflang="en" href="https://upb-moodle-mcp.danubelabs.net/en/commands/"><link rel="alternate" hreflang="x-default" href="https://upb-moodle-mcp.danubelabs.net/comenzi/">  <meta name="theme-color" content="#070B16">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="upb-moodle">
+  <meta property="og:title" content="upb-moodle CLI commands">
+  <meta property="og:description" content="Every upb-moodle CLI command, generated from the real parser: courses, assignments, forums, grades, quizzes, notifications, deadlines and install.">
+  <meta property="og:url" content="https://upb-moodle-mcp.danubelabs.net/en/commands/">
+  <meta property="og:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="upb-moodle CLI commands">
+  <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ro_RO">  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="upb-moodle CLI commands">
+  <meta name="twitter:description" content="Every upb-moodle CLI command, generated from the real parser: courses, assignments, forums, grades, quizzes, notifications, deadlines and install.">
+  <meta name="twitter:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "upb-moodle CLI commands",
+    "url": "https://upb-moodle-mcp.danubelabs.net/en/commands/",
+    "description": "Every upb-moodle CLI command, generated from the real parser: courses, assignments, forums, grades, quizzes, notifications, deadlines and install.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://upb-moodle-mcp.danubelabs.net/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "CLI commands",
+        "item": "https://upb-moodle-mcp.danubelabs.net/en/commands/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "upb-moodle CLI commands",
+    "name": "upb-moodle CLI commands",
+    "url": "https://upb-moodle-mcp.danubelabs.net/en/commands/",
+    "inLanguage": "en",
+    "description": "Every upb-moodle CLI command, generated from the real parser: courses, assignments, forums, grades, quizzes, notifications, deadlines and install.",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    },
+    "proficiencyLevel": "Expert",
+    "author": {
+      "@type": "Person",
+      "name": "FiredMosquito831",
+      "url": "https://github.com/FiredMosquito831"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  }
+]</script></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="mark-bg" width="32" height="32" rx="8"/>
+          <path class="mark-ink" d="M9 9.5h14M9 15.5h10M9 21.5h7" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mark-ink-fill" cx="23" cy="21.5" r="2.4"/>
+        </svg>
+        <span class="brand-name">upb-moodle</span>
+        <span class="brand-tag">UPB</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation">
+        <ul>
+          <li><a href="/en/install/">Install</a></li>
+          <li><a href="/en/quick-start/">Quick start</a></li>
+          <li><a href="/en/commands/" aria-current="page">Commands</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li><a href="/en/guides/">Guides</a></li>
+          <li><a href="/en/faq/">FAQ</a></li>
+          <li><a href="/en/troubleshooting/">Troubleshooting</a></li>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/license/">License</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="/comenzi/" hreflang="ro" lang="ro" aria-label="Română">RO</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/en/">Home</a></li>
+    <li><span aria-current="page">CLI commands</span></li>
+  </ol>
+</nav>
+<div class="page-head">
+<p class="eyebrow">38 commands · JSON on stdout</p>  <h1>CLI commands</h1>
+</div>
+<div class="layout with-toc">
+  <div class="prose">
+    <p class="lead">The upb-moodle CLI command reference is generated from the real parser: the names, options and help text come from <code>src/upb_moodle/cli.py</code>. Every command writes JSON on stdout, and errors go to stderr.</p>
+<section id="how-to-read-the-table"><h2><span class="prompt" aria-hidden="true">#</span> How to read the table</h2><p>Each row is a subcommand with its options. Options that take a value show the kind after the name: <code>--year N</code> takes a number, <code>--faculty TEXT</code> takes text, <code>--answers JSON</code> takes a JSON object. Options without a value are flags.</p><p>Per-harness commands (<code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>opencode2</code>, <code>antigravity</code>) carry only the options that make sense for that CLI. An unsupported scope is refused by the parser, not ignored.</p></section>
+<section id="exit-codes"><h2><span class="prompt" aria-hidden="true">#</span> Exit codes</h2><div class="table-wrap"><table><caption>The codes are the ones in <code>docs/USAGE.md</code> and in <code>main()</code> in <code>cli.py</code>.</caption><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>0</td><td>success</td></tr><tr><td>1</td><td>Moodle error, missing token, missing file or drafts disabled</td></tr><tr><td>2</td><td>write blocked: <code>--yes</code> is missing</td></tr><tr><td>3</td><td><code>install</code>, <code>update</code> or <code>doctor</code> found a problem</td></tr></tbody></table></div></section>
+<section id="commands-account"><h2><span class="prompt" aria-hidden="true">#</span> Account</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-login"><td><code>upb-moodle login</code></td><td><code>--method auto|browser|manual</code> <code>--timeout N</code> <code>--token TOKEN</code> <code>--token-stdin</code> <code>--base-url URL</code></td><td>Obtain the token in a browser, or save an existing one from --token or stdin.</td></tr><tr id="cmd-logout"><td><code>upb-moodle logout</code></td><td><code>--forget-browser</code></td><td>Delete the saved token, and optionally the UPB browser session.</td></tr><tr id="cmd-auth-status"><td><code>upb-moodle auth-status</code></td><td>—</td><td>Check that the saved token works, with a real call.</td></tr><tr id="cmd-whoami"><td><code>upb-moodle whoami</code></td><td>—</td><td>Show the connected account, the site and the number of available Web Service functions.</td></tr></tbody></table></div></section>
+<section id="commands-courses"><h2><span class="prompt" aria-hidden="true">#</span> Courses and materials</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-courses"><td><code>upb-moodle courses</code></td><td><code>--year N</code> <code>--sem N</code> <code>--ay AN</code> <code>--faculty FACULTY</code> <code>--program PROGRAM</code> <code>--series SERIES</code> <code>--search TEXT</code></td><td>List the enrolled courses, filtered by faculty, programme, year, semester, series or name.</td></tr><tr id="cmd-outline"><td><code>upb-moodle outline</code></td><td><code>course_id</code></td><td>The raw course structure: sections, modules, contents and file URLs.</td></tr><tr id="cmd-download"><td><code>upb-moodle download</code></td><td><code>--year N</code> <code>--sem N</code> <code>--ay AN</code> <code>--faculty FACULTY</code> <code>--program PROGRAM</code> <code>--series SERIES</code> <code>--course N</code> <code>--out DIR</code> <code>--shallow</code></td><td>Download course materials in parallel into a folder; a second run skips what is complete.</td></tr></tbody></table></div></section>
+<section id="commands-assignments"><h2><span class="prompt" aria-hidden="true">#</span> Assignments</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-assignments"><td><code>upb-moodle assignments</code></td><td><code>--course N</code></td><td>List assignments with due dates, submission types and instructions.</td></tr><tr id="cmd-assignment"><td><code>upb-moodle assignment</code></td><td><code>assign_id</code></td><td>Submission state for one assignment: drafts, submitted files or text, grade, feedback.</td></tr><tr id="cmd-submit"><td><code>upb-moodle submit</code></td><td><code>assign_id</code> <code>file</code> <code>--submit</code> <code>--allow-direct</code> <code>--yes</code></td><td>Upload a file as the assignment submission; a draft unless --submit.</td></tr><tr id="cmd-submit-text"><td><code>upb-moodle submit-text</code></td><td><code>assign_id</code> <code>--text TEXT</code> <code>--file FILE</code> <code>--submit</code> <code>--allow-direct</code> <code>--yes</code></td><td>Write the online-text submission for an assignment.</td></tr></tbody></table></div></section>
+<section id="commands-forums"><h2><span class="prompt" aria-hidden="true">#</span> Forums</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-forums"><td><code>upb-moodle forums</code></td><td><code>--course N</code></td><td>List the forums of the given courses or of every course.</td></tr><tr id="cmd-forum"><td><code>upb-moodle forum</code></td><td><code>forum_id</code></td><td>The discussions of one forum.</td></tr><tr id="cmd-discussion"><td><code>upb-moodle discussion</code></td><td><code>discussion_id</code></td><td>The posts of one discussion, with text and attachments.</td></tr><tr id="cmd-reply"><td><code>upb-moodle reply</code></td><td><code>post_id</code> <code>--subject TEXT</code> <code>--text TEXT</code> <code>--file FILE</code> <code>--yes</code></td><td>Reply to a forum post; needs --yes after you approve the message.</td></tr><tr id="cmd-new-discussion"><td><code>upb-moodle new-discussion</code></td><td><code>forum_id</code> <code>--subject TEXT</code> <code>--text TEXT</code> <code>--file FILE</code> <code>--yes</code></td><td>Start a new forum discussion; needs --yes after you approve the message.</td></tr></tbody></table></div></section>
+<section id="commands-grades"><h2><span class="prompt" aria-hidden="true">#</span> Grades</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-grades"><td><code>upb-moodle grades</code></td><td><code>--course N</code></td><td>Grades for every course, or the grade items of one course.</td></tr></tbody></table></div></section>
+<section id="commands-quizzes"><h2><span class="prompt" aria-hidden="true">#</span> Quizzes</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-quizzes"><td><code>upb-moodle quizzes</code></td><td><code>--course N</code></td><td>List quizzes with open and close times and attempt limits.</td></tr><tr id="cmd-quiz-attempts"><td><code>upb-moodle quiz-attempts</code></td><td><code>quiz_id</code></td><td>Your attempts at one quiz, with state and grades.</td></tr><tr id="cmd-quiz-start"><td><code>upb-moodle quiz-start</code></td><td><code>quiz_id</code> <code>--force-new</code> <code>--yes</code></td><td>Start or resume an attempt; it counts against the attempt limit.</td></tr><tr id="cmd-quiz-questions"><td><code>upb-moodle quiz-questions</code></td><td><code>attempt_id</code></td><td>The questions of an attempt, with the answer field names and options.</td></tr><tr id="cmd-quiz-answer"><td><code>upb-moodle quiz-answer</code></td><td><code>attempt_id</code> <code>--answers JSON</code> <code>--answers-file FILE</code> <code>--finish</code> <code>--yes</code></td><td>Save answers, or submit the attempt with --finish (irreversible).</td></tr><tr id="cmd-quiz-review"><td><code>upb-moodle quiz-review</code></td><td><code>attempt_id</code></td><td>Review a finished attempt: questions, answers and marks.</td></tr></tbody></table></div></section>
+<section id="commands-notifications"><h2><span class="prompt" aria-hidden="true">#</span> Notifications and deadlines</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-notifications"><td><code>upb-moodle notifications</code></td><td><code>--limit N</code> <code>--unread</code></td><td>Recent notifications and the unread count.</td></tr><tr id="cmd-read-notification"><td><code>upb-moodle read-notification</code></td><td><code>notification_id</code> <code>--yes</code></td><td>Mark a notification as read; needs --yes.</td></tr><tr id="cmd-deadlines"><td><code>upb-moodle deadlines</code></td><td><code>--days N</code></td><td>Upcoming deadlines in the next N days, sorted by time.</td></tr></tbody></table></div></section>
+<section id="commands-api"><h2><span class="prompt" aria-hidden="true">#</span> Moodle API</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-functions"><td><code>upb-moodle functions</code></td><td><code>--filter REGEX</code></td><td>Every Web Service function available to the token, with an optional regex filter.</td></tr><tr id="cmd-call"><td><code>upb-moodle call</code></td><td><code>function</code> <code>--json-params JSON</code> <code>--yes</code></td><td>Call any Moodle Web Service function with a JSON parameters object.</td></tr></tbody></table></div></section>
+<section id="commands-install"><h2><span class="prompt" aria-hidden="true">#</span> Install and maintenance</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-install"><td><code>upb-moodle install</code></td><td><code>targets...</code> <code>--source SOURCE</code> <code>--scope SCOPE</code> <code>--project-dir DIR</code> <code>--mode MODE</code></td><td>Configure the plugin or the MCP server in the chosen CLIs.</td></tr><tr id="cmd-uninstall"><td><code>upb-moodle uninstall</code></td><td><code>targets...</code> <code>--source SOURCE</code> <code>--scope SCOPE</code> <code>--project-dir DIR</code> <code>--mode MODE</code></td><td>Remove the configuration from the chosen CLIs and scope.</td></tr><tr id="cmd-update"><td><code>upb-moodle update</code></td><td><code>targets...</code> <code>--source SOURCE</code> <code>--scope SCOPE</code> <code>--project-dir DIR</code> <code>--mode MODE</code></td><td>Bring the latest marketplace version into the chosen CLIs.</td></tr><tr id="cmd-doctor"><td><code>upb-moodle doctor</code></td><td>—</td><td>Check the installation, the token and the MCP processes; changes nothing.</td></tr><tr id="cmd-sync-plugin"><td><code>upb-moodle sync-plugin</code></td><td>—</td><td>Development: copy the canonical SKILL.md into the plugin.</td></tr></tbody></table></div></section>
+<section id="commands-harnesses"><h2><span class="prompt" aria-hidden="true">#</span> Per-harness commands</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr id="cmd-claude"><td><code>upb-moodle claude</code></td><td><code>install</code> <code>update</code> <code>uninstall</code> <code>doctor</code> <code>--project-dir DIR</code> <code>--scope global|project|all</code> <code>--source SOURCE</code> <code>--mode MODE</code></td><td>Claude Code only: install, update, uninstall or doctor for this harness.</td></tr><tr id="cmd-codex"><td><code>upb-moodle codex</code></td><td><code>install</code> <code>update</code> <code>uninstall</code> <code>doctor</code> <code>--project-dir DIR</code> <code>--scope global|project|all</code> <code>--source SOURCE</code> <code>--mode MODE</code></td><td>Codex only: install, update, uninstall or doctor for this harness.</td></tr><tr id="cmd-opencode"><td><code>upb-moodle opencode</code></td><td><code>install</code> <code>update</code> <code>uninstall</code> <code>doctor</code> <code>--project-dir DIR</code> <code>--scope global|project|all</code> <code>--source SOURCE</code> <code>--mode MODE</code></td><td>opencode only: install, update, uninstall or doctor for this harness.</td></tr><tr id="cmd-opencode2"><td><code>upb-moodle opencode2</code></td><td><code>install</code> <code>update</code> <code>uninstall</code> <code>doctor</code> <code>--project-dir DIR</code> <code>--scope global|project|all</code> <code>--source SOURCE</code> <code>--mode MODE</code></td><td>OpenCode 2 only: install, update, uninstall or doctor, using mcp.servers.</td></tr><tr id="cmd-antigravity"><td><code>upb-moodle antigravity</code></td><td><code>install</code> <code>update</code> <code>uninstall</code> <code>doctor</code> <code>--project-dir DIR</code> <code>--scope global|project|all</code> <code>--source SOURCE</code> <code>--mode MODE</code></td><td>Google Antigravity only: install, update, uninstall or doctor; global only.</td></tr></tbody></table></div></section>
+<section id="running"><h2><span class="prompt" aria-hidden="true">#</span> Running</h2><p>Commands run as <code>upb-moodle &lt;command&gt;</code> after installation, as <code>npx -y upb-moodle-mcp &lt;command&gt;</code> without a global install, or as <code>python -m upb_moodle.cli &lt;command&gt;</code> from a clone. The <code>upb-moodle-mcp</code> binary with arguments runs the same CLI; without arguments it starts the MCP server.</p><p>Commands with text (<code>submit-text</code>, <code>reply</code>, <code>new-discussion</code>) take the text from <code>--text</code>, from a <code>--file</code> or from stdin. Commands that change the account need <code>--yes</code>.</p></section>
+<aside class="callout callout-note"><p class="callout-title">Downloading needs no confirmation</p><p><code>download</code> writes only to disk, in the chosen folder, so it needs no <code>--yes</code>. Writes to the account (assignments, forums, notifications, quizzes, <code>call</code> for writing functions) need confirmation.</p></aside>
+  </div>
+  <aside class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#how-to-read-the-table">How to read the table</a></li>
+      <li><a href="#exit-codes">Exit codes</a></li>
+      <li><a href="#running">Running</a></li>
+    </ol>
+  </aside>
+</div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p><strong>upb-moodle</strong> — MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle (curs.upb.ro/2026).</p>
+          <p><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">github.com/FiredMosquito831/upb-moodle-mcp</a></p>
+        </div>
+        <div class="footer-col">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/install/">Install</a></li>
+            <li><a href="/en/quick-start/">Quick start</a></li>
+            <li><a href="/en/commands/">Commands</a></li>
+            <li><a href="/en/tools/">Tools</a></li>
+            <li><a href="/en/guides/">Guides</a></li>
+            <li><a href="/en/faq/">FAQ</a></li>
+            <li><a href="/en/troubleshooting/">Troubleshooting</a></li>
+            <li><a href="/en/about/">About</a></li>
+            <li><a href="/en/license/">License</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">GitHub</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/tree/main/docs">Docs in the repo</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/issues">Issues</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/LICENSE">LICENSE</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/NOTICE">NOTICE</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Licensed under the Apache License 2.0 (Apache-2.0).</p>
+        <p>upb-moodle is an independent project. It is not affiliated with, endorsed by, or sponsored by POLITEHNICA Bucharest or Moodle. Moodle is a trademark of its owner.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
