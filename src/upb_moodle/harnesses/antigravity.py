@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .base import PLUGIN, Capabilities, Ctx, Harness, Step, cleanup_step, step_from_result
+from .base import PLUGIN, Capabilities, Ctx, Harness, Step, cleanup_step, server_command, step_from_result
 
 
 def plugin_dir_for(ctx: Ctx) -> Path | None:
@@ -41,13 +41,19 @@ class AntigravityHarness(Harness):
 
     def install(self, ctx: Ctx, scope: str) -> list[Step]:
         self.check_scope(scope)
+        self.check_mode(ctx)
         if not self.cli_present(ctx):
             return [Step(self.name, "install", "skipped", "CLI-ul 'agy' nu este in PATH")]
         steps: list[Step] = []
-        code, out = ctx.run(["agy", "mcp", "add", PLUGIN, "--", ctx.python, "-m", "upb_moodle.mcp_server"])
+        code, out = ctx.run(["agy", "mcp", "add", PLUGIN, "--", *server_command(ctx.python)])
         steps.append(step_from_result(self.name, "mcp add", code, out))
         if code == 0 or "already" in out.lower():
             self.record(ctx, "global", {"kind": "agy-mcp", "name": PLUGIN})
+
+        if self.use_mcp(ctx):
+            code, out = ctx.run(["agy", "plugin", "uninstall", PLUGIN])
+            steps.append(cleanup_step(self.name, "plugin curatat", code, out))
+            return steps
 
         plugin_dir = plugin_dir_for(ctx)
         if plugin_dir is None:

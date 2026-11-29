@@ -159,7 +159,7 @@ upb-moodle call mod_forum_get_forums_by_courses --json-params '{"courseids":[547
 
 ## Instalare și întreținere
 
-Aceste comenzi configurează pluginul în Claude Code, Codex, opencode și Antigravity. Detalii pe platformă: [PLATFORMS.md](PLATFORMS.md).
+Aceste comenzi configurează pluginul sau serverul MCP în Claude Code, Codex, opencode, opencode2 și Antigravity. Detalii pe platformă: [PLATFORMS.md](PLATFORMS.md).
 
 ### Comenzi per harness
 
@@ -167,37 +167,57 @@ Fiecare harness are propriile comenzi, care merg doar la adaptorul lui: `upb-moo
 
 | Comandă | Opțiuni |
 |---|---|
-| `claude install\|update` | `--scope global\|project`, `--project-dir DIR`, `--source SURSA` |
-| `claude uninstall` | `--scope global\|project\|all` (implicit `all`), `--project-dir DIR` |
+| `claude install\|update` | `--scope global\|project`, `--project-dir DIR`, `--source SURSA`, `--mode auto\|plugin\|mcp` |
+| `claude uninstall` | `--scope global\|project\|all` (implicit `all`), `--project-dir DIR`, `--mode` |
 | `claude doctor` | `--project-dir DIR` |
 | `codex` ... | la fel ca `claude` |
-| `opencode` ... | la fel ca `claude`, fără `--source` |
-| `antigravity install\|update` | `--source SURSA`. Doar `global`: `--scope project` e eroare |
+| `opencode` ... | la fel ca `claude`, fără `--source` (doar MCP) |
+| `opencode2` ... | la fel ca `opencode`; scrie `mcp.servers` în același fișier |
+| `antigravity install\|update` | `--source SURSA`, `--mode`. Doar `global`: `--scope project` e eroare |
 | `antigravity uninstall\|doctor` | la fel, fără scop de proiect |
 
-Exemplu: `upb-moodle claude install --scope project` instalează doar în folderul de unde rulezi comanda.
+Exemplu: `upb-moodle claude install --scope project --mode mcp` adaugă doar serverul MCP în folderul curent.
 
 ### `install [TARGET ...]`
-TARGET: `claude`, `codex`, `opencode`, `antigravity` sau `all` (implicit `all`).
+TARGET: `claude`, `codex`, `opencode`, `opencode2`, `antigravity` sau `all` (implicit `all`).
 
 | Opțiune | Implicit | Rol |
 |---|---|---|
 | `--scope global\|project` | `global` | `global`: pentru tot calculatorul. `project`: doar folderul proiectului |
 | `--project-dir DIR` | folderul curent | folderul proiectului, pentru `--scope project` |
 | `--source SURSA` | `FiredMosquito831/upb-moodle-mcp` (GitHub) | marketplace-ul (cale locală sau `owner/repo`). Folosește o cale locală doar când lucrezi la pachet |
+| `--mode auto\|plugin\|mcp` | `auto` | `auto`: plugin acolo unde se poate (Claude, Codex, agy), altfel MCP; `plugin`: plugin + skill-uri; `mcp`: doar serverul MCP |
+
+`opencode` și `opencode2` au doar modul MCP (fișier de configurare). `plugin` pe ele e refuzat explicit.
 
 Comanda e idempotentă: o rulare repetată nu dublează nimic. Schimbarea de scop curăță celălalt scop.
 
 ```powershell
-upb-moodle install                                  # toate, global
-upb-moodle install claude codex --scope project     # doar folderul curent, pentru Claude și Codex
+upb-moodle install                                           # toate, global, mod auto
+upb-moodle install claude codex --scope project              # doar folderul curent
+upb-moodle install claude --mode mcp --scope global          # doar serverul MCP, global
+upb-moodle install opencode2 --scope project --mode mcp      # OpenCode 2, în proiect
+```
+
+Același lucru direct prin npm/npx:
+
+```bash
+npx -y upb-moodle-mcp install claude --scope project --mode mcp
+npx -y upb-moodle-mcp install opencode2 --scope global
+upb-moodle-install codex --mode mcp        # binar scurt, după npm install -g
 ```
 
 ### `update [TARGET ...]`
-Aduce ultima versiune din marketplace. Opțiunile sunt cele de la `install`. Claude Code trebuie repornit ca să intre în vigoare.
+Aduce ultima versiune din marketplace. Opțiunile sunt cele de la `install`, inclusiv `--mode`. Pentru modul `mcp`, pachetul se actualizează cu `pipx install --force` (nu există marketplace de actualizat). Claude Code trebuie repornit ca să intre în vigoare.
 
 ### `uninstall [TARGET ...]`
-Elimină configurarea. `--scope global|project|all` (implicit `all`), `--project-dir`, `--source`. Nu șterge pachetul Python: pașii complet de dezinstalare sunt în [INSTALL.md](INSTALL.md#dezinstalare).
+Elimină configurarea (plugin **și** server MCP, indiferent de modul în care a fost adăugat). `--scope global|project|all` (implicit `all`), `--project-dir`, `--source`, `--mode`. Nu șterge pachetul Python: pașii complet de dezinstalare sunt în [INSTALL.md](INSTALL.md#dezinstalare).
+
+```bash
+npx -y upb-moodle-mcp uninstall claude --scope project
+npx -y upb-moodle-mcp uninstall all --mode mcp
+upb-moodle-uninstall opencode2           # binar scurt
+```
 
 ### `doctor`
 Verifică starea fără să modifice nimic: fiecare platformă, instalările de proiect, sursa tokenului, `.env`, procesele MCP pornite, versiunea pachetului. Cod `3` dacă e o problemă.

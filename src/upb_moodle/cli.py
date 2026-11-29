@@ -228,7 +228,11 @@ def cmd_call(args: argparse.Namespace) -> None:
 
 def _install_env(args: argparse.Namespace) -> install.Env:
     project = Path(args.project_dir).expanduser().resolve() if getattr(args, "project_dir", None) else Path.cwd()
-    return install.Env(source=getattr(args, "source", None) or install.default_source(), project_dir=project)
+    return install.Env(
+        source=getattr(args, "source", None) or install.default_source(),
+        project_dir=project,
+        mode=getattr(args, "mode", "auto"),
+    )
 
 
 def cmd_harness(args: argparse.Namespace) -> None:
@@ -452,22 +456,32 @@ def build_parser() -> argparse.ArgumentParser:
                        help="global: pentru tot calculatorul; project: doar folderul proiectului (Antigravity ramane global)")
         p.add_argument("--project-dir", help="folderul proiectului (implicit: folderul curent)")
 
-    p = sub.add_parser("install", help="Configureaza pluginul in Claude Code, Codex, opencode si/sau Antigravity")
+    def add_mode(p: argparse.ArgumentParser) -> None:
+        p.add_argument(
+            "--mode", choices=list(install.MODES), default="auto",
+            help="auto: plugin acolo unde e suportat (Claude, Codex, agy), altfel MCP; "
+                 "plugin: plugin + skill-uri; mcp: doar serverul MCP",
+        )
+
+    p = sub.add_parser("install", help="Configureaza pluginul sau serverul MCP in CLI-urile alese")
     p.add_argument("targets", **targets)
     p.add_argument("--source", help="sursa marketplace-ului: cale locala sau owner/repo (implicit: FiredMosquito831/upb-moodle-mcp, de pe GitHub)")
     add_scope(p, "global", ["global", "project"])
+    add_mode(p)
     p.set_defaults(func=cmd_install)
 
-    p = sub.add_parser("uninstall", help="Elimina configurarea din CLI-urile alese")
+    p = sub.add_parser("uninstall", help="Elimina configurarea din CLI-urile alese (plugin si/sau MCP)")
     p.add_argument("targets", **targets)
     p.add_argument("--source", help="sursa folosita la instalare (pentru calea plugin-ului)")
     add_scope(p, "all", ["global", "project", "all"])
+    add_mode(p)
     p.set_defaults(func=cmd_uninstall)
 
     p = sub.add_parser("update", help="Actualizeaza pluginul in CLI-urile alese (marketplace + plugin)")
     p.add_argument("targets", **targets)
     p.add_argument("--source", help="sursa marketplace-ului (implicit: GitHub)")
     add_scope(p, "global", ["global", "project"])
+    add_mode(p)
     p.set_defaults(func=cmd_update)
 
     sub.add_parser("doctor", help="Verifica starea instalarii, tokenul si procesele MCP").set_defaults(func=cmd_doctor)
@@ -490,6 +504,8 @@ def build_parser() -> argparse.ArgumentParser:
                 )
             if action in ("install", "update"):
                 ap.add_argument("--source", help="sursa marketplace-ului (implicit: GitHub)")
+            if action in ("install", "update", "uninstall"):
+                add_mode(ap)
             ap.add_argument("--project-dir", help="folderul proiectului (implicit: folderul curent)")
             ap.set_defaults(func=cmd_harness, harness=harness_name)
 

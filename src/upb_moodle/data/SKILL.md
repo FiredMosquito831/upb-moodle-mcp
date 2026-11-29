@@ -12,6 +12,17 @@ Talk to the student's Moodle through the `upb-moodle` MCP server (tools named be
 1. Run `auth_status` (MCP) or `upb-moodle auth-status`. If the student is not logged in, call `moodle_login` (MCP) or run `upb-moodle login`. This opens a browser window at the Moodle mobile launch URL and clicks the "Log in with UPB Login" button (Keycloak). The student enters username, password and the one-time code. Later runs reuse the browser profile, so no login is needed. Tell the student that a window will open and wait for the result. If the browser method is not available, `method="manual"` reads a token from the clipboard, but only for a token obtained elsewhere: the Security keys page does NOT show the mobile token on this site (Moodle 5.3). The token is stored in the Windows Credential Manager (or `~/.upb-moodle/config.json` as a fallback).
 2. Never print the token.
 
+## Installing the MCP into a harness
+
+If the student asks to add/remove the server from a client, use the CLI (or `npx -y upb-moodle-mcp ...`):
+
+- `upb-moodle install <claude|codex|opencode|opencode2|antigravity|all> --scope global|project --project-dir DIR --mode auto|plugin|mcp`
+- `upb-moodle uninstall <target> --scope all|global|project` — removes both the plugin and a directly added MCP server.
+- `upb-moodle doctor` verifies every harness. `auto` uses a plugin where available (Claude, Codex, agy), MCP only on opencode/opencode2; `mcp` adds only the server, without skills.
+- opencode and opencode2 share `opencode.json` but use different keys (`mcp.upb-moodle` vs `mcp.servers.upb-moodle`), so both can be installed at once.
+
+See `docs/PLATFORMS.md` for per-client details. Never run install/uninstall unless the student asks.
+
 ## Confirmation rule
 
 Reads (whoami, auth_status, list_courses, course_outline, list_assignments, assignment_status, list_forums, forum_discussions, discussion_posts, grades_overview, course_grades, list_quizzes, quiz_attempts, quiz_questions, quiz_review, notifications, deadlines, moodle_functions, download_materials) run whenever the student asks.

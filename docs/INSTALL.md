@@ -69,11 +69,48 @@ npm install -g --foreground-scripts upb-moodle-mcp
 **Fără instalare globală.** După ce ai npm, poți rula orice comandă direct:
 
 ```bash
-npx upb-moodle-mcp auth-status
-npx upb-moodle-mcp courses --faculty ETTI --year 1 --sem 1
+npx -y upb-moodle-mcp auth-status
+npx -y upb-moodle-mcp courses --faculty ETTI --year 1 --sem 1
 ```
 
-`npx upb-moodle-mcp` trimite argumentele către CLI, la fel ca `upb-moodle`. La prima rulare instalează și pachetul Python, cum face `npm install`. Pentru clienții MCP folosește instalarea globală, ca să existe o comandă fixă `upb-moodle-mcp` în PATH. Detalii despre cele două binare: [MCP.md](MCP.md).
+`npx upb-moodle-mcp` trimite argumentele către CLI, la fel ca `upb-moodle`. La prima rulare instalează și pachetul Python, cum face `npm install`. Pentru clienții MCP folosește instalarea globală, ca să existe o comandă fixă `upb-moodle-mcp` în PATH. Detalii despre binare: [MCP.md](MCP.md).
+
+### Adăugarea/înlăturarea serverului direct din npm
+
+Nu trebuie să instalezi pachetul global ca să configurezi un client. Comenzile de mai jos funcționează prin `npx`, cu același `--scope` și `--mode` ca în [PLATFORMS.md](PLATFORMS.md):
+
+```bash
+# Claude Code — plugin în proiect
+npx -y upb-moodle-mcp install claude --scope project
+
+# Claude Code — doar serverul MCP, global
+npx -y upb-moodle-mcp install claude --mode mcp --scope global
+
+# Codex — server MCP în .codex/config.toml din folder
+npx -y upb-moodle-mcp install codex --scope project
+
+# opencode 1 / opencode 2 (fișier opencode.json)
+npx -y upb-moodle-mcp install opencode --scope project
+npx -y upb-moodle-mcp install opencode2 --scope global
+
+# Antigravity (doar global)
+npx -y upb-moodle-mcp install antigravity --mode mcp
+
+# Toate, apoi verificare și înlăturare
+npx -y upb-moodle-mcp install all --scope project
+npx -y upb-moodle-mcp doctor
+npx -y upb-moodle-mcp uninstall claude --scope project
+npx -y upb-moodle-mcp uninstall all --scope all
+```
+
+După `npm install -g upb-moodle-mcp` ai și binarele scurte: `upb-moodle-install`, `upb-moodle-uninstall`, `upb-moodle-update`, `upb-moodle-doctor`. Ele primesc aceiași argumente, fără cuvântul `install`/`uninstall`:
+
+```bash
+upb-moodle-install claude --scope project --mode plugin
+upb-moodle-uninstall claude --scope project
+```
+
+`uninstall` scoate atât pluginul, cât și serverul adăugat direct, indiferent de modul folosit la instalare. Nu atinge alte servere MCP. Setează `UPB_MOODLE_NO_AUTO_INSTALL=1` dacă vrei ca lipsa pachetului Python să fie eroare, nu instalare automată.
 
 ## Varianta 3: script automat
 

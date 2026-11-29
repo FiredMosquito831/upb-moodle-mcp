@@ -31,11 +31,56 @@ Dacă pachetul Python nu s-a instalat, după ce rezolvi cauza rulează `npm rebu
 |---|---|
 | `upb-moodle login` | te loghezi în Moodle în browser, cu UPB Login (o singură dată) |
 | `upb-moodle auth-status` | verifică dacă ești logat |
-| `upb-moodle install` | adaugă pluginul în Claude Code, Codex, opencode și Antigravity |
+| `upb-moodle install` | adaugă pluginul sau serverul MCP în toate CLI-urile |
+| `upb-moodle uninstall` | scoate pluginul și/sau serverul MCP |
 | `upb-moodle doctor` | verifică instalarea și arată ce lipsește |
 | `upb-moodle courses --faculty ETTI --year 1 --sem 1` | cursurile unei facultăți, într-un semestru |
 | `upb-moodle deadlines --days 14` | termenele din următoarele 14 zile |
 | `upb-moodle download --year 1 --sem 1 --out <folder>` | materialele unui an și semestru |
+
+### Binare pentru configurare
+
+Pachetul adaugă patru binare scurte, ca să nu scrii comanda completă:
+
+| Binar | Echivalent |
+|---|---|
+| `upb-moodle-install <target> ...` | `upb-moodle install <target> ...` |
+| `upb-moodle-uninstall <target> ...` | `upb-moodle uninstall <target> ...` |
+| `upb-moodle-update <target> ...` | `upb-moodle update <target> ...` |
+| `upb-moodle-doctor` | `upb-moodle doctor` |
+
+Targete: `claude`, `codex`, `opencode`, `opencode2`, `antigravity`, `all`.
+
+### Instalare directă prin npx (fără `npm install -g`)
+
+```bash
+# Claude Code: plugin în folderul proiectului
+npx -y upb-moodle-mcp install claude --scope project
+
+# Claude Code: doar serverul MCP, global
+npx -y upb-moodle-mcp install claude --mode mcp --scope global
+
+# Codex: server MCP în .codex/config.toml din folder
+npx -y upb-moodle-mcp install codex --scope project
+
+# opencode 1 și opencode 2 (același fișier opencode.json, chei diferite)
+npx -y upb-moodle-mcp install opencode --scope project
+npx -y upb-moodle-mcp install opencode2 --scope global
+
+# Antigravity (doar global)
+npx -y upb-moodle-mcp install antigravity --mode mcp
+
+# Toate, verificare, înlăturare
+npx -y upb-moodle-mcp install all --scope project
+npx -y upb-moodle-mcp doctor
+npx -y upb-moodle-mcp uninstall all --scope all
+```
+
+**Scope:** `global` (implicit) sau `project` (cu `--project-dir DIR`). **Mod:** `auto` (implicit: plugin acolo unde există, MCP pe opencode/opencode2), `plugin` sau `mcp` (doar serverul). `uninstall` curăță ambele mecanisme, indiferent cum ai instalat. `opencode2` scrie `mcp.servers.upb-moodle`; `opencode` scrie `mcp.upb-moodle`, deci nu se suprascriu.
+
+Detalii complete per platformă: [PLATFORMS.md](https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/docs/PLATFORMS.md).
+
+Dacă pachetul Python lipsește, launcherul îl instalează automat (prin pipx sau `pip --user`). Setează `UPB_MOODLE_NO_AUTO_INSTALL=1` ca să primești eroare în schimb.
 
 Lista completă, cu toate opțiunile: [USAGE.md](https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/docs/USAGE.md).
 

@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 import shutil
 
-from .base import MARKETPLACE, PLUGIN, Capabilities, Ctx, Harness, Step, cleanup_step, step_from_result
+from .base import MARKETPLACE, PLUGIN, Capabilities, Ctx, Harness, Step, cleanup_step, server_command, step_from_result
 
 NEEDLE = f"{PLUGIN}@{MARKETPLACE}"
 MCP_NAME = f"plugin:{PLUGIN}:{PLUGIN}"
@@ -53,8 +53,11 @@ class ClaudeHarness(Harness):
 
     def install(self, ctx: Ctx, scope: str) -> list[Step]:
         self.check_scope(scope)
+        self.check_mode(ctx)
         if not self.cli_present(ctx):
             return [Step(self.name, "install", "skipped", "CLI-ul 'claude' nu este in PATH")]
+        if self.use_mcp(ctx):
+            return self._install_mcp(ctx, scope)
         s, cwd = _claude_scope(scope), self._cwd(ctx, scope)
         steps: list[Step] = []
 
@@ -86,6 +89,27 @@ class ClaudeHarness(Harness):
         steps.append(Step(self.name, "restart", "ok", "reporneste Claude Code in folderul proiectului"))
         return steps
 
+    def _install_mcp(self, ctx: Ctx, scope: str) -> list[Step]:
+        """Doar serverul MCP, fără plugin: `claude mcp add --scope user|project`."""
+        s, cwd = _claude_scope(scope), self._cwd(ctx, scope)
+        steps: list[Step] = []
+        code, out = ctx.run(["claude", "mcp", "add", PLUGIN, "--scope", s, "--", *server_command(ctx.python)], cwd=cwd)
+        steps.append(step_from_result(self.name, f"mcp add ({scope})", code, out))
+        if code == 0 or "already" in out.lower():
+            self.record(ctx, scope, {"kind": "mcp", "scope": s})
+
+        # Nu lăsa ambele mecanisme active: serverul s-ar dubla.
+        for sc in self.capabilities.scopes:
+            cs, ccwd = _claude_scope(sc), self._cwd(ctx, sc)
+            code, out = ctx.run(["claude", "plugin", "uninstall", NEEDLE, "--scope", cs, "-y"], cwd=ccwd)
+            if sc == ("project" if scope == "global" else "global"):
+                steps.append(cleanup_step(self.name, f"plugin curatat ({sc})", code, out))
+            if sc != scope:
+                ctx.run(["claude", "mcp", "remove", PLUGIN, "--scope", cs], cwd=ccwd)
+                self.forget(ctx, sc)
+        steps.append(Step(self.name, "restart", "ok", "reporneste Claude Code"))
+        return steps
+
     def uninstall(self, ctx: Ctx, scope: str = "all") -> list[Step]:
         if not self.cli_present(ctx):
             return [Step(self.name, "uninstall", "skipped", "CLI-ul 'claude' nu este in PATH")]
@@ -94,6 +118,8 @@ class ClaudeHarness(Harness):
             s, cwd = _claude_scope(sc), self._cwd(ctx, sc)
             code, out = ctx.run(["claude", "plugin", "uninstall", NEEDLE, "--scope", s, "-y"], cwd=cwd)
             steps.append(cleanup_step(self.name, f"plugin uninstall ({sc})", code, out))
+            code, out = ctx.run(["claude", "mcp", "remove", PLUGIN, "--scope", s], cwd=cwd)
+            steps.append(cleanup_step(self.name, f"mcp remove ({sc})", code, out))
             self.forget(ctx, sc)
         return steps
 
@@ -126,9 +152,11 @@ class ClaudeHarness(Harness):
                               "instalat" if found else f"nu e instalat in scopul {sc}"))
         code, out = ctx.run(["claude", "mcp", "list"], cwd=ctx.project_dir)
         connected = MCP_NAME in out and "Connected" in out
-        if present:
-            steps.append(Step(self.name, "mcp server", "ok" if connected else "warning",
-                              "conectat" if connected else "pluginul e instalat, dar serverul nu e conectat: reporneste Claude Code"))
+        plain = f"{PLUGIN}:" in out and "Connected" in out  # server adăugat direct, fără plugin
+        if present or plain:
+            steps.append(Step(self.name, "mcp server", "ok" if (connected or plain) else "warning",
+                              "conectat" if (connected or plain)
+                              else "instalat, dar serverul nu e conectat: reporneste Claude Code"))
         else:
             steps.append(Step(self.name, "status", "error", "nu e instalat nici global, nici in folderul proiectului"))
         return steps

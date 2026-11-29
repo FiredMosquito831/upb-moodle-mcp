@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .harnesses.base import (
     DEFAULT_SOURCE,
+    MODES,
     PLUGIN,
     SCOPES,
     Ctx,
@@ -33,7 +34,7 @@ TARGETS = tuple(REGISTRY)
 UNINSTALL_SCOPES = (*SCOPES, "all")
 
 __all__ = [
-    "DEFAULT_SOURCE", "Env", "PLUGIN", "SCOPES", "TARGETS", "Step", "default_source", "doctor", "install",
+    "DEFAULT_SOURCE", "Env", "MODES", "PLUGIN", "SCOPES", "TARGETS", "Step", "default_source", "doctor", "install",
     "repo_root", "server_command", "skill_text", "sync_plugin_skill", "uninstall", "update",
 ]
 
@@ -66,6 +67,7 @@ def _dispatch(names, env, scope, action, method_name, valid_scopes):
     steps: list[Step] = []
     for name in _targets(names):
         harness = REGISTRY[name]
+        harness.check_mode(env)
         try:
             steps += getattr(harness, method_name)(env, scope)
         except UnsupportedScope as exc:
@@ -91,6 +93,7 @@ def uninstall(names: list[str] | None = None, env: Env | None = None, scope: str
     explicit = bool(names) and "all" not in names
     steps: list[Step] = []
     for name in _targets(names):
+        REGISTRY[name].check_mode(env)
         try:
             steps += REGISTRY[name].uninstall(env, scope)
         except UnsupportedScope as exc:

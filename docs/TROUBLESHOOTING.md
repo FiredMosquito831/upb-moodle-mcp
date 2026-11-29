@@ -98,6 +98,18 @@ Codex cere să marchezi folderul ca proiect de încredere. Deschide folderul și
 
 Instalatorul se oprește și nu-l modifică. Corectează fișierul (virgule, ghilimele) și rulează din nou. Există și copie `.bak` de la rularea anterioară.
 
+### OpenCode 1 și OpenCode 2 nu văd același server
+
+Au chei diferite în același fișier: `mcp.upb-moodle` (v1) și `mcp.servers.upb-moodle` (v2). Instalează pentru fiecare client: `upb-moodle install opencode --scope global` și `upb-moodle install opencode2 --scope global`. `uninstall` pe unul nu îl șterge pe celălalt. Repornește clientul după schimbare.
+
+### `--mode mcp` nu aduce skill-urile
+
+Așa e: modul `mcp` adaugă doar serverul MCP, fără plugin/skill. Folosește `upb-moodle install claude` (sau `codex`, `antigravity`) cu modul implicit `auto`/`plugin` dacă vrei skill-urile și comenzile `/upb-*`.
+
+### `npx upb-moodle-mcp install ...` spune că lipsește pachetul Python
+
+Launcherul îl instalează automat. Dacă ai setat `UPB_MOODLE_NO_AUTO_INSTALL=1`, rulează manual `pipx install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`, apoi repetă comanda.
+
 ### Antigravity: `--scope project` e sărit
 
 Așa e: Antigravity nu are instalare pe proiect. Rămâne global. Vezi [PLATFORMS.md](PLATFORMS.md).

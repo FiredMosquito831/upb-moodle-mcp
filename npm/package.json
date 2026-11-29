@@ -34,11 +34,19 @@
   "type": "commonjs",
   "bin": {
     "upb-moodle": "bin/upb-moodle.js",
-    "upb-moodle-mcp": "bin/upb-moodle-mcp.js"
+    "upb-moodle-mcp": "bin/upb-moodle-mcp.js",
+    "upb-moodle-install": "bin/upb-moodle-install.js",
+    "upb-moodle-uninstall": "bin/upb-moodle-uninstall.js",
+    "upb-moodle-update": "bin/upb-moodle-update.js",
+    "upb-moodle-doctor": "bin/upb-moodle-doctor.js"
   },
   "scripts": {
     "postinstall": "node scripts/postinstall.js",
-    "check": "node --check bin/upb-moodle.js && node --check bin/upb-moodle-mcp.js && node --check lib/run.js && node --check scripts/postinstall.js",
+    "check": "node --check bin/upb-moodle.js && node --check bin/upb-moodle-mcp.js && node --check bin/upb-moodle-install.js && node --check bin/upb-moodle-uninstall.js && node --check bin/upb-moodle-update.js && node --check bin/upb-moodle-doctor.js && node --check lib/run.js && node --check scripts/postinstall.js",
+    "add": "node bin/upb-moodle-install.js",
+    "remove": "node bin/upb-moodle-uninstall.js",
+    "update:mcp": "node bin/upb-moodle-update.js",
+    "doctor": "node bin/upb-moodle-doctor.js",
     "pack:dry": "npm pack --dry-run"
   },
   "files": [

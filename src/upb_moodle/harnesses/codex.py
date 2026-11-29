@@ -11,9 +11,10 @@ Particularitati (de aceea adaptorul e separat):
 
 from __future__ import annotations
 
+import json
 import re
 
-from .base import MARKETPLACE, PLUGIN, Capabilities, Ctx, Harness, Step, cleanup_step, step_from_result
+from .base import MARKETPLACE, PLUGIN, Capabilities, Ctx, Harness, Step, cleanup_step, server_command, step_from_result
 
 NEEDLE = f"{PLUGIN}@{MARKETPLACE}"
 TABLE = f"mcp_servers.{PLUGIN}"
@@ -68,13 +69,15 @@ class CodexHarness(Harness):
         if text and not text.endswith("\n"):
             text += "\n"
         # Sir literal (apostrof): caile Windows nu cer escape.
-        block = f"\n[{TABLE}]\ncommand = '{ctx.python}'\nargs = [\"-m\", \"upb_moodle.mcp_server\"]\n"
+        cmd = server_command(ctx.python)
+        block = f"\n[{TABLE}]\ncommand = '{cmd[0]}'\nargs = {json.dumps(cmd[1:])}\n"
         cfg.write_text(text + block, encoding="utf-8")
         return Step(self.name, "project mcp", "ok",
                     f"{cfg} (marcheaza folderul ca proiect de incredere in Codex)")
 
     def install(self, ctx: Ctx, scope: str) -> list[Step]:
         self.check_scope(scope)
+        self.check_mode(ctx)
         if scope == "project":
             steps: list[Step] = []
             if self.cli_present(ctx):
@@ -91,6 +94,8 @@ class CodexHarness(Harness):
 
         if not self.cli_present(ctx):
             return [Step(self.name, "install", "skipped", "CLI-ul 'codex' nu este in PATH")]
+        if self.use_mcp(ctx):
+            return self._install_mcp_global(ctx)
         steps = []
         code, out = ctx.run(["codex", "plugin", "marketplace", "add", ctx.source])
         steps.append(step_from_result(self.name, "marketplace add (global)", code, out))
@@ -102,6 +107,23 @@ class CodexHarness(Harness):
             self.record(ctx, "global", {"kind": "plugin", "name": NEEDLE})
         if _remove_toml_table(self._home_cfg(ctx), TABLE):
             steps.append(Step(self.name, "bloc manual scos", "ok", "il aduce acum pluginul"))
+        if _remove_toml_table(self._project_cfg(ctx), TABLE):
+            steps.append(Step(self.name, "bloc de proiect scos", "ok", "ramane doar global"))
+        self.forget(ctx, "project")
+        return steps
+
+    def _install_mcp_global(self, ctx: Ctx) -> list[Step]:
+        """Doar serverul MCP global, fără plugin: `codex mcp add`."""
+        steps: list[Step] = []
+        code, out = ctx.run(["codex", "mcp", "add", PLUGIN, "--", *server_command(ctx.python)])
+        steps.append(step_from_result(self.name, "mcp add (global)", code, out))
+        if code == 0 or "already" in out.lower():
+            self.record(ctx, "global", {"kind": "mcp", "scope": "global"})
+
+        code, out = ctx.run(["codex", "plugin", "remove", NEEDLE])
+        steps.append(cleanup_step(self.name, "plugin curatat", code, out))
+        code, out = ctx.run(["codex", "plugin", "marketplace", "remove", MARKETPLACE])
+        steps.append(cleanup_step(self.name, "marketplace curatat", code, out))
         if _remove_toml_table(self._project_cfg(ctx), TABLE):
             steps.append(Step(self.name, "bloc de proiect scos", "ok", "ramane doar global"))
         self.forget(ctx, "project")
@@ -122,6 +144,8 @@ class CodexHarness(Harness):
                 steps.append(cleanup_step(self.name, "plugin remove (global)", code, out))
                 code, out = ctx.run(["codex", "plugin", "marketplace", "remove", MARKETPLACE])
                 steps.append(cleanup_step(self.name, "marketplace remove (global)", code, out))
+                code, out = ctx.run(["codex", "mcp", "remove", PLUGIN])
+                steps.append(cleanup_step(self.name, "mcp remove (global)", code, out))
             else:
                 steps.append(Step(self.name, "global uninstall", "skipped", "CLI-ul 'codex' nu este in PATH"))
             _remove_toml_table(self._home_cfg(ctx), TABLE)
@@ -130,9 +154,10 @@ class CodexHarness(Harness):
 
     def update(self, ctx: Ctx, scope: str) -> list[Step]:
         self.check_scope(scope)
-        if scope == "project":
+        self.check_mode(ctx)
+        if scope == "project" or self.use_mcp(ctx):
             return [Step(self.name, "update", "skipped",
-                         "serverul de proiect foloseste pachetul instalat; actualizeaza cu pip install -e .")]
+                         "serverul MCP foloseste pachetul instalat; actualizeaza cu pip install -e . sau pipx install --force")]
         if not self.cli_present(ctx):
             return [Step(self.name, "update", "skipped", "CLI-ul 'codex' nu este in PATH")]
         steps = []
@@ -151,9 +176,14 @@ class CodexHarness(Harness):
         else:
             global_ok = False
             steps.append(Step(self.name, "global", "skipped", "CLI-ul 'codex' nu este in PATH"))
+        home = self._home_cfg(ctx)
+        global_mcp_ok = home.exists() and f"[{TABLE}]" in home.read_text(encoding="utf-8")
         if global_ok:
             present.append("global")
             steps.append(Step(self.name, "global", "ok", "instalat (plugin)"))
+        elif global_mcp_ok:
+            present.append("global")
+            steps.append(Step(self.name, "global", "ok", "instalat (MCP in ~/.codex/config.toml)"))
         elif self.cli_present(ctx):
             steps.append(Step(self.name, "global", "skipped", "nu e instalat global"))
 

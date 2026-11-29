@@ -25,6 +25,7 @@ PLUGIN = "upb-moodle"
 MARKETPLACE = "upb-moodle-marketplace"
 DEFAULT_SOURCE = "FiredMosquito831/upb-moodle-mcp"
 SCOPES = ("global", "project")
+MODES = ("auto", "plugin", "mcp")
 
 Runner = Callable[..., tuple[int, str]]
 
@@ -55,6 +56,7 @@ class Ctx:
     run: Runner = default_run
     which: Callable[[str], str | None] = shutil.which
     python: str = sys.executable
+    mode: str = "auto"  # auto = plugin acolo unde se poate, altfel MCP; plugin / mcp = explicit
 
 
 @dataclass
@@ -123,6 +125,18 @@ class Harness:
     name = ""
     cli: str | None = None  # executabilul verificat cu which; None = harness-ul e configurat prin fisiere
     capabilities = Capabilities(scopes=SCOPES, needs_restart=False, notes="")
+    # 'plugin' = mecanismul nativ cu skill-uri; 'mcp' = doar serverul MCP.
+    modes: tuple[str, ...] = ("auto", "plugin", "mcp")
+
+    def use_mcp(self, ctx: Ctx) -> bool:
+        """Ce mecanism folosim: explicit 'mcp', sau 'auto' pe harness-urile fara plugin."""
+        return ctx.mode == "mcp" or (ctx.mode == "auto" and "plugin" not in self.modes)
+
+    def check_mode(self, ctx: Ctx) -> None:
+        if ctx.mode not in MODES or (ctx.mode != "auto" and ctx.mode not in self.modes):
+            raise ValueError(
+                f"{self.name} nu suporta modul '{ctx.mode}'. Suporta: {', '.join(self.modes)} (sau auto)."
+            )
 
     # ---- scopuri ----
 

@@ -53,6 +53,7 @@ Harness-urile sunt adaptoare izolate (vezi [HARNESSES.md](HARNESSES.md)). Pentru
 1. **Modul nou** în `src/upb_moodle/harnesses/<nume>.py`, cu o clasă care moștenește `Harness`:
    - `name` și `cli` (executabilul verificat cu `which`, sau `None` dacă harness-ul e configurat prin fișiere);
    - `capabilities = Capabilities(scopes=..., needs_restart=..., notes=...)`: strict ce suportă;
+   - `modes` (implicit `auto/plugin/mcp`; pune `("auto", "mcp")` dacă nu are plugin) și `check_mode(ctx)` în `install`/`update`/`uninstall`;
    - `install(ctx, scope)`, `uninstall(ctx, scope)`, `doctor(ctx)`, și `update` dacă diferă de install.
 2. **Evidență:** la fiecare scriere, `self.record(ctx, scope, {...})`. La dezinstalare, șterge doar ce ai înregistrat și intrările tale cu numele `upb-moodle`.
 3. **Scopuri:** `self.check_scope(scope)` la început. Pentru `uninstall`, `self.expand(scope)` (`all` = scopurile suportate).

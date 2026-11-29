@@ -271,6 +271,96 @@ class OpencodeTests(IsolatedTest):
         self.assertIn("exa", after["mcp"])
 
 
+class Opencode2Tests(IsolatedTest):
+    def test_global_writes_mcp_servers_and_keeps_opencode_v1_key(self):
+        env = make_env(self.home, run=Recorder())
+        cfg = self.home / ".config" / "opencode" / "opencode.json"
+        cfg.parent.mkdir(parents=True, exist_ok=True)
+        cfg.write_text(json.dumps({"mcp": {"context7": {"type": "remote", "url": "https://example.invalid"}}}),
+                       encoding="utf-8")
+        REGISTRY["opencode2"].install(env, "global")
+        data = json.loads(cfg.read_text(encoding="utf-8"))
+        self.assertEqual(data["mcp"]["servers"]["upb-moodle"]["command"],
+                         ["C:/Python313/python.exe", "-m", "upb_moodle.mcp_server"])
+        self.assertIn("context7", data["mcp"])
+
+    def test_project_install_and_uninstall_leave_opencode_v1_entry(self):
+        env = make_env(self.home, run=Recorder())
+        cfg = env.project_dir / "opencode.json"
+        cfg.write_text(json.dumps({"mcp": {
+            "upb-moodle": {"type": "local", "command": ["python", "-m", "upb_moodle.mcp_server"]},
+            "exa": {"type": "remote", "url": "https://example.invalid"},
+        }}), encoding="utf-8")
+        REGISTRY["opencode2"].install(env, "project")
+        data = json.loads(cfg.read_text(encoding="utf-8"))
+        self.assertIn("upb-moodle", data["mcp"])  # varianta 1 ramane
+        self.assertEqual(data["mcp"]["servers"]["upb-moodle"]["type"], "local")
+
+        REGISTRY["opencode2"].uninstall(env, "project")
+        after = json.loads(cfg.read_text(encoding="utf-8"))
+        self.assertNotIn("servers", after["mcp"])
+        self.assertIn("upb-moodle", after["mcp"])
+        self.assertIn("exa", after["mcp"])
+
+    def test_auto_mode_for_opencode2_is_mcp(self):
+        env = make_env(self.home, run=Recorder())
+        self.assertTrue(REGISTRY["opencode2"].use_mcp(env))
+        self.assertEqual(env.mode, "auto")
+        with self.assertRaises(ValueError):
+            REGISTRY["opencode2"].check_mode(type("Ctx", (), {"mode": "plugin"})())
+
+    def test_invalid_json_is_never_overwritten(self):
+        env = make_env(self.home, run=Recorder())
+        cfg = env.project_dir / "opencode.json"
+        cfg.write_text("{ nu e json", encoding="utf-8")
+        steps = REGISTRY["opencode2"].install(env, "project")
+        self.assertEqual(steps[0].status, "error")
+        self.assertEqual(cfg.read_text(encoding="utf-8"), "{ nu e json")
+
+
+class ModeTests(IsolatedTest):
+    def test_claude_mcp_only_uses_mcp_add_and_removes_plugin(self):
+        run = Recorder()
+        env = make_env(self.home, run=run)
+        env.mode = "mcp"
+        REGISTRY["claude"].install(env, "project")
+        self.assertTrue(any(c[:3] == ["claude", "mcp", "add"] and "--scope" in c and "project" in c
+                            for c in run.commands))
+        self.assertTrue(any(c[:3] == ["claude", "plugin", "uninstall"] for c in run.commands))
+
+    def test_codex_mcp_only_uses_mcp_add_and_no_plugin(self):
+        run = Recorder()
+        env = make_env(self.home, run=run)
+        env.mode = "mcp"
+        REGISTRY["codex"].install(env, "global")
+        self.assertTrue(any(c[:3] == ["codex", "mcp", "add"] for c in run.commands))
+        self.assertFalse(any(c[:3] == ["codex", "plugin", "add"] for c in run.commands))
+
+    def test_antigravity_mcp_only_skips_plugin_install(self):
+        run = Recorder()
+        env = make_env(self.home, run=run, source=str(Path(self.tmp.name)))
+        env.mode = "mcp"
+        REGISTRY["antigravity"].install(env, "global")
+        self.assertTrue(any(c[:3] == ["agy", "mcp", "add"] for c in run.commands))
+        self.assertFalse(any(c[:3] == ["agy", "plugin", "install"] for c in run.commands))
+
+    def test_uninstall_removes_both_mechanisms(self):
+        run = Recorder()
+        env = make_env(self.home, run=run)
+        env.mode = "mcp"
+        REGISTRY["claude"].uninstall(env, "all")
+        self.assertTrue(any(c[:3] == ["claude", "mcp", "remove"] for c in run.commands))
+        self.assertTrue(any(c[:3] == ["claude", "plugin", "uninstall"] for c in run.commands))
+
+    def test_unknown_mode_is_rejected(self):
+        env = make_env(self.home)
+        env.mode = "planet"
+        with self.assertRaises(ValueError):
+            install.install(["claude"], env)
+        with self.assertRaises(ValueError):
+            install.uninstall(["claude"], env)
+
+
 class AntigravityTests(IsolatedTest):
     def test_project_scope_is_refused_explicitly(self):
         env = make_env(self.home, run=Recorder())
@@ -323,7 +413,7 @@ class DispatcherIsolationTests(IsolatedTest):
     def test_doctor_covers_every_harness_and_package(self):
         steps = install.doctor(make_env(self.home, run=Recorder(output="")))
         targets = {s.target for s in steps}
-        self.assertTrue({"claude", "codex", "opencode", "antigravity", "package", "security"} <= targets)
+        self.assertTrue({"claude", "codex", "opencode", "opencode2", "antigravity", "package", "security"} <= targets)
 
 
 class CliPerHarnessTests(unittest.TestCase):
@@ -335,6 +425,10 @@ class CliPerHarnessTests(unittest.TestCase):
         self.assertEqual(args.scope, "all")
         args = parser.parse_args(["opencode", "doctor"])
         self.assertEqual(args.harness_action, "doctor")
+        args = parser.parse_args(["opencode2", "install", "--scope", "project", "--mode", "mcp"])
+        self.assertEqual((args.harness, args.scope, args.mode), ("opencode2", "project", "mcp"))
+        args = parser.parse_args(["install", "claude", "--mode", "plugin"])
+        self.assertEqual(args.mode, "plugin")
 
     def test_antigravity_project_scope_is_rejected_by_the_parser(self):
         with self.assertRaises(SystemExit):

@@ -106,8 +106,11 @@ Serverul e același peste tot: comanda `upb-moodle-mcp`, care pornește prin std
 |---|---|---|---|
 | Claude Code | `upb-moodle install claude` (scope user, implicit) | `upb-moodle install claude --scope project` | global: `~/.claude/settings.json`; folder: `<folder>/.claude/settings.json` |
 | Codex | `upb-moodle install codex` | `upb-moodle install codex --scope project` | global: `~/.codex/config.toml`; folder: `<folder>/.codex/config.toml` |
-| opencode | `upb-moodle install opencode` | `upb-moodle install opencode --scope project` | global: `~/.config/opencode/opencode.json`; folder: `<folder>/opencode.json` |
+| opencode | `upb-moodle install opencode` | `upb-moodle install opencode --scope project` | global: `~/.config/opencode/opencode.json` (`mcp.upb-moodle`); folder: `<folder>/opencode.json` |
+| opencode2 | `upb-moodle install opencode2` | `upb-moodle install opencode2 --scope project` | același fișier, cheia `mcp.servers.upb-moodle` |
 | Antigravity | `upb-moodle install antigravity` | nu are | `agy mcp add` (global) |
+
+Același lucru prin npx: `npx -y upb-moodle-mcp install <client> --scope global|project --mode auto|plugin|mcp`. Binarele scurte după `npm install -g`: `upb-moodle-install`, `upb-moodle-uninstall`, `upb-moodle-update`, `upb-moodle-doctor`.
 
 Ce înseamnă scope-ul pentru fiecare:
 

@@ -52,7 +52,8 @@ Fără instalare globală, după ce ai npm: `npx upb-moodle-mcp auth-status`.
 |---|---|
 | `pipx install git+…` sau `npm install -g upb-moodle-mcp` | instalează `upb-moodle` și serverul MCP (pachetul Python, izolat de restul Python-ului) |
 | `upb-moodle login` | te loghezi în Moodle în browser, cu UPB Login (o singură dată) |
-| `upb-moodle install` | adaugă pluginul în Claude Code, Codex, opencode și Antigravity |
+| `upb-moodle install` | adaugă pluginul sau serverul MCP în Claude Code, Codex, opencode, opencode2 și Antigravity |
+| `upb-moodle uninstall` | scoate pluginul și/sau serverul MCP, din scopul ales |
 | `upb-moodle doctor` | verifică instalarea și arată ce lipsește |
 
 Doar pentru folderul curent: `upb-moodle install --scope project`. Dacă nu ai Edge sau Chrome, login-ul cere Chromium: rulează comanda pe care o afișează `upb-moodle login` (conține Python-ul în care e instalat pachetul).
@@ -68,6 +69,9 @@ upb-moodle login                              # token (browser; UPB Login + cod 
 upb-moodle auth-status                        # ești logat?
 upb-moodle install                            # configurează toate CLI-urile (global)
 upb-moodle install claude --scope project     # doar folderul curent
+upb-moodle install codex --mode mcp           # doar serverul MCP, global
+upb-moodle install opencode2 --scope project  # OpenCode 2, în proiect
+upb-moodle uninstall claude --scope project   # scoate pluginul și MCP-ul din folder
 upb-moodle codex doctor                       # un singur harness: install|update|uninstall|doctor
 upb-moodle doctor                             # starea instalării
 upb-moodle deadlines --days 14
