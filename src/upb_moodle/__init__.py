@@ -1,5 +1,5 @@
 """Acces programatic la platforma Moodle POLITEHNICA București: client REST, CLI si server MCP."""
 
-__version__ = "0.2.5"
+__version__ = "0.2.6"
 # Ziua release-ului (UTC). Pinul de lansare foloseste --exclude-newer cu aceasta data. Scris de scripts/release.py.
 RELEASE_DATE = "2026-11-29T00:00:00Z"
