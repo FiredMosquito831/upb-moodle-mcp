@@ -23,7 +23,18 @@
         "automatizare Moodle",
         "Moodle POLITEHNICA București"
       ],
-      "llms": "Server MCP, CLI și plugin pentru Moodle POLITEHNICA București, cu {tools} de unelte, {commands} de comenzi și cinci harness-uri."
+      "llms": "Server MCP, CLI și plugin pentru Moodle POLITEHNICA București, cu {tools} de unelte, {commands} de comenzi și cinci harness-uri.",
+      "features": [
+        "Listează cursurile după facultate, program, an, semestru și serie",
+        "Descarcă materialele unui curs sau ale unui an, în paralel",
+        "Citește temele, starea trimiterii și feedbackul",
+        "Trimite teme, cu confirmare",
+        "Citește forumurile și răspunde cu confirmare",
+        "Citește notele tuturor cursurilor",
+        "Răspunde la quizuri, cu o a doua aprobare la trimitere",
+        "Vede notificările și termenele",
+        "Apelează orice funcție Web Service Moodle disponibilă pentru token"
+      ]
     },
     "en": {
       "title": "upb-moodle: POLITEHNICA Moodle MCP server for AI agents",
@@ -47,7 +58,18 @@
         "Moodle automation",
         "POLITEHNICA Bucharest Moodle"
       ],
-      "llms": "MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle, with {tools} tools, {commands} commands and five harnesses."
+      "llms": "MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle, with {tools} tools, {commands} commands and five harnesses.",
+      "features": [
+        "List courses by faculty, programme, year, semester and series",
+        "Download one course or a whole year, in parallel",
+        "Read assignments, submission state and feedback",
+        "Submit assignments with confirmation",
+        "Read forums and reply with confirmation",
+        "Read the grades of every course",
+        "Answer quizzes, with a second approval before submitting",
+        "See notifications and deadlines",
+        "Call any Moodle Web Service function the token exposes"
+      ]
     }
   },
   "pages": {

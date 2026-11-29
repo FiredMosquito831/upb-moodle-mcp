@@ -43,8 +43,11 @@ LANG_LABEL = {"ro": "Română", "en": "English"}
 LANG_SHORT = {"ro": "RO", "en": "EN"}
 HTML_LANG = {"ro": "ro", "en": "en"}
 
-# Pages that get TechArticle structured data: the guide and reference pages.
-TECH_ARTICLE_PAGES = ("install", "quick-start", "commands", "tools", "guides", "troubleshooting")
+# Pages that get TechArticle structured data: every deep page, as the brief requires.
+TECH_ARTICLE_PAGES = (
+    "install", "quick-start", "commands", "tools", "guides", "faq",
+    "troubleshooting", "about", "license",
+)
 
 # --------------------------------------------------------------------------- helpers
 
@@ -451,7 +454,7 @@ def load_seo() -> dict:
         block = seo["site"].get(lang)
         if not block:
             die(f"seo.json: missing site/{lang}")
-        for key in ("title", "description", "keywords", "primary"):
+        for key in ("title", "description", "keywords", "primary", "features"):
             if not block.get(key):
                 die(f"seo.json: site/{lang} missing {key}")
     return seo
@@ -1061,6 +1064,7 @@ def build_jsonld(site: dict, page: dict, lang: str, canonical: str, meta: dict) 
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                 "license": site["license"]["url"],
                 "isAccessibleForFree": True,
+                "featureList": meta.get("features", []),
                 "codeRepository": site["repo"],
                 "author": {"@type": "Person", "name": site["author"], "url": site["author_url"]},
             }
@@ -1076,7 +1080,13 @@ def build_jsonld(site: dict, page: dict, lang: str, canonical: str, meta: dict) 
                 "inLanguage": HTML_LANG[lang],
                 "description": meta["description"],
                 "about": {"@type": "SoftwareApplication", "name": site["name"], "url": site["url"]},
-                "proficiencyLevel": "Beginner" if page["id"] in ("install", "quick-start") else "Expert",
+                "proficiencyLevel": (
+                    "Beginner"
+                    if page["id"] in ("install", "quick-start")
+                    else "General"
+                    if page["id"] in ("about", "license")
+                    else "Expert"
+                ),
                 "author": {"@type": "Person", "name": site["author"], "url": site["author_url"]},
                 "isPartOf": {"@type": "WebSite", "name": site["name"], "url": site["url"]},
             }
@@ -1435,6 +1445,10 @@ def gate_lengths(seo: dict) -> None:
             problems.append(f"seo.json {name}/{lang}: title is {len(block['title'])} characters")
         if not 120 <= len(block["description"]) <= 160:
             problems.append(f"seo.json {name}/{lang}: description is {len(block['description'])} characters")
+    for lang in LANGS:
+        features = seo["site"][lang].get("features") or []
+        if not 5 <= len(features) <= 12:
+            problems.append(f"seo.json site/{lang}: {len(features)} featureList entries, expected 5-12")
     if problems:
         die("SEO length gate failed:\n  " + "\n  ".join(problems))
 
@@ -1947,6 +1961,8 @@ def render(site: dict, pages: list[dict], ctx: dict) -> dict[str, bytes]:
     gate_tokens(load_json(SITE_SRC / "design-tokens.json"), files["assets/style.css"].decode("utf-8"))
     gate_contrast(load_json(SITE_SRC / "design-tokens.json"))
     gate_language(pages, files)
+    for lang in LANGS:
+        gate_words(files, pages, lang)
     gate_counts(ctx, files, pages)
     gate_diagrams(files)
     gate_claims(pages)
