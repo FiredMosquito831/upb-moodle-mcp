@@ -159,73 +159,101 @@ upb-moodle call mod_forum_get_forums_by_courses --json-params '{"courseids":[547
 
 ## Instalare și întreținere
 
-Aceste comenzi configurează pluginul sau serverul MCP în Claude Code, Codex, opencode, opencode2 și Antigravity. Detalii pe platformă: [PLATFORMS.md](PLATFORMS.md).
+Aceste comenzi configurează pluginul/skill-urile și serverul MCP în Claude Code, Codex, opencode, opencode2 și Antigravity. Detalii pe platformă: [PLATFORMS.md](PLATFORMS.md).
+
+### Skill-uri incluse
+
+| Skill | Rol |
+|---|---|
+| `upb-moodle` | configurare, siguranță, regulile MCP (implicit) |
+| `materials-sync` | sincronizare add-only, scratch, dimensiune + SHA-256, structură de foldere |
+| `study-pack` | sinteză, cheatsheet, glosar, quiz, flashcards, manifest de acoperire |
+| `homework-submit` | rezolvare completă, verificare, humanizer, aprobare înainte de trimitere |
+| `study-method` | spec-first, un scriitor per fișier, verificare independentă, handoff |
+| `student-profile` | preferințe locale, fără secrete; global + override de proiect |
+| `humanizer` | skill MIT vendored din `blader/humanizer` v4.0.0, pentru stil după verificare |
+
+Preseturi: `full` (toate, implicit), `core`, `study` (fără humanizer), `skills-only` (fără MCP), `humanizer-only`. Pentru combinații arbitrare folosește `--skills` și `--no-mcp`; se creează un bundle local în `~/.upb-moodle/state/bundles/`.
 
 ### Comenzi per harness
 
-Fiecare harness are propriile comenzi, care merg doar la adaptorul lui: `upb-moodle claude install`, `upb-moodle codex doctor` etc. Ce suportă fiecare (scopuri, fișiere, restart) e în [HARNESSES.md](HARNESSES.md).
-
 | Comandă | Opțiuni |
 |---|---|
-| `claude install\|update` | `--scope global\|project`, `--project-dir DIR`, `--source SURSA`, `--mode auto\|plugin\|mcp` |
-| `claude uninstall` | `--scope global\|project\|all` (implicit `all`), `--project-dir DIR`, `--mode` |
+| `claude install\|update` | `--scope global\|local\|project`, `--project-dir DIR`, `--source SURSA`, `--mode`, `--preset`, `--skills`, `--no-mcp` |
+| `claude uninstall` | `--scope global\|local\|project\|all` (implicit `all`), `--project-dir DIR` |
 | `claude doctor` | `--project-dir DIR` |
 | `codex` ... | la fel ca `claude` |
-| `opencode` ... | la fel ca `claude`, fără `--source` (doar MCP) |
-| `opencode2` ... | la fel ca `opencode`; scrie `mcp.servers` în același fișier |
-| `antigravity install\|update` | `--source SURSA`, `--mode`. Doar `global`: `--scope project` e eroare |
+| `opencode` ... | la fel, fără `--source`; scrie `mcp.<nume>` și skill-uri în `.opencode/skills/` |
+| `opencode2` ... | la fel; scrie `mcp.servers.<nume>` în același fișier |
+| `antigravity install\|update` | `--source`, `--mode`, `--preset`, `--skills`, `--no-mcp`. Doar `global` |
 | `antigravity uninstall\|doctor` | la fel, fără scop de proiect |
 
-Exemplu: `upb-moodle claude install --scope project --mode mcp` adaugă doar serverul MCP în folderul curent.
+`project` e alias pentru `local`: configurează doar folderul proiectului. Implicit e `global`.
 
 ### `install [TARGET ...]`
+
 TARGET: `claude`, `codex`, `opencode`, `opencode2`, `antigravity` sau `all` (implicit `all`).
 
 | Opțiune | Implicit | Rol |
 |---|---|---|
-| `--scope global\|project` | `global` | `global`: pentru tot calculatorul. `project`: doar folderul proiectului |
-| `--project-dir DIR` | folderul curent | folderul proiectului, pentru `--scope project` |
-| `--source SURSA` | `FiredMosquito831/upb-moodle-mcp` (GitHub) | marketplace-ul (cale locală sau `owner/repo`). Folosește o cale locală doar când lucrezi la pachet |
-| `--mode auto\|plugin\|mcp` | `auto` | `auto`: plugin acolo unde se poate (Claude, Codex, agy), altfel MCP; `plugin`: plugin + skill-uri; `mcp`: doar serverul MCP |
+| `--scope global\|local\|project` | `global` | `global`: tot calculatorul; `local`/`project`: doar folderul proiectului |
+| `--project-dir DIR` | folderul curent | folderul proiectului pentru `local`/`project` |
+| `--source SURSA` | GitHub | marketplace-ul (cale locală sau `owner/repo`) |
+| `--preset PRESET` | `full` | `full`, `core`, `study`, `skills-only`, `humanizer-only` (aliasuri: `all`, `skills`, `humanizer`, `none`) |
+| `--skills LIST` | — | skill-uri specifice, separate prin virgulă, repetabil |
+| `--no-mcp` | — | doar skill-urile, fără serverul MCP |
+| `--mode auto\|plugin\|mcp` | `auto` | `auto`: plugin unde există, MCP pe opencode; `mcp`: doar serverul |
 
-`opencode` și `opencode2` au doar modul MCP (fișier de configurare). `plugin` pe ele e refuzat explicit.
-
-Comanda e idempotentă: o rulare repetată nu dublează nimic. Schimbarea de scop curăță celălalt scop.
+Comanda e idempotentă; schimbarea de scop curăță celălalt scop pentru același harness.
 
 ```powershell
-upb-moodle install                                           # toate, global, mod auto
-upb-moodle install claude codex --scope project              # doar folderul curent
-upb-moodle install claude --mode mcp --scope global          # doar serverul MCP, global
-upb-moodle install opencode2 --scope project --mode mcp      # OpenCode 2, în proiect
+upb-moodle install                                        # toate, global, preset full
+upb-moodle install claude --scope local                   # recomandat: doar proiectul
+upb-moodle install codex --skills materials-sync,study-pack --no-mcp
+upb-moodle install opencode2 --scope local --preset study
 ```
 
-Același lucru direct prin npm/npx:
+Prin npm/npx:
 
 ```bash
-npx -y upb-moodle-mcp install claude --scope project --mode mcp
-npx -y upb-moodle-mcp install opencode2 --scope global
-upb-moodle-install codex --mode mcp        # binar scurt, după npm install -g
+npx -y upb-moodle-mcp install claude --scope local
+npx -y upb-moodle-mcp install codex --preset skills-only
+upb-moodle-install claude --scope project          # binar scurt după npm install -g
 ```
 
 ### `update [TARGET ...]`
-Aduce ultima versiune din marketplace. Opțiunile sunt cele de la `install`, inclusiv `--mode`. Pentru modul `mcp`, pachetul se actualizează cu `pipx install --force` (nu există marketplace de actualizat). Claude Code trebuie repornit ca să intre în vigoare.
+
+Actualizează pluginul din marketplace; aceleași opțiuni ca `install`. În mod `mcp`, pachetul se actualizează cu `pipx install --force`. Repornește clientul după update.
 
 ### `uninstall [TARGET ...]`
-Elimină configurarea (plugin **și** server MCP, indiferent de modul în care a fost adăugat). `--scope global|project|all` (implicit `all`), `--project-dir`, `--source`, `--mode`. Nu șterge pachetul Python: pașii complet de dezinstalare sunt în [INSTALL.md](INSTALL.md#dezinstalare).
+
+Elimină configurarea: pluginul **și** serverul MCP adăugat direct, skill-urile și bundle-urile locale. `--scope global|local|project|all` (implicit `all`). Nu șterge pachetul Python; vezi [INSTALL.md](INSTALL.md#dezinstalare).
 
 ```bash
-npx -y upb-moodle-mcp uninstall claude --scope project
-npx -y upb-moodle-mcp uninstall all --mode mcp
-upb-moodle-uninstall opencode2           # binar scurt
+npx -y upb-moodle-mcp uninstall claude --scope local
+upb-moodle-uninstall all
 ```
 
-### `doctor`
-Verifică starea fără să modifice nimic: fiecare platformă, instalările de proiect, sursa tokenului, `.env`, procesele MCP pornite, versiunea pachetului. Cod `3` dacă e o problemă.
+### `profile show|set|clear`
 
-Ultima linie, `functii Moodle`, face un singur apel de citire (`core_webservice_get_site_info`) și arată versiunea Moodle a site-ului și funcțiile folosite de pachet care lipsesc de pe site: `obligatorii lipsa` (status `warning`, o unealtă nu va merge) și `optionale lipsa` (codul merge și fără ele; de exemplu `mod_page_get_pages_by_courses` pe un site fără mod_page). Fără token e `skipped`; dacă site-ul nu răspunde sau tokenul nu merge, e `warning`. Nu schimbă codul de ieșire.
+Profilul studentului e `~/.upb-moodle/profile.json`, cu override opțional în `<proiect>/.upb-moodle/profile.json`. Nu stochează tokenuri, parole sau emailuri.
+
+```powershell
+upb-moodle profile show
+upb-moodle profile show --scope local --project-dir D:\Projects2\upbMoodleMcp
+upb-moodle profile set --scope global --set preferences.language=ro --set academic.series=B
+upb-moodle profile clear --scope local --project-dir D:\Projects2\upbMoodleMcp
+```
+
+Valorile sunt JSON când e posibil (`true`, `15`, `["sinteza","quiz"]`), altfel text. Scrierea e atomică, cu `.bak`.
+
+### `doctor`
+
+Verifică fiecare harness, scope-urile, sursa tokenului, `.env`, procesele MCP și versiunea pachetului. Cod `3` dacă e o problemă. Linia `functii Moodle` arată funcțiile Moodle lipsă; `optionale lipsa` nu blochează.
 
 ### `sync-plugin`
-Pentru dezvoltare: copiază `src/upb_moodle/data/SKILL.md` în `plugins/upb-moodle/skills/`. Rulează-l după ce modifici skill-ul.
+
+Dezvoltare: rescrie toate variantele de plugin din fișierele canonice `src/upb_moodle/data/`. Rulează după ce modifici un skill sau o comandă.
 
 ## Variabile de mediu
 

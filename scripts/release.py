@@ -118,25 +118,60 @@ class JsonField:
         return True
 
 
+PRESET_PLUGINS = ("upb-moodle", "upb-moodle-core", "upb-moodle-study", "upb-moodle-skills", "upb-moodle-humanizer")
+PRESET_MCP = {"upb-moodle": True, "upb-moodle-core": True, "upb-moodle-study": True,
+              "upb-moodle-skills": False, "upb-moodle-humanizer": False}
+PRESET_SKILLS = {
+    "upb-moodle": ("upb-moodle", "materials-sync", "study-pack", "homework-submit", "study-method", "student-profile", "humanizer"),
+    "upb-moodle-core": ("upb-moodle",),
+    "upb-moodle-study": ("upb-moodle", "materials-sync", "study-pack", "homework-submit", "study-method", "student-profile"),
+    "upb-moodle-skills": ("upb-moodle", "materials-sync", "study-pack", "homework-submit", "study-method", "student-profile", "humanizer"),
+    "upb-moodle-humanizer": ("humanizer",),
+}
+
+
 def locations() -> list:
     """Fiecare copie a versiunii sau a datei. Primele doua sunt sursele de adevar."""
-    return [
+    fields = [
         TextField("pyproject.toml", r'^version = "(?P<value>[^"]+)"$', "version", "[project].version"),
         TextField("src/upb_moodle/__init__.py", r'^RELEASE_DATE = "(?P<value>[^"]+)"$', "date", "RELEASE_DATE"),
         TextField("src/upb_moodle/__init__.py", r'^__version__ = "(?P<value>[^"]+)"$', "version", "__version__"),
-        JsonField("plugins/upb-moodle/.claude-plugin/plugin.json", ("version",), "version", "plugin Claude"),
-        JsonField("plugins/upb-moodle/.codex-plugin/plugin.json", ("version",), "version", "plugin Codex"),
-        JsonField("plugins/upb-moodle/plugin.json", ("version",), "version", "plugin Antigravity"),
         JsonField(".claude-plugin/marketplace.json", ("metadata", "version"), "version", "marketplace"),
         JsonField("npm/package.json", ("version",), "version", "pachet npm"),
     ]
+    for preset in PRESET_PLUGINS:
+        fields += [
+            JsonField(f"plugins/{preset}/.claude-plugin/plugin.json", ("version",), "version", f"Claude {preset}"),
+            JsonField(f"plugins/{preset}/.codex-plugin/plugin.json", ("version",), "version", f"Codex {preset}"),
+            JsonField(f"plugins/{preset}/plugin.json", ("version",), "version", f"Agy {preset}"),
+        ]
+    return fields
 
 
 def copies() -> list[tuple[str, str]]:
     """(sursa, copie): copia trebuie sa fie identica octet cu octet."""
-    return [
-        ("src/upb_moodle/data/SKILL.md", "plugins/upb-moodle/skills/upb-moodle/SKILL.md"),
-    ]
+    root = Path(__file__).resolve().parents[1]
+    pairs: list[tuple[str, str]] = []
+    for preset, skills in PRESET_SKILLS.items():
+        for skill in skills:
+            source_dir = root / "src/upb_moodle/data" if skill == "upb-moodle" else root / "src/upb_moodle/data/skills" / skill
+            for path in sorted(source_dir.rglob("*")):
+                if not path.is_file():
+                    continue
+                rel = path.relative_to(source_dir).as_posix()
+                source = path.relative_to(root).as_posix()
+                if skill == "upb-moodle":
+                    if rel != "SKILL.md":
+                        continue
+                    target = f"plugins/{preset}/skills/upb-moodle/SKILL.md"
+                else:
+                    target = f"plugins/{preset}/skills/{skill}/{rel}"
+                pairs.append((source, target))
+        if "upb-moodle" in skills and PRESET_MCP[preset]:
+            for path in sorted((root / "src/upb_moodle/data/commands").glob("*.md")):
+                pairs.append((path.relative_to(root).as_posix(),
+                              f"plugins/{preset}/commands/{path.name}"))
+    return pairs
 
 
 def sources(root: Path) -> tuple[str, str]:

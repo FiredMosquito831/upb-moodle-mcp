@@ -42,4 +42,11 @@ upb-moodle-mcp = "upb_moodle.mcp_server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-upb_moodle = ["data/*.md"]
+upb_moodle = [
+  "data/*.md",
+  "data/commands/*.md",
+  "data/skills/*/SKILL.md",
+  "data/skills/*/LICENSE*",
+  "data/skills/*/ATTRIBUTION.md",
+  "data/skills/*/reference/*.md",
+]

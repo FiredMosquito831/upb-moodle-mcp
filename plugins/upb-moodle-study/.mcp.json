@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "upb-moodle": {
+      "command": "upb-moodle-mcp",
+      "args": []
+    }
+  }
+}

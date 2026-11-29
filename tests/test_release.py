@@ -55,29 +55,21 @@ def load_release_script():
 class ReleaseScriptTests(unittest.TestCase):
     """scripts/release.py pe o copie a fisierelor de versiune, intr-un folder temporar (fara git)."""
 
-    FILES = [
-        "pyproject.toml",
-        "src/upb_moodle/__init__.py",
-        "src/upb_moodle/data/SKILL.md",
-        "plugins/upb-moodle/.claude-plugin/plugin.json",
-        "plugins/upb-moodle/.codex-plugin/plugin.json",
-        "plugins/upb-moodle/plugin.json",
-        "plugins/upb-moodle/skills/upb-moodle/SKILL.md",
-        ".claude-plugin/marketplace.json",
-        "npm/package.json",
-        "README.md",
-    ]
-
     def setUp(self):
         import shutil
 
         self.release = load_release_script()
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
-        for name in self.FILES:
+        files = {field.path for field in self.release.locations()}
+        files.update(source for source, _target in self.release.copies())
+        files.update(target for _source, target in self.release.copies())
+        files.update({"README.md", ".claude-plugin/marketplace.json"})
+        for name in sorted(files):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / name, target)
+        self.files = files
         (self.root / "docs").mkdir()
         self.version, self.date = self.release.sources(self.root)
 
@@ -136,7 +128,7 @@ class ReleaseScriptTests(unittest.TestCase):
         self.assertIn("docs/X.md", changed)
         self.assertEqual((self.root / "docs" / "X.md").read_bytes(),
                          b"a\nuvx --from upb-moodle==7.8.9 --exclude-newer 2031-02-03T00:00:00Z upb-moodle-mcp\n")
-        for name in self.FILES:
+        for name in sorted(self.files):
             self.assertNotIn(b"\r\n", (self.root / name).read_bytes(), name)
         marketplace = json.loads((self.root / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(marketplace["metadata"]["version"], "7.8.9")

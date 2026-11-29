@@ -66,6 +66,8 @@ Instalarea durează câteva minute, iar npm nu afișează mesajele scriptului p�
 npm install -g --foreground-scripts upb-moodle-mcp
 ```
 
+**Preseturi și skill-uri.** Implicit se instalează toate cele șapte skill-uri (`--preset full`): `upb-moodle`, `materials-sync`, `study-pack`, `homework-submit`, `study-method`, `student-profile`, `humanizer`. Alte preseturi: `core`, `study`, `skills-only` (fără MCP), `humanizer-only`. Pentru combinații arbitrare: `--skills materials-sync,study-pack --no-mcp`. Scope-ul implicit e `global`; `--scope local` (sau aliasul `project`) e recomandat, ca să nu atingi alte proiecte. Profilul local se gestionează cu `upb-moodle profile show|set|clear`.
+
 **Fără instalare globală.** După ce ai npm, poți rula orice comandă direct:
 
 ```bash
@@ -97,7 +99,9 @@ npx -y upb-moodle-mcp install opencode2 --scope global
 npx -y upb-moodle-mcp install antigravity --mode mcp
 
 # Toate, apoi verificare și înlăturare
-npx -y upb-moodle-mcp install all --scope project
+npx -y upb-moodle-mcp install all --scope local
+npx -y upb-moodle-mcp install claude --preset study --scope local
+npx -y upb-moodle-mcp install codex --skills materials-sync,study-pack --no-mcp
 npx -y upb-moodle-mcp doctor
 npx -y upb-moodle-mcp uninstall claude --scope project
 npx -y upb-moodle-mcp uninstall all --scope all

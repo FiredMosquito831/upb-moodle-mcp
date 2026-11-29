@@ -68,10 +68,17 @@ jobs:
           test -f "dist/upb_moodle-${VERSION}.tar.gz"
           unzip -l "dist/upb_moodle-${VERSION}-py3-none-any.whl" > wheel.txt
           grep -q ' upb_moodle/data/SKILL.md$' wheel.txt
+          for skill in materials-sync study-pack homework-submit study-method student-profile humanizer; do
+            grep -q " upb_moodle/data/skills/${skill}/SKILL.md$" wheel.txt
+          done
+          grep -q ' upb_moodle/data/skills/humanizer/LICENSE$' wheel.txt
+          grep -q ' upb_moodle/data/skills/humanizer/ATTRIBUTION.md$' wheel.txt
+          grep -q ' upb_moodle/data/commands/upb-sync.md$' wheel.txt
           grep -q ' upb_moodle/mcp_server.py$' wheel.txt
           grep -q " upb_moodle-${VERSION}.dist-info/entry_points.txt$" wheel.txt
           tar -tzf "dist/upb_moodle-${VERSION}.tar.gz" > sdist.txt
           grep -q "^upb_moodle-${VERSION}/src/upb_moodle/data/SKILL.md$" sdist.txt
+          grep -q "^upb_moodle-${VERSION}/src/upb_moodle/data/skills/humanizer/SKILL.md$" sdist.txt
 
       - name: SHA-256
         run: |

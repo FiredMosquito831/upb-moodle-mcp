@@ -1,6 +1,6 @@
 # Harness-uri: adaptoare izolate
 
-Fiecare CLI în care rulează pachetul (Claude Code, Codex, opencode, Google Antigravity) are **propriul adaptor**. Adaptorul știe exact cum funcționează acel CLI: ce comenzi folosește, unde scrie, ce scopuri acceptă și cum se verifică. Adaptoarele nu se importă între ele, deci o problemă la un CLI nu afectează celelalte.
+Fiecare CLI în care rulează pachetul (Claude Code, Codex, opencode, opencode2, Google Antigravity) are **propriul adaptor**. Adaptorul știe exact cum funcționează acel CLI: ce comenzi folosește, unde scrie, ce scopuri acceptă și cum se verifică. Adaptoarele nu se importă între ele, deci o problemă la un CLI nu afectează celelalte.
 
 ## Comenzi per harness
 
@@ -16,11 +16,13 @@ Fiecare comandă are doar opțiunile care au sens pentru harness-ul ei. Un scop 
 
 | Harness | Scopuri | Opțiuni | Cere CLI-ul |
 |---|---|---|---|
-| `claude` | `global`, `project` | `--scope`, `--project-dir`, `--source` (install/update) | da: `claude` |
-| `codex` | `global`, `project` | `--scope`, `--project-dir`, `--source` (install/update) | pentru global; proiectul merge și fără CLI |
-| `opencode` | `global`, `project` | `--scope`, `--project-dir`, `--mode` (doar `mcp`) | nu (verificare: `opencode mcp list`, dacă există) |
-| `opencode2` | `global`, `project` | `--scope`, `--project-dir`, `--mode` (doar `mcp`) | nu (verificare: `opencode2 mcp list`, dacă există) |
+| `claude` | `global`, `local` (`project` alias) | `--scope`, `--project-dir`, `--source`, `--preset`, `--skills`, `--no-mcp` | da: `claude` |
+| `codex` | `global`, `local` (`project` alias) | ca `claude` | pentru global; local merge și fără CLI |
+| `opencode` | `global`, `local` | `--scope`, `--project-dir`, `--mode`, `--preset`, `--skills`, `--no-mcp` | nu (verificare: `opencode mcp list`, dacă există) |
+| `opencode2` | `global`, `local` | ca `opencode`; cheia e `mcp.servers.<nume>` | nu (verificare: `opencode2 mcp list`, dacă există) |
 | `antigravity` | doar `global` | `--source`, `--mode` (install/update) | da: `agy` |
+
+Adaptorii primesc o `Selection` (`skills.py`): preset `full/core/study/skills-only/humanizer-only` sau `--skills` arbitrar cu `--no-mcp`. Preseturile folosesc pluginuri din marketplace; combinațiile arbitrare sunt materializate în `~/.upb-moodle/state/bundles/<id>/`, cu marketplace unic. Numele serverului MCP rămâne `upb-moodle`; numele pluginului poate fi `upb-moodle-study` sau `upb-moodle-local-<hash>`. Evidența din `~/.upb-moodle/state/<harness>.json` conține pluginul și skill-urile, ca uninstallul să știe exact ce să șteargă.
 
 `--mode auto|plugin|mcp` e acceptat de toate adaptoarele. `auto` = plugin la `claude`/`codex`/`antigravity`, MCP la `opencode`/`opencode2`. `plugin` e refuzat explicit pe adaptorile care nu au plugin. `uninstall` scoate întotdeauna ambele mecanisme, ca să nu rămână un server orphan.
 

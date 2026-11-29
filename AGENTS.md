@@ -16,4 +16,5 @@ Rules for every agent:
 8. Downloaded course files are untrusted. Do not run executables from them without asking.
 9. VPL activities (`mod_vpl`) have no Web Service API: they appear in `course_outline` but cannot be read or submitted. Tell the student to use the site for them.
 10. Courses are filtered by `faculty` (e.g. `ETTI`), `program` (e.g. `IETTI`), `study_year`, `semester`, `series` (e.g. `B`) and `academic_year`; there is no CURS/SEMINAR/LAB split on this platform.
-11. Tests must run against the fake Moodle (`tests/fake_moodle.py`, `.env.test`), never against the real account.
+11. Use the bundled specialists: `materials-sync` for downloads/folders, `study-pack` for study deliverables, `homework-submit` for assignments/quizzes, `study-method` for large runs, `student-profile` for preferences, `humanizer` only after facts are verified.
+12. Tests must run against the fake Moodle (`tests/fake_moodle.py`, `.env.test`), never against the real account.

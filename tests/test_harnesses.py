@@ -105,7 +105,7 @@ class ClaudeTests(IsolatedTest):
         env = make_env(self.home, run=run)
         REGISTRY["claude"].install(env, "project")
         add = run.commands[0]
-        self.assertEqual(add[add.index("--scope") + 1], "project")
+        self.assertEqual(add[add.index("--scope") + 1], "local")
         self.assertEqual(Path(run.cwds[0]), env.project_dir)
         self.assertTrue(any("plugin uninstall upb-moodle@upb-moodle-marketplace --scope user" in " ".join(c)
                             for c in run.commands), "scopul user trebuie curatat")
@@ -114,7 +114,7 @@ class ClaudeTests(IsolatedTest):
         env = make_env(self.home, run=Recorder())
         REGISTRY["claude"].install(env, "project")
         state = json.loads((self.home / ".upb-moodle" / "state" / "claude.json").read_text(encoding="utf-8"))
-        key = f"project:{env.project_dir.resolve()}"
+        key = f"local:{env.project_dir.resolve()}"
         self.assertIn(key, state)
         kinds = {item["kind"] for item in state[key]["items"]}
         self.assertEqual(kinds, {"marketplace", "plugin"})
@@ -127,21 +127,21 @@ class ClaudeTests(IsolatedTest):
         run.commands.clear(); run.cwds.clear()
         REGISTRY["claude"].uninstall(env, "all")
         scopes = [c[c.index("--scope") + 1] for c in run.commands if "uninstall" in c]
-        self.assertEqual(sorted(scopes), ["project", "user"])
+        self.assertEqual(sorted(scopes), ["local", "user"])
         state = json.loads((self.home / ".upb-moodle" / "state" / "claude.json").read_text(encoding="utf-8"))
-        self.assertNotIn(f"project:{env.project_dir.resolve()}", state)
+        self.assertNotIn(f"local:{env.project_dir.resolve()}", state)
 
     def test_update_project_uses_project_scope(self):
         run = Recorder()
         env = make_env(self.home, run=run)
         REGISTRY["claude"].update(env, "project")
         upd = next(c for c in run.commands if "update" in c and "upb-moodle@upb-moodle-marketplace" in c)
-        self.assertEqual(upd[upd.index("--scope") + 1], "project")
+        self.assertEqual(upd[upd.index("--scope") + 1], "local")
 
     def test_doctor_checks_each_scope_from_its_own_folder(self):
         def answer(cmd, cwd):
             if cmd[:3] == ["claude", "plugin", "list"] and cwd is not None:
-                return 0, "  ❯ upb-moodle@upb-moodle-marketplace\n    Scope: project\n"
+                return 0, "  ❯ upb-moodle@upb-moodle-marketplace\n    Scope: local\n"
             if cmd[:3] == ["claude", "plugin", "list"]:
                 return 0, ""
             return 0, ""
@@ -229,8 +229,8 @@ class OpencodeTests(IsolatedTest):
         cfg = json.loads((self.home / ".config" / "opencode" / "opencode.json").read_text(encoding="utf-8"))
         self.assertEqual(cfg["mcp"]["upb-moodle"]["command"],
                          ["C:/Python313/python.exe", "-m", "upb_moodle.mcp_server"])
-        self.assertEqual(cfg["instructions"].count((self.home / ".config/opencode/upb-moodle/SKILL.md").as_posix()), 1)
-        self.assertTrue((self.home / ".config" / "opencode" / "upb-moodle" / "SKILL.md").exists())
+        self.assertEqual(cfg["skills"].count(str(self.home / ".config/opencode/skills")), 1)
+        self.assertTrue((self.home / ".config" / "opencode" / "skills" / "upb-moodle" / "SKILL.md").exists())
 
     def test_project_install_keeps_other_mcp_servers_and_no_instructions(self):
         env = make_env(self.home, run=Recorder())
@@ -324,7 +324,7 @@ class ModeTests(IsolatedTest):
         env = make_env(self.home, run=run)
         env.mode = "mcp"
         REGISTRY["claude"].install(env, "project")
-        self.assertTrue(any(c[:3] == ["claude", "mcp", "add"] and "--scope" in c and "project" in c
+        self.assertTrue(any(c[:3] == ["claude", "mcp", "add"] and "--scope" in c and "local" in c
                             for c in run.commands))
         self.assertTrue(any(c[:3] == ["claude", "plugin", "uninstall"] for c in run.commands))
 

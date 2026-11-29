@@ -14,12 +14,17 @@ src/upb_moodle/
   actions.py     scrieri cu confirmare; garda pentru ciorne; notificări citite
   quiz.py        quizuri: start, întrebări, salvare, trimitere, revizuire
   install.py     instalare, update, dezinstalare, doctor, pe ambele scopuri
-  cli.py         CLI (argparse, JSON)
+  cli.py         CLI (argparse, JSON), inclusiv `profile` și selecția de skill-uri
   mcp_server.py  server MCP (FastMCP): unelte, prompturi, resurse
   text.py        HTML → text, nume de fișiere sigure, timestamp-uri
-  data/SKILL.md  skill-ul canonic (copiat în plugin cu `sync-plugin`)
+  data/SKILL.md  skill-ul canonic de bază
+  data/skills/   skill-uri specializate: materials-sync, study-pack, homework-submit,
+                 study-method, student-profile, humanizer (MIT, cu LICENSE/ATTRIBUTION)
+  data/commands/ comenzi canonice /upb-* (copiate în plugin cu `sync-plugin`)
+  skills.py      registrul skill-urilor, preseturi, bundle-uri locale
+  student_profile.py  profil local, fără secrete (global + override de proiect)
 
-plugins/upb-moodle/       plugin: manifeste, .mcp.json, skills/, commands/
+plugins/upb-moodle*/      cinci variante de plugin (full, core, study, skills, humanizer)
 .claude-plugin/           marketplace Claude Code
 .agents/plugins/          marketplace Codex
 tests/                    teste offline, server Moodle fals (fake_moodle.py), smoke_mcp.py (handshake MCP)

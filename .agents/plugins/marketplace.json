@@ -7,6 +7,34 @@
         "source": "local",
         "path": "./plugins/upb-moodle"
       }
+    },
+    {
+      "name": "upb-moodle-core",
+      "source": {
+        "source": "local",
+        "path": "./plugins/upb-moodle-core"
+      }
+    },
+    {
+      "name": "upb-moodle-study",
+      "source": {
+        "source": "local",
+        "path": "./plugins/upb-moodle-study"
+      }
+    },
+    {
+      "name": "upb-moodle-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/upb-moodle-skills"
+      }
+    },
+    {
+      "name": "upb-moodle-humanizer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/upb-moodle-humanizer"
+      }
     }
   ]
 }

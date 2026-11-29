@@ -51,6 +51,10 @@ Pachetul adaugă patru binare scurte, ca să nu scrii comanda completă:
 
 Targete: `claude`, `codex`, `opencode`, `opencode2`, `antigravity`, `all`.
 
+### Skill-uri, preseturi și scope
+
+Toate cele șapte skill-uri sunt incluse implicit (`--preset full`): `upb-moodle`, `materials-sync`, `study-pack`, `homework-submit`, `study-method`, `student-profile`, `humanizer`. Preseturi: `core`, `study`, `skills-only` (fără MCP), `humanizer-only`. Combinații arbitrare: `--skills materials-sync,study-pack --no-mcp`. Scope implicit: `global`; recomandat: `--scope local` (alias: `project`). Profilul studentului: `npx -y upb-moodle-mcp profile show`.
+
 ### Instalare directă prin npx (fără `npm install -g`)
 
 ```bash

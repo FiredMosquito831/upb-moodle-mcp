@@ -1,0 +1,26 @@
+{
+  "name": "upb-moodle-skills",
+  "version": "0.2.5",
+  "description": "UPB Moodle MCP server and study skills for POLITEHNICA București",
+  "author": {
+    "name": "FiredMosquito831"
+  },
+  "homepage": "https://github.com/FiredMosquito831/upb-moodle-mcp",
+  "repository": "https://github.com/FiredMosquito831/upb-moodle-mcp",
+  "skills": "./skills/",
+  "keywords": [
+    "moodle",
+    "upb",
+    "politehnica",
+    "mcp",
+    "education"
+  ],
+  "interface": {
+    "displayName": "UPB Moodle",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ]
+  }
+}

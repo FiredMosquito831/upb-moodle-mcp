@@ -9,9 +9,11 @@ Fiecare platformă are un adaptor izolat, cu comenzile și evidența proprii. Mo
 | Scop | Unde e disponibil | Opțiune |
 |---|---|---|
 | `global` (implicit) | în toate folderele, pentru contul tău | `--scope global` |
-| `project` | doar în folderul proiectului | `--scope project --project-dir DIR` |
+| `local` / `project` | doar în folderul proiectului (`project` e alias) | `--scope local --project-dir DIR` (recomandat) |
 
 **Mod (`--mode`):** `auto` (implicit) folosește pluginul acolo unde există (Claude Code, Codex, Antigravity) și doar serverul MCP pe opencode/opencode2. `plugin` forțează pluginul; `mcp` adaugă doar serverul MCP, fără skill-uri. `uninstall` curăță ambele mecanisme, oricum ai instalat.
+
+**Skill-uri (`--preset` / `--skills`):** șapte skill-uri sunt incluse: `upb-moodle`, `materials-sync`, `study-pack`, `homework-submit`, `study-method`, `student-profile` și `humanizer` (MIT, vendored). Preseturi: `full` (implicit, toate), `core`, `study`, `skills-only` (fără MCP), `humanizer-only`. Pentru altă combinație: `--skills materials-sync,study-pack --no-mcp`; se creează un bundle local în `~/.upb-moodle/state/bundles/`.
 
 Folderul proiectului este `--project-dir`. Dacă nu-l dai, este folderul de unde rulezi comanda. Exemplu: rulezi `upb-moodle install claude --scope project` din `D:\Projects2\Facultate`, iar configurarea ajunge în `D:\Projects2\Facultate\.claude\settings.json`, nu într-un subfolder.
 
@@ -21,10 +23,10 @@ Schimbarea de scop curăță celălalt scop. Motivul: două servere cu același 
 
 | Platformă | Global | Project |
 |---|---|---|
-| Claude Code | plugin + marketplace, scope `user` | plugin + marketplace, scope `project` (în `.claude/settings.json` din folder) |
+| Claude Code | plugin + marketplace, scope `user` | plugin + marketplace, scope `local` (în `.claude/settings.json` din folder) |
 | Codex | plugin + marketplace (în `~/.codex`) | doar serverul MCP, în `.codex/config.toml` din folder |
-| opencode | `~/.config/opencode/opencode.json` (`mcp.<nume>`) + `SKILL.md` | `opencode.json` din folder |
-| opencode2 | `~/.config/opencode/opencode.json` (`mcp.servers.<nume>`) | `opencode.json` din folder |
+| opencode | `~/.config/opencode/opencode.json` (`mcp.<nume>`) + skill-uri în `~/.config/opencode/skills/` | `opencode.json` + `.opencode/skills/` în folder |
+| opencode2 | `~/.config/opencode/opencode.json` (`mcp.servers.<nume>`) + aceleași skill-uri | `opencode.json` + `.opencode/skills/` în folder |
 | Antigravity | doar global (`agy`) | nu are: comanda e sărită cu un mesaj |
 
 ## Claude Code
@@ -34,11 +36,12 @@ Schimbarea de scop curăță celălalt scop. Motivul: două servere cu același 
 **Instalare:**
 
 ```powershell
-upb-moodle install claude                              # global, plugin (mod auto)
-upb-moodle install claude --scope project              # doar folderul curent
-upb-moodle install claude --mode mcp --scope global     # doar serverul MCP, fără plugin
+upb-moodle install claude                              # global, preset full (toate skill-urile)
+upb-moodle install claude --scope local                 # recomandat: doar folderul curent
+upb-moodle install claude --mode mcp --scope global     # doar serverul MCP, fără skill-uri
+upb-moodle install claude --preset study --scope local  # fără humanizer
 
-npx -y upb-moodle-mcp install claude --scope project   # direct, fără instalare globală
+npx -y upb-moodle-mcp install claude --scope local      # direct, fără instalare globală
 ```
 
 Manual, în Claude Code:
@@ -95,13 +98,15 @@ Fișierul existent e păstrat: instalatorul adaugă doar cheia `upb-moodle` și 
 
 ```powershell
 upb-moodle install opencode                            # global
-upb-moodle install opencode --scope project            # doar folderul curent
-npx -y upb-moodle-mcp install opencode --scope project
+upb-moodle install opencode --scope local               # doar folderul curent
+npx -y upb-moodle-mcp install opencode --scope local
 ```
 
 `--mode plugin` e refuzat: OpenCode 1 nu are pluginuri pentru acest server.
 
-**Verificare:** `opencode mcp list` arată `upb-moodle connected`.
+Skill-urile selectate se copiază în `~/.config/opencode/skills/<nume>/SKILL.md` (global) sau `<proiect>/.opencode/skills/<nume>/SKILL.md` (local), iar configul primește o intrare în `skills`. Instalatorul nu șterge alte skill-uri.
+
+**Verificare:** `opencode mcp list` arată `upb-moodle connected`; skill-urile apar în folderul `skills/`.
 
 **Notă:** `opencode.json` de proiect conține calea Python a calculatorului unde ai instalat. Dacă comiți fișierul, alt calculator nu-l va putea porni. Adaugă-l în `.gitignore` dacă nu vrei să-l distribui.
 
@@ -115,8 +120,8 @@ npx -y upb-moodle-mcp install opencode --scope project
 
 ```powershell
 upb-moodle install opencode2                           # global
-upb-moodle install opencode2 --scope project           # doar folderul curent
-npx -y upb-moodle-mcp install opencode2 --scope project
+upb-moodle install opencode2 --scope local              # doar folderul curent
+npx -y upb-moodle-mcp install opencode2 --scope local
 ```
 
 Ca și la OpenCode 1, fișierul existent e păstrat, se face copie `.bak`, iar JSON-ul invalid nu e modificat.
@@ -132,7 +137,8 @@ Ca și la OpenCode 1, fișierul existent e păstrat, se face copie `.bak`, iar J
 **Doar global.** Antigravity nu are instalare pe proiect. Cu `--scope project`, comanda o sare și întoarce un mesaj explicit.
 
 ```powershell
-upb-moodle install antigravity                         # MCP + plugin
+upb-moodle install antigravity                         # MCP + toate skill-urile
+upb-moodle install antigravity --preset core            # MCP + skill-ul de bază
 upb-moodle install antigravity --mode mcp               # doar `agy mcp add`
 npx -y upb-moodle-mcp install antigravity
 ```

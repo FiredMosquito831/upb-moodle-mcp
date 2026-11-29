@@ -1,17 +1,42 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "upb-moodle-marketplace",
   "owner": {
     "name": "FiredMosquito831"
   },
   "metadata": {
-    "description": "Plugin marketplace for POLITEHNICA București Moodle (curs.upb.ro/2026) access from Claude Code and other agents",
+    "description": "UPB Moodle MCP server and study skills for Claude Code and other agents",
     "version": "0.2.5"
   },
   "plugins": [
     {
       "name": "upb-moodle",
-      "description": "Access to POLITEHNICA București Moodle: courses, materials, assignments, forums, grades, quizzes, notifications, deadlines",
+      "description": "Full bundle: MCP server plus all seven skills (default)",
       "source": "./plugins/upb-moodle",
+      "strict": false
+    },
+    {
+      "name": "upb-moodle-core",
+      "description": "MCP server plus the core upb-moodle skill only",
+      "source": "./plugins/upb-moodle-core",
+      "strict": false
+    },
+    {
+      "name": "upb-moodle-study",
+      "description": "MCP server plus the six study and safety skills, without humanizer",
+      "source": "./plugins/upb-moodle-study",
+      "strict": false
+    },
+    {
+      "name": "upb-moodle-skills",
+      "description": "All seven skills without the MCP server",
+      "source": "./plugins/upb-moodle-skills",
+      "strict": false
+    },
+    {
+      "name": "upb-moodle-humanizer",
+      "description": "Vendored Humanizer skill only, without the MCP server",
+      "source": "./plugins/upb-moodle-humanizer",
       "strict": false
     }
   ]
