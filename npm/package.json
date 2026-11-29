@@ -1,6 +1,6 @@
 {
   "name": "upb-moodle-mcp",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "MCP server and CLI for Moodle POLITEHNICA București (curs.upb.ro/2026): courses, materials, assignments, forums, grades, quizzes, notifications and deadlines for Claude Code, Codex, opencode and Antigravity.",
   "keywords": [
     "moodle",

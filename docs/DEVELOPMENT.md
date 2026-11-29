@@ -146,7 +146,7 @@ Fă pașii aproape de primul tag: un „pending publisher” nu rezervă numele.
 2. test.pypi.org (cont cu 2FA) → Your account → Publishing → „Add a new pending publisher” → GitHub: PyPI project name `upb-moodle`, Owner `FiredMosquito831`, Repository name `upb-moodle-mcp`, Workflow name `pypi.yml`, Environment name `testpypi`.
 3. pypi.org: la fel, cu Environment name `pypi`.
 4. GitHub → repo Settings → Environments: creează `testpypi`, apoi `pypi` cu „Required reviewers: FiredMosquito831” și o regulă de deployment pentru taguri `v*`.
-5. Primul release: tagul `v0.2.4` pe commitul care conține `pypi.yml`, apoi aprobarea jobului `pypi` după ce `testpypi-verify` e verde.
+5. Primul release: tagul `v0.2.5` pe commitul care conține `pypi.yml`, apoi aprobarea jobului `pypi` după ce `testpypi-verify` e verde.
 
 Dacă PyPI refuză numele, rezerva este un wheel atașat unui GitHub Release.
 

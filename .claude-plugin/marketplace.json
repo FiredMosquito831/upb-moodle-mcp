@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Plugin marketplace for POLITEHNICA București Moodle (curs.upb.ro/2026) access from Claude Code and other agents",
-    "version": "0.2.4"
+    "version": "0.2.5"
   },
   "plugins": [
     {
