@@ -1,0 +1,247 @@
+{
+  "id": "about",
+  "order": 90,
+  "nav": {
+    "ro": "Despre",
+    "en": "About"
+  },
+  "priority": "0.5",
+  "words": [400, 600],
+  "path": {
+    "ro": "/despre/",
+    "en": "/en/about/"
+  },
+  "title": {
+    "ro": "Despre upb-moodle",
+    "en": "About upb-moodle"
+  },
+  "description": {
+    "ro": "Cine construiește upb-moodle, în ce stare este proiectul, ce este verificat pe contul real și ce nu: un proiect independent, neafiliat cu UPB.",
+    "en": "Who builds upb-moodle, what state the project is in, what is verified on the real account and what is not: an independent project, not affiliated with UPB."
+  },
+  "h1": {
+    "ro": "Despre upb-moodle",
+    "en": "About upb-moodle"
+  },
+  "eyebrow": {
+    "ro": "autor · stare · limite",
+    "en": "author · status · limits"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Despre upb-moodle, pe scurt: un proiect independent al lui FiredMosquito831, derivat din `ase-moodle-mcp` și adaptat pentru structura de cursuri și login-ul POLITEHNICA București. Codul este public, sub Apache-2.0.",
+        "en": "About upb-moodle, in short: an independent project by FiredMosquito831, derived from `ase-moodle-mcp` and adapted for the POLITEHNICA Bucharest course structure and login. The code is public, under Apache-2.0."
+      }
+    },
+    {
+      "type": "facts",
+      "items": [
+        {
+          "label": {
+            "ro": "Autor",
+            "en": "Author"
+          },
+          "value": "FiredMosquito831"
+        },
+        {
+          "label": {
+            "ro": "Versiune",
+            "en": "Version"
+          },
+          "value": "{version}"
+        },
+        {
+          "label": {
+            "ro": "Licență",
+            "en": "License"
+          },
+          "value": "Apache-2.0"
+        },
+        {
+          "label": {
+            "ro": "Stare",
+            "en": "Status"
+          },
+          "value": {
+            "ro": "Beta (0.2.x)",
+            "en": "Beta (0.2.x)"
+          }
+        },
+        {
+          "label": {
+            "ro": "Sursă",
+            "en": "Source"
+          },
+          "value": {
+            "ro": "GitHub, public",
+            "en": "GitHub, public"
+          }
+        },
+        {
+          "label": {
+            "ro": "Verificat",
+            "en": "Verified"
+          },
+          "value": {
+            "ro": "noiembrie 2026",
+            "en": "November 2026"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Starea proiectului",
+        "en": "Project status"
+      },
+      "paragraphs": [
+        {
+          "ro": "Verificat pe contul real în noiembrie 2026, pe Moodle 5.3.1+: autentificarea prin browser (UPB Login / Keycloak, cu cod unic), cursurile după facultate, program, an, semestru și serie, temele, forumurile, notificările, termenele, notele și citirea quizurilor.",
+          "en": "Verified on the real account in November 2026, on Moodle 5.3.1+: browser sign-in (UPB Login / Keycloak, with a one-time code), courses by faculty, programme, year, semester and series, assignments, forums, notifications, deadlines, grades and reading quizzes."
+        },
+        {
+          "ro": "Descărcarea unui curs scrie fișiere, pagini, linkuri și JSON brut fără erori, iar a doua rulare nu descarcă nimic. Tokenul de pe curs.upb.ro/2026 avea 450 de funcții Web Service disponibile, iar toate cele 24 de funcții folosite obligatoriu de pachet există. Erorile testate (obiect inexistent, fișier inexistent, funcție lipsă) nu au efecte.",
+          "en": "Downloading a course writes files, pages, links and raw JSON without errors, and a second run downloads nothing. The token on curs.upb.ro/2026 had 450 Web Service functions available, and all 24 functions the package requires exist. The tested errors (missing object, missing file, missing function) have no effect."
+        },
+        {
+          "ro": "Netestat pe contul real: `update` pentru toate platformele și o trimitere reală cu ciorne activate, pentru că pe UPB temele nu au ciorne. macOS nu este testat, în afară de smoke-ul serverului din workflow-ul de publicare. Comenzile reale ale CLI-urilor (`claude`, `codex`, `opencode`, `agy`) nu au fost verificate pe Linux.",
+          "en": "Not tested on the real account: `update` for every platform and a real submission with drafts enabled, because UPB assignments have no drafts. macOS is not tested, apart from the server smoke test in the release workflow. The real CLI commands (`claude`, `codex`, `opencode`, `agy`) were not verified on Linux."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Cum a fost construit",
+        "en": "How it was built"
+      },
+      "paragraphs": [
+        {
+          "ro": "Proiectul este derivat din [ase-moodle-mcp](https://github.com/FiredMosquito831/ase-moodle-mcp), © FiredMosquito831, și păstrează notele de copyright din NOTICE. Adaptarea a schimbat structura de cursuri (facultate, program, an, semestru, serie), login-ul (UPB Login în loc de Google) și lista funcțiilor Web Service verificată de `doctor`.",
+          "en": "The project is derived from [ase-moodle-mcp](https://github.com/FiredMosquito831/ase-moodle-mcp), © FiredMosquito831, and keeps the copyright notices in NOTICE. The adaptation changed the course structure (faculty, programme, year, semester, series), the login (UPB Login instead of Google) and the Web Service function list that `doctor` checks."
+        },
+        {
+          "ro": "Testele rulează fără internet și fără contul tău, împotriva unui server Moodle fals cu date sintetice. CI rulează pe Windows și pe Ubuntu: `pyflakes` și `python -m unittest discover -s tests`. Workflow-ul de publicare pornește serverul real prin stdio pe Windows, Ubuntu și macOS și numără cele 28 de unelte.",
+          "en": "The tests run without internet and without your account, against a fake Moodle server with synthetic data. CI runs on Windows and Ubuntu: `pyflakes` and `python -m unittest discover -s tests`. The release workflow starts the real server over stdio on Windows, Ubuntu and macOS and counts the 28 tools."
+        },
+        {
+          "ro": "Documentația produsului rămâne în `docs/`, lângă cod: instalare, referința CLI, uneltele MCP, platformele, siguranța, testarea și depanarea. Site-ul este o prezentare a acelor surse, nu o a doua documentație.",
+          "en": "The product documentation stays in `docs/`, next to the code: install, the CLI reference, the MCP tools, the platforms, safety, testing and troubleshooting. This site is a presentation of those sources, not a second documentation set."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Limite",
+        "en": "Limits"
+      },
+      "paragraphs": [
+        {
+          "ro": "Activitățile VPL (Virtual Programming Lab) nu au funcții Web Service: se văd în structură, dar nu se descarcă și nu se trimit. Funcțiile Web Service sunt cele ale serviciului mobil Moodle; ce există doar în interfața web nu se acoperă. Antigravity se instalează doar global.",
+          "en": "VPL activities (Virtual Programming Lab) have no Web Service functions: they appear in the structure, but are not downloaded or submitted. The Web Service functions are those of the Moodle mobile service; what exists only in the web interface is not covered. Antigravity installs globally only."
+        },
+        {
+          "ro": "Pachetul nu are unelte pentru mesageria privată, nu schimbă parola și nu modifică setările contului Moodle. Nu rulează automat quizuri sau teme: totul pornește dintr-o comandă sau dintr-un apel explicit al agentului.",
+          "en": "The package has no tools for private messaging, does not change the password and does not modify Moodle account settings. It does not run quizzes or assignments automatically: everything starts from a command or an explicit agent call."
+        }
+      ]
+    },
+    {
+      "type": "actions",
+      "items": [
+        {
+          "label": {
+            "ro": "Cod pe GitHub",
+            "en": "Code on GitHub"
+          },
+          "href": {
+            "ro": "https://github.com/FiredMosquito831/upb-moodle-mcp",
+            "en": "https://github.com/FiredMosquito831/upb-moodle-mcp"
+          },
+          "kind": "primary"
+        },
+        {
+          "label": {
+            "ro": "Licență și NOTICE",
+            "en": "License and NOTICE"
+          },
+          "href": {
+            "ro": "/licenta/",
+            "en": "/en/license/"
+          }
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Proiectul este derivat din ase-moodle-mcp și păstrează notele de copyright din NOTICE.",
+      "evidence": "README.md:13",
+      "status": "verified"
+    },
+    {
+      "text": "Codul este public, sub Apache-2.0.",
+      "evidence": "README.md:127",
+      "status": "verified"
+    },
+    {
+      "text": "Verificat pe contul real în noiembrie 2026, pe Moodle 5.3.1+.",
+      "evidence": "README.md:106",
+      "status": "verified"
+    },
+    {
+      "text": "Tokenul avea 450 de funcții Web Service, iar cele 24 obligatorii există.",
+      "evidence": "README.md:111",
+      "status": "verified"
+    },
+    {
+      "text": "A doua rulare de descărcare nu descarcă nimic.",
+      "evidence": "README.md:110",
+      "status": "verified"
+    },
+    {
+      "text": "Netestat: update pentru toate platformele și o trimitere reală cu ciorne.",
+      "evidence": "README.md:115",
+      "status": "verified"
+    },
+    {
+      "text": "Testele rulează fără internet, împotriva unui server Moodle fals.",
+      "evidence": "docs/TESTING.md:3",
+      "status": "verified"
+    },
+    {
+      "text": "CI rulează pe Windows și Ubuntu.",
+      "evidence": "docs/TESTING.md:71",
+      "status": "verified"
+    },
+    {
+      "text": "Workflow-ul de publicare pornește serverul pe Windows, Ubuntu și macOS.",
+      "evidence": "docs/TESTING.md:79",
+      "status": "verified"
+    },
+    {
+      "text": "Activitățile VPL nu au funcții Web Service.",
+      "evidence": "README.md:25",
+      "status": "verified"
+    },
+    {
+      "text": "Antigravity se instalează doar global.",
+      "evidence": "README.md:122",
+      "status": "verified"
+    },
+    {
+      "text": "Pachetul nu are unelte pentru mesagerie privată, nu schimbă parola și nu rulează automat quizuri sau teme.",
+      "evidence": "docs/SAFETY.md:73",
+      "status": "verified"
+    },
+    {
+      "text": "Documentația produsului rămâne în docs/, lângă cod.",
+      "evidence": "docs/DEVELOPMENT.md:28",
+      "status": "verified"
+    }
+  ]
+}

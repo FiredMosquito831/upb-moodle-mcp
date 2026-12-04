@@ -8,6 +8,8 @@ Client Python, CLI, server MCP și plugin pentru Moodle-ul Politehnica Bucureșt
 
 **In English:** an MCP server, CLI and plugin that gives AI agents (Claude Code, Codex, opencode, Google Antigravity) access to your Moodle account at POLITEHNICA București / curs.upb.ro/2026: courses, course materials, assignments, forums, grades, quizzes, notifications and deadlines. Keywords: Moodle, POLITEHNICA București, Politehnica Bucharest, UPB, curs.upb.ro, MCP, Model Context Protocol, Claude Code plugin, Codex plugin, opencode, Antigravity, student tools.
 
+**Site:** [upb-moodle-mcp.danubelabs.net](https://upb-moodle-mcp.danubelabs.net/) — instalare, referința comenzilor și a uneltelor, ghiduri, în română și engleză.
+
 Proiectul este derivat din [ase-moodle-mcp](https://github.com/FiredMosquito831/ase-moodle-mcp), adaptat pentru structura de cursuri și login-ul UPB. Vezi [Licență și sursă](#licență-și-sursă).
 
 ## Ce poate face

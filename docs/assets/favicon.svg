@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="fv-title">
+  <title id="fv-title">upb-moodle</title>
+  <rect width="32" height="32" rx="8" fill="#1F5FE0"/>
+  <path d="M9 9.5h14M9 15.5h10M9 21.5h7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="23" cy="21.5" r="2.4" fill="#FFFFFF"/>
+</svg>

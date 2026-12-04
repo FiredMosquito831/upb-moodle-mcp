@@ -1,0 +1,372 @@
+{
+  "id": "faq",
+  "order": 70,
+  "nav": {
+    "ro": "Întrebări",
+    "en": "FAQ"
+  },
+  "priority": "0.7",
+  "words": [800, 1400],
+  "path": {
+    "ro": "/intrebari/",
+    "en": "/en/faq/"
+  },
+  "title": {
+    "ro": "Întrebări frecvente upb-moodle",
+    "en": "upb-moodle FAQ"
+  },
+  "description": {
+    "ro": "Răspunsuri la întrebările frecvente despre upb-moodle: autentificare, token, siguranță, platforme, Node.js și ce se întâmplă cu datele tale.",
+    "en": "Answers to the common questions about upb-moodle: sign-in, the saved token, safety, platforms, Node.js and what happens to your Moodle data."
+  },
+  "h1": {
+    "ro": "Întrebări frecvente",
+    "en": "Frequently asked questions"
+  },
+  "eyebrow": {
+    "ro": "autentificare · siguranță · platforme",
+    "en": "sign-in · safety · platforms"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Întrebări frecvente upb-moodle: răspunsuri luate din documentația produsului și din cod. Dacă răspunsul nu e aici, `upb-moodle doctor` și `docs/TROUBLESHOOTING.md` sunt pasul următor.",
+        "en": "upb-moodle FAQ: answers taken from the product documentation and the code. If the answer is not here, `upb-moodle doctor` and `docs/TROUBLESHOOTING.md` are the next step."
+      }
+    },
+    {
+      "type": "faq",
+      "heading": {
+        "ro": "Autentificare și token",
+        "en": "Sign-in and the token"
+      },
+      "items": [
+        {
+          "q": {
+            "ro": "Ce cont îmi trebuie?",
+            "en": "Which account do I need?"
+          },
+          "a": {
+            "ro": "Un cont pe curs.upb.ro/2026, adică un cont UPB. Nu se creează un cont separat pentru upb-moodle: pachetul folosește contul tău Moodle.",
+            "en": "An account on curs.upb.ro/2026, that is a UPB account. No separate account is created for upb-moodle: the package uses your Moodle account."
+          }
+        },
+        {
+          "q": {
+            "ro": "Cum mă loghez?",
+            "en": "How do I sign in?"
+          },
+          "a": {
+            "ro": "Rulezi `upb-moodle login`. Se deschide un profil de browser dedicat, cu pagina de login a aplicației Moodle Mobile. Te loghezi prin UPB Login, cu utilizator, parolă și cod unic. Pachetul prinde redirectul `moodlemobile://token=…` și salvează tokenul.",
+            "en": "You run `upb-moodle login`. A dedicated browser profile opens on the Moodle Mobile login page. You sign in through UPB Login, with user, password and one-time code. The package catches the `moodlemobile://token=…` redirect and saves the token."
+          }
+        },
+        {
+          "q": {
+            "ro": "Pachetul salvează parola UPB?",
+            "en": "Does the package store my UPB password?"
+          },
+          "a": {
+            "ro": "Nu. Parola se scrie doar în fereastra Keycloak, pe care pachetul nu o atinge. Sesiunea rămâne în profilul browserului dedicat, iar tokenul ajunge în seiful sistemului.",
+            "en": "No. The password is typed only into the Keycloak window, which the package does not touch. The session stays in the dedicated browser profile, and the token goes into the system keychain."
+          }
+        },
+        {
+          "q": {
+            "ro": "Unde e salvat tokenul?",
+            "en": "Where is the token saved?"
+          },
+          "a": {
+            "ro": "Pe Windows, în Credential Manager, sub serviciul `upb-moodle`. Pe Linux, în Secret Service (GNOME Keyring sau KWallet) dacă există; altfel în `~/.upb-moodle/config.json`, cu permisiuni restrânse. Tokenul nu apare în git și nu e afișat de comenzi.",
+            "en": "On Windows, in Credential Manager, under the `upb-moodle` service. On Linux, in Secret Service (GNOME Keyring or KWallet) when present; otherwise in `~/.upb-moodle/config.json`, with restricted permissions. The token never appears in git and is not printed by commands."
+          }
+        },
+        {
+          "q": {
+            "ro": "Cum mă deconectez?",
+            "en": "How do I sign out?"
+          },
+          "a": {
+            "ro": "`upb-moodle logout` șterge tokenul. `upb-moodle logout --forget-browser` șterge și sesiunea UPB din profilul browserului. Tokenul mobil creat prin `launch.php` nu apare în pagina Chei de securitate pe Moodle 5.3, deci nu poate fi revocat de acolo; dacă bănuiești că a fost expus, schimbă parola și cere administratorilor să șteargă tokenul.",
+            "en": "`upb-moodle logout` deletes the token. `upb-moodle logout --forget-browser` also deletes the UPB session from the browser profile. The mobile token created through `launch.php` does not appear on the Security keys page in Moodle 5.3, so it cannot be revoked there; if you suspect it was exposed, change the password and ask the administrators to delete the token."
+          }
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": {
+        "ro": "Siguranță și date",
+        "en": "Safety and data"
+      },
+      "items": [
+        {
+          "q": {
+            "ro": "Agentul poate trimite ceva fără să știu?",
+            "en": "Can the agent submit something without my knowledge?"
+          },
+          "a": {
+            "ro": "Nu. Scrierile cer `confirm=true` în MCP sau `--yes` în CLI; fără ele, acțiunea se oprește. Aprobarea pentru o acțiune nu o acoperă pe următoarea. Variabila `UPB_MOODLE_AUTO_CONFIRM=1` dezactivează garda și nu este recomandată.",
+            "en": "No. Writes need `confirm=true` in MCP or `--yes` in the CLI; without them, the action stops. Approval for one action does not cover the next. The `UPB_MOODLE_AUTO_CONFIRM=1` variable disables the guard and is not recommended."
+          }
+        },
+        {
+          "q": {
+            "ro": "Ce se întâmplă cu o temă fără ciorne?",
+            "en": "What happens with an assignment without drafts?"
+          },
+          "a": {
+            "ro": "Salvarea ar trimite fișierul imediat, ca răspuns final. Pachetul verifică `drafts_enabled` înainte de upload și refuză, cu eroarea `DirectSubmissionBlocked`. Doar `allow_direct=true` (`--allow-direct`) forțează, la cererea ta explicită.",
+            "en": "Saving would send the file immediately, as a final submission. The package checks `drafts_enabled` before the upload and refuses, with the `DirectSubmissionBlocked` error. Only `allow_direct=true` (`--allow-direct`) forces it, at your explicit request."
+          }
+        },
+        {
+          "q": {
+            "ro": "Datele mele ajung la un server terț?",
+            "en": "Does my data reach a third-party server?"
+          },
+          "a": {
+            "ro": "Nu. Singurele conexiuni sunt către Moodle-ul configurat și, doar la instalare, către GitHub pentru marketplace. Serverul MCP rulează pe calculatorul tău și nu ține o copie a datelor.",
+            "en": "No. The only connections are to the configured Moodle and, only during installation, to GitHub for the marketplace. The MCP server runs on your machine and keeps no copy of the data."
+          }
+        },
+        {
+          "q": {
+            "ro": "Materialele descărcate sunt sigure?",
+            "en": "Are the downloaded materials safe?"
+          },
+          "a": {
+            "ro": "Materialele de curs sunt date neverificate. Pachetul nu le execută: un `.exe` dintr-un curs rămâne un fișier până îl deschizi tu. Verifică înainte.",
+            "en": "Course materials are unverified data. The package does not execute them: an `.exe` from a course stays a file until you open it. Check before you do."
+          }
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": {
+        "ro": "Platforme și instalare",
+        "en": "Platforms and installation"
+      },
+      "items": [
+        {
+          "q": {
+            "ro": "Pe ce platforme merge?",
+            "en": "Which platforms does it work on?"
+          },
+          "a": {
+            "ro": "Windows și Linux sunt testate: suita de teste rulează pe ambele în CI, iar Linux-ul a fost verificat în Ubuntu 24.04. macOS nu este testat, în afară de smoke-ul serverului din workflow-ul de publicare.",
+            "en": "Windows and Linux are tested: the test suite runs on both in CI, and Linux was verified on Ubuntu 24.04. macOS is not tested, apart from the server smoke test in the release workflow."
+          }
+        },
+        {
+          "q": {
+            "ro": "Am nevoie de Node.js?",
+            "en": "Do I need Node.js?"
+          },
+          "a": {
+            "ro": "Nu, dacă instalezi cu pipx. Node.js 18+ este nevoie doar pentru varianta npm: pachetul npm este un launcher care instalează pachetul Python prin pipx.",
+            "en": "No, if you install with pipx. Node.js 18+ is needed only for the npm variant: the npm package is a launcher that installs the Python package through pipx."
+          }
+        },
+        {
+          "q": {
+            "ro": "Ce versiune de Python îmi trebuie?",
+            "en": "Which Python version do I need?"
+          },
+          "a": {
+            "ro": "Python 3.10 sau mai nou. Pe Windows a fost testat cu 3.13, iar pe Linux cu 3.12. `requires-python` din `pyproject.toml` spune 3.10+.",
+            "en": "Python 3.10 or newer. On Windows it was tested with 3.13, and on Linux with 3.12. `requires-python` in `pyproject.toml` says 3.10+."
+          }
+        },
+        {
+          "q": {
+            "ro": "Merge și cu alte instanțe Moodle?",
+            "en": "Does it work with other Moodle instances?"
+          },
+          "a": {
+            "ro": "Pachetul este scris pentru POLITEHNICA București, care rulează Moodle 4.5 din octombrie 2026; funcționează pe Moodle 4.5 și pe 4.1. Alte instanțe ar putea funcționa, dar nu sunt testate.",
+            "en": "The package is written for POLITEHNICA Bucharest, which runs Moodle 4.5 from October 2026; it works on Moodle 4.5 and on 4.1. Other instances might work, but are not tested."
+          }
+        },
+        {
+          "q": {
+            "ro": "Ce face `upb-moodle doctor`?",
+            "en": "What does `upb-moodle doctor` do?"
+          },
+          "a": {
+            "ro": "Verifică fără să modifice nimic: fiecare platformă, instalările de proiect, sursa tokenului, `.env`, procesele MCP pornite și versiunea pachetului. Ultima linie compară funcțiile Moodle folosite de pachet cu cele de pe site. Codul de ieșire este 3 dacă găsește o problemă.",
+            "en": "It checks without changing anything: each platform, the project installs, the token source, `.env`, the running MCP processes and the package version. The last line compares the Moodle functions the package uses with the ones on the site. The exit code is 3 if it finds a problem."
+          }
+        },
+        {
+          "q": {
+            "ro": "De ce nu se descarcă activitățile VPL?",
+            "en": "Why are VPL activities not downloaded?"
+          },
+          "a": {
+            "ro": "Activitățile VPL (Virtual Programming Lab) nu au funcții Web Service. Apar în structura cursului, dar nu pot fi deschise, citite sau trimise prin API. Intră pe site pentru ele.",
+            "en": "VPL activities (Virtual Programming Lab) have no Web Service functions. They appear in the course structure, but cannot be opened, read or submitted through the API. Use the website for them."
+          }
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": {
+        "ro": "Utilizare",
+        "en": "Usage"
+      },
+      "items": [
+        {
+          "q": {
+            "ro": "Pot folosi upb-moodle pe mai multe calculatoare?",
+            "en": "Can I use upb-moodle on several computers?"
+          },
+          "a": {
+            "ro": "Da. Instalezi pachetul și rulezi `upb-moodle login` pe fiecare calculator, pentru că tokenul stă în seiful sistemului, nu într-un folder sincronizat. Configurarea clienților se face separat pe fiecare.",
+            "en": "Yes. Install the package and run `upb-moodle login` on each computer, because the token lives in the system keychain, not in a synced folder. The client configuration is done separately on each."
+          }
+        },
+        {
+          "q": {
+            "ro": "Ce se întâmplă dacă Moodle se schimbă?",
+            "en": "What happens if Moodle changes?"
+          },
+          "a": {
+            "ro": "`upb-moodle doctor` compară funcțiile Web Service folosite de pachet cu cele de pe site și arată `obligatorii lipsa` sau `optionale lipsa`. Dacă un modul dispare, pachetul sare peste el la descărcare și pune un avertisment în `_rezumat.json`.",
+            "en": "`upb-moodle doctor` compares the Web Service functions the package uses with the ones on the site and reports `required missing` or `optional missing`. If a module disappears, the package skips it during download and adds a warning to `_rezumat.json`."
+          }
+        },
+        {
+          "q": {
+            "ro": "Pot folosi un token obținut din altă parte?",
+            "en": "Can I use a token obtained elsewhere?"
+          },
+          "a": {
+            "ro": "Da. `upb-moodle login --token-stdin` citește un token de 32 de caractere dintr-un pipe, iar `--token` îl ia ca argument (apare însă în istoricul shell-ului). Metoda browser rămâne calea normală, pentru că tokenul mobil nu se vede în pagina Chei de securitate pe Moodle 5.3.",
+            "en": "Yes. `upb-moodle login --token-stdin` reads a 32-character token from a pipe, and `--token` takes it as an argument (it does appear in the shell history). The browser method stays the normal path, because the mobile token is not visible on the Security keys page in Moodle 5.3."
+          }
+        },
+        {
+          "q": {
+            "ro": "Pot rula mai multe comenzi deodată?",
+            "en": "Can I run several commands at once?"
+          },
+          "a": {
+            "ro": "Da. Fiecare comandă scrie JSON pe stdout și nu ține o stare locală în afara tokenului, așa că două citiri pot rula în paralel. Descărcarea folosește patru fire de lucru pentru materiale. Evită însă două scrieri simultane în același cont, ca să nu amesteci trimiterile.",
+            "en": "Yes. Each command writes JSON on stdout and keeps no local state beyond the token, so two reads can run in parallel. Downloading uses four worker threads for materials. Avoid two writes to the same account at the same time, so you do not mix up submissions."
+          }
+        },
+        {
+          "q": {
+            "ro": "Cum raportez o problemă?",
+            "en": "How do I report a problem?"
+          },
+          "a": {
+            "ro": "Deschide un issue pe GitHub, în repository-ul public. Atașează output-ul lui `upb-moodle doctor`; nu conține tokenul. Pentru probleme de securitate, folosește linkul de security advisories din `security.txt`.",
+            "en": "Open an issue on GitHub, in the public repository. Attach the output of `upb-moodle doctor`; it does not contain the token. For security issues, use the security advisories link in `security.txt`."
+          }
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Contul folosit este contul Moodle de pe curs.upb.ro/2026.",
+      "evidence": "README.md:7",
+      "status": "verified"
+    },
+    {
+      "text": "Login-ul deschide un profil de browser dedicat și prinde redirectul moodlemobile://token=….",
+      "evidence": "docs/AUTH.md:17",
+      "status": "verified"
+    },
+    {
+      "text": "Parola UPB nu este salvată de pachet.",
+      "evidence": "docs/AUTH.md:58",
+      "status": "verified"
+    },
+    {
+      "text": "Tokenul ajunge în Credential Manager pe Windows și în Secret Service pe Linux, altfel în config.json cu permisiuni restrânse.",
+      "evidence": "docs/AUTH.md:50",
+      "status": "verified"
+    },
+    {
+      "text": "Tokenul mobil creat prin launch.php nu apare în pagina Chei de securitate pe Moodle 5.3.",
+      "evidence": "docs/AUTH.md:79",
+      "status": "verified"
+    },
+    {
+      "text": "UPB_MOODLE_AUTO_CONFIRM=1 dezactivează confirmarea pentru toate scrierile.",
+      "evidence": "docs/SAFETY.md:26",
+      "status": "verified"
+    },
+    {
+      "text": "Temele fără ciorne sunt refuzate cu eroarea DirectSubmissionBlocked.",
+      "evidence": "docs/SAFETY.md:35",
+      "status": "verified"
+    },
+    {
+      "text": "Singurele conexiuni sunt către Moodle-ul configurat și către GitHub la instalare.",
+      "evidence": "docs/SAFETY.md:73",
+      "status": "verified"
+    },
+    {
+      "text": "Materialele descărcate sunt date neverificate, pe care pachetul nu le execută.",
+      "evidence": "docs/SAFETY.md:53",
+      "status": "verified"
+    },
+    {
+      "text": "Windows și Linux sunt testate; macOS nu este testat.",
+      "evidence": "README.md:123",
+      "status": "verified"
+    },
+    {
+      "text": "Node.js 18+ este nevoie doar pentru varianta npm.",
+      "evidence": "docs/INSTALL.md:42",
+      "status": "verified"
+    },
+    {
+      "text": "Pachetul rulează pe Moodle 4.5 și pe 4.1.",
+      "evidence": "docs/CONFIGURATION.md:70",
+      "status": "verified"
+    },
+    {
+      "text": "doctor verifică platformele, tokenul, .env, procesele MCP și versiunea, fără să modifice nimic.",
+      "evidence": "docs/USAGE.md:223",
+      "status": "verified"
+    },
+    {
+      "text": "Activitățile VPL nu au funcții Web Service.",
+      "evidence": "README.md:25",
+      "status": "verified"
+    },
+    {
+      "text": "Tokenul stă în seiful sistemului, pe fiecare calculator, nu într-un folder sincronizat.",
+      "evidence": "docs/AUTH.md:50",
+      "status": "verified"
+    },
+    {
+      "text": "doctor compară funcțiile folosite cu cele de pe site și raportează obligatorii sau opționale lipsă.",
+      "evidence": "docs/TROUBLESHOOTING.md:207",
+      "status": "verified"
+    },
+    {
+      "text": "Problemele se raportează pe GitHub, iar cele de securitate prin security advisories.",
+      "evidence": "pyproject.toml:35",
+      "status": "verified"
+    },
+    {
+      "text": "Descărcarea folosește patru fire de lucru pentru materiale.",
+      "evidence": "src/upb_moodle/materials.py:429",
+      "status": "verified"
+    },
+    {
+      "text": "Tokenul poate fi citit din stdin cu --token-stdin sau dat cu --token, care apare în istoricul shell-ului.",
+      "evidence": "docs/AUTH.md:37",
+      "status": "verified"
+    }
+  ]
+}

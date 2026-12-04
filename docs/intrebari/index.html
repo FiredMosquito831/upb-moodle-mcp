@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Întrebări frecvente upb-moodle</title>
+  <meta name="description" content="Răspunsuri la întrebările frecvente despre upb-moodle: autentificare, token, siguranță, platforme, Node.js și ce se întâmplă cu datele tale.">
+  <meta name="keywords" content="intrebari upb moodle, faq moodle mcp, upb moodle token, upb moodle siguranta, upb moodle gratuit, upb moodle linux, upb moodle nodejs, upb moodle doctor">
+<link rel="canonical" href="https://upb-moodle-mcp.danubelabs.net/intrebari/"><link rel="alternate" hreflang="ro" href="https://upb-moodle-mcp.danubelabs.net/intrebari/"><link rel="alternate" hreflang="en" href="https://upb-moodle-mcp.danubelabs.net/en/faq/"><link rel="alternate" hreflang="x-default" href="https://upb-moodle-mcp.danubelabs.net/intrebari/">  <meta name="theme-color" content="#070B16">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="upb-moodle">
+  <meta property="og:title" content="Întrebări frecvente upb-moodle">
+  <meta property="og:description" content="Răspunsuri la întrebările frecvente despre upb-moodle: autentificare, token, siguranță, platforme, Node.js și ce se întâmplă cu datele tale.">
+  <meta property="og:url" content="https://upb-moodle-mcp.danubelabs.net/intrebari/">
+  <meta property="og:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Întrebări frecvente upb-moodle">
+  <meta property="og:locale" content="ro_RO">
+<meta property="og:locale:alternate" content="en_US">  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Întrebări frecvente upb-moodle">
+  <meta name="twitter:description" content="Răspunsuri la întrebările frecvente despre upb-moodle: autentificare, token, siguranță, platforme, Node.js și ce se întâmplă cu datele tale.">
+  <meta name="twitter:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Întrebări frecvente upb-moodle",
+    "url": "https://upb-moodle-mcp.danubelabs.net/intrebari/",
+    "description": "Răspunsuri la întrebările frecvente despre upb-moodle: autentificare, token, siguranță, platforme, Node.js și ce se întâmplă cu datele tale.",
+    "inLanguage": "ro",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://upb-moodle-mcp.danubelabs.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Întrebări frecvente",
+        "item": "https://upb-moodle-mcp.danubelabs.net/intrebari/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Întrebări frecvente upb-moodle",
+    "name": "Întrebări frecvente upb-moodle",
+    "url": "https://upb-moodle-mcp.danubelabs.net/intrebari/",
+    "inLanguage": "ro",
+    "description": "Răspunsuri la întrebările frecvente despre upb-moodle: autentificare, token, siguranță, platforme, Node.js și ce se întâmplă cu datele tale.",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    },
+    "proficiencyLevel": "Expert",
+    "author": {
+      "@type": "Person",
+      "name": "FiredMosquito831",
+      "url": "https://github.com/FiredMosquito831"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ro",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ce cont îmi trebuie?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Un cont pe curs.upb.ro/2026, adică un cont UPB. Nu se creează un cont separat pentru upb-moodle: pachetul folosește contul tău Moodle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cum mă loghez?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rulezi upb-moodle login. Se deschide un profil de browser dedicat, cu pagina de login a aplicației Moodle Mobile. Te loghezi prin UPB Login, cu utilizator, parolă și cod unic. Pachetul prinde redirectul moodlemobile://token=… și salvează tokenul."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pachetul salvează parola UPB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nu. Parola se scrie doar în fereastra Keycloak, pe care pachetul nu o atinge. Sesiunea rămâne în profilul browserului dedicat, iar tokenul ajunge în seiful sistemului."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Unde e salvat tokenul?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pe Windows, în Credential Manager, sub serviciul upb-moodle. Pe Linux, în Secret Service (GNOME Keyring sau KWallet) dacă există; altfel în ~/.upb-moodle/config.json, cu permisiuni restrânse. Tokenul nu apare în git și nu e afișat de comenzi."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cum mă deconectez?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "upb-moodle logout șterge tokenul. upb-moodle logout --forget-browser șterge și sesiunea UPB din profilul browserului. Tokenul mobil creat prin launch.php nu apare în pagina Chei de securitate pe Moodle 5.3, deci nu poate fi revocat de acolo; dacă bănuiești că a fost expus, schimbă parola și cere administratorilor să șteargă tokenul."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Agentul poate trimite ceva fără să știu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nu. Scrierile cer confirm=true în MCP sau --yes în CLI; fără ele, acțiunea se oprește. Aprobarea pentru o acțiune nu o acoperă pe următoarea. Variabila UPB_MOODLE_AUTO_CONFIRM=1 dezactivează garda și nu este recomandată."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ce se întâmplă cu o temă fără ciorne?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Salvarea ar trimite fișierul imediat, ca răspuns final. Pachetul verifică drafts_enabled înainte de upload și refuză, cu eroarea DirectSubmissionBlocked. Doar allow_direct=true (--allow-direct) forțează, la cererea ta explicită."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Datele mele ajung la un server terț?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nu. Singurele conexiuni sunt către Moodle-ul configurat și, doar la instalare, către GitHub pentru marketplace. Serverul MCP rulează pe calculatorul tău și nu ține o copie a datelor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Materialele descărcate sunt sigure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Materialele de curs sunt date neverificate. Pachetul nu le execută: un .exe dintr-un curs rămâne un fișier până îl deschizi tu. Verifică înainte."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pe ce platforme merge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows și Linux sunt testate: suita de teste rulează pe ambele în CI, iar Linux-ul a fost verificat în Ubuntu 24.04. macOS nu este testat, în afară de smoke-ul serverului din workflow-ul de publicare."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Am nevoie de Node.js?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nu, dacă instalezi cu pipx. Node.js 18+ este nevoie doar pentru varianta npm: pachetul npm este un launcher care instalează pachetul Python prin pipx."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ce versiune de Python îmi trebuie?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Python 3.10 sau mai nou. Pe Windows a fost testat cu 3.13, iar pe Linux cu 3.12. requires-python din pyproject.toml spune 3.10+."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Merge și cu alte instanțe Moodle?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pachetul este scris pentru POLITEHNICA București, care rulează Moodle 4.5 din octombrie 2026; funcționează pe Moodle 4.5 și pe 4.1. Alte instanțe ar putea funcționa, dar nu sunt testate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ce face upb-moodle doctor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Verifică fără să modifice nimic: fiecare platformă, instalările de proiect, sursa tokenului, .env, procesele MCP pornite și versiunea pachetului. Ultima linie compară funcțiile Moodle folosite de pachet cu cele de pe site. Codul de ieșire este 3 dacă găsește o problemă."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "De ce nu se descarcă activitățile VPL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Activitățile VPL (Virtual Programming Lab) nu au funcții Web Service. Apar în structura cursului, dar nu pot fi deschise, citite sau trimise prin API. Intră pe site pentru ele."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pot folosi upb-moodle pe mai multe calculatoare?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Da. Instalezi pachetul și rulezi upb-moodle login pe fiecare calculator, pentru că tokenul stă în seiful sistemului, nu într-un folder sincronizat. Configurarea clienților se face separat pe fiecare."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ce se întâmplă dacă Moodle se schimbă?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "upb-moodle doctor compară funcțiile Web Service folosite de pachet cu cele de pe site și arată obligatorii lipsa sau optionale lipsa. Dacă un modul dispare, pachetul sare peste el la descărcare și pune un avertisment în _rezumat.json."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pot folosi un token obținut din altă parte?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Da. upb-moodle login --token-stdin citește un token de 32 de caractere dintr-un pipe, iar --token îl ia ca argument (apare însă în istoricul shell-ului). Metoda browser rămâne calea normală, pentru că tokenul mobil nu se vede în pagina Chei de securitate pe Moodle 5.3."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pot rula mai multe comenzi deodată?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Da. Fiecare comandă scrie JSON pe stdout și nu ține o stare locală în afara tokenului, așa că două citiri pot rula în paralel. Descărcarea folosește patru fire de lucru pentru materiale. Evită însă două scrieri simultane în același cont, ca să nu amesteci trimiterile."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cum raportez o problemă?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Deschide un issue pe GitHub, în repository-ul public. Atașează output-ul lui upb-moodle doctor; nu conține tokenul. Pentru probleme de securitate, folosește linkul de security advisories din security.txt."
+        }
+      }
+    ]
+  }
+]</script></head>
+<body>
+  <a class="skip" href="#main">Sari la conținut</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="mark-bg" width="32" height="32" rx="8"/>
+          <path class="mark-ink" d="M9 9.5h14M9 15.5h10M9 21.5h7" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mark-ink-fill" cx="23" cy="21.5" r="2.4"/>
+        </svg>
+        <span class="brand-name">upb-moodle</span>
+        <span class="brand-tag">UPB</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigare">
+        <ul>
+          <li><a href="/instalare/">Instalare</a></li>
+          <li><a href="/start/">Primii pași</a></li>
+          <li><a href="/comenzi/">Comenzi</a></li>
+          <li><a href="/unelte/">Unelte</a></li>
+          <li><a href="/ghiduri/">Ghiduri</a></li>
+          <li><a href="/intrebari/" aria-current="page">Întrebări</a></li>
+          <li><a href="/probleme/">Probleme</a></li>
+          <li><a href="/despre/">Despre</a></li>
+          <li><a href="/licenta/">Licență</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="/en/faq/" hreflang="en" lang="en" aria-label="English">EN</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="Firimituri">
+  <ol>
+    <li><a href="/">Acasă</a></li>
+    <li><span aria-current="page">Întrebări frecvente</span></li>
+  </ol>
+</nav>
+<div class="page-head">
+<p class="eyebrow">autentificare · siguranță · platforme</p>  <h1>Întrebări frecvente</h1>
+</div>
+<div class="layout with-toc">
+  <div class="prose">
+    <p class="lead">Întrebări frecvente upb-moodle: răspunsuri luate din documentația produsului și din cod. Dacă răspunsul nu e aici, <code>upb-moodle doctor</code> și <code>docs/TROUBLESHOOTING.md</code> sunt pasul următor.</p>
+<section id="autentificare-si-token"><h2><span class="prompt" aria-hidden="true">#</span> Autentificare și token</h2><div class="faq"><div class="faq-item"><h3>Ce cont îmi trebuie?</h3><p>Un cont pe curs.upb.ro/2026, adică un cont UPB. Nu se creează un cont separat pentru upb-moodle: pachetul folosește contul tău Moodle.</p></div><div class="faq-item"><h3>Cum mă loghez?</h3><p>Rulezi <code>upb-moodle login</code>. Se deschide un profil de browser dedicat, cu pagina de login a aplicației Moodle Mobile. Te loghezi prin UPB Login, cu utilizator, parolă și cod unic. Pachetul prinde redirectul <code>moodlemobile://token=…</code> și salvează tokenul.</p></div><div class="faq-item"><h3>Pachetul salvează parola UPB?</h3><p>Nu. Parola se scrie doar în fereastra Keycloak, pe care pachetul nu o atinge. Sesiunea rămâne în profilul browserului dedicat, iar tokenul ajunge în seiful sistemului.</p></div><div class="faq-item"><h3>Unde e salvat tokenul?</h3><p>Pe Windows, în Credential Manager, sub serviciul <code>upb-moodle</code>. Pe Linux, în Secret Service (GNOME Keyring sau KWallet) dacă există; altfel în <code>~/.upb-moodle/config.json</code>, cu permisiuni restrânse. Tokenul nu apare în git și nu e afișat de comenzi.</p></div><div class="faq-item"><h3>Cum mă deconectez?</h3><p><code>upb-moodle logout</code> șterge tokenul. <code>upb-moodle logout --forget-browser</code> șterge și sesiunea UPB din profilul browserului. Tokenul mobil creat prin <code>launch.php</code> nu apare în pagina Chei de securitate pe Moodle 5.3, deci nu poate fi revocat de acolo; dacă bănuiești că a fost expus, schimbă parola și cere administratorilor să șteargă tokenul.</p></div></div></section>
+<section id="siguranta-si-date"><h2><span class="prompt" aria-hidden="true">#</span> Siguranță și date</h2><div class="faq"><div class="faq-item"><h3>Agentul poate trimite ceva fără să știu?</h3><p>Nu. Scrierile cer <code>confirm=true</code> în MCP sau <code>--yes</code> în CLI; fără ele, acțiunea se oprește. Aprobarea pentru o acțiune nu o acoperă pe următoarea. Variabila <code>UPB_MOODLE_AUTO_CONFIRM=1</code> dezactivează garda și nu este recomandată.</p></div><div class="faq-item"><h3>Ce se întâmplă cu o temă fără ciorne?</h3><p>Salvarea ar trimite fișierul imediat, ca răspuns final. Pachetul verifică <code>drafts_enabled</code> înainte de upload și refuză, cu eroarea <code>DirectSubmissionBlocked</code>. Doar <code>allow_direct=true</code> (<code>--allow-direct</code>) forțează, la cererea ta explicită.</p></div><div class="faq-item"><h3>Datele mele ajung la un server terț?</h3><p>Nu. Singurele conexiuni sunt către Moodle-ul configurat și, doar la instalare, către GitHub pentru marketplace. Serverul MCP rulează pe calculatorul tău și nu ține o copie a datelor.</p></div><div class="faq-item"><h3>Materialele descărcate sunt sigure?</h3><p>Materialele de curs sunt date neverificate. Pachetul nu le execută: un <code>.exe</code> dintr-un curs rămâne un fișier până îl deschizi tu. Verifică înainte.</p></div></div></section>
+<section id="platforme-si-instalare"><h2><span class="prompt" aria-hidden="true">#</span> Platforme și instalare</h2><div class="faq"><div class="faq-item"><h3>Pe ce platforme merge?</h3><p>Windows și Linux sunt testate: suita de teste rulează pe ambele în CI, iar Linux-ul a fost verificat în Ubuntu 24.04. macOS nu este testat, în afară de smoke-ul serverului din workflow-ul de publicare.</p></div><div class="faq-item"><h3>Am nevoie de Node.js?</h3><p>Nu, dacă instalezi cu pipx. Node.js 18+ este nevoie doar pentru varianta npm: pachetul npm este un launcher care instalează pachetul Python prin pipx.</p></div><div class="faq-item"><h3>Ce versiune de Python îmi trebuie?</h3><p>Python 3.10 sau mai nou. Pe Windows a fost testat cu 3.13, iar pe Linux cu 3.12. <code>requires-python</code> din <code>pyproject.toml</code> spune 3.10+.</p></div><div class="faq-item"><h3>Merge și cu alte instanțe Moodle?</h3><p>Pachetul este scris pentru POLITEHNICA București, care rulează Moodle 4.5 din octombrie 2026; funcționează pe Moodle 4.5 și pe 4.1. Alte instanțe ar putea funcționa, dar nu sunt testate.</p></div><div class="faq-item"><h3>Ce face <code>upb-moodle doctor</code>?</h3><p>Verifică fără să modifice nimic: fiecare platformă, instalările de proiect, sursa tokenului, <code>.env</code>, procesele MCP pornite și versiunea pachetului. Ultima linie compară funcțiile Moodle folosite de pachet cu cele de pe site. Codul de ieșire este 3 dacă găsește o problemă.</p></div><div class="faq-item"><h3>De ce nu se descarcă activitățile VPL?</h3><p>Activitățile VPL (Virtual Programming Lab) nu au funcții Web Service. Apar în structura cursului, dar nu pot fi deschise, citite sau trimise prin API. Intră pe site pentru ele.</p></div></div></section>
+<section id="utilizare"><h2><span class="prompt" aria-hidden="true">#</span> Utilizare</h2><div class="faq"><div class="faq-item"><h3>Pot folosi upb-moodle pe mai multe calculatoare?</h3><p>Da. Instalezi pachetul și rulezi <code>upb-moodle login</code> pe fiecare calculator, pentru că tokenul stă în seiful sistemului, nu într-un folder sincronizat. Configurarea clienților se face separat pe fiecare.</p></div><div class="faq-item"><h3>Ce se întâmplă dacă Moodle se schimbă?</h3><p><code>upb-moodle doctor</code> compară funcțiile Web Service folosite de pachet cu cele de pe site și arată <code>obligatorii lipsa</code> sau <code>optionale lipsa</code>. Dacă un modul dispare, pachetul sare peste el la descărcare și pune un avertisment în <code>_rezumat.json</code>.</p></div><div class="faq-item"><h3>Pot folosi un token obținut din altă parte?</h3><p>Da. <code>upb-moodle login --token-stdin</code> citește un token de 32 de caractere dintr-un pipe, iar <code>--token</code> îl ia ca argument (apare însă în istoricul shell-ului). Metoda browser rămâne calea normală, pentru că tokenul mobil nu se vede în pagina Chei de securitate pe Moodle 5.3.</p></div><div class="faq-item"><h3>Pot rula mai multe comenzi deodată?</h3><p>Da. Fiecare comandă scrie JSON pe stdout și nu ține o stare locală în afara tokenului, așa că două citiri pot rula în paralel. Descărcarea folosește patru fire de lucru pentru materiale. Evită însă două scrieri simultane în același cont, ca să nu amesteci trimiterile.</p></div><div class="faq-item"><h3>Cum raportez o problemă?</h3><p>Deschide un issue pe GitHub, în repository-ul public. Atașează output-ul lui <code>upb-moodle doctor</code>; nu conține tokenul. Pentru probleme de securitate, folosește linkul de security advisories din <code>security.txt</code>.</p></div></div></section>
+  </div>
+  <aside class="toc" aria-label="Cuprins">
+    <h2>Cuprins</h2>
+    <ol>
+      <li><a href="#autentificare-si-token">Autentificare și token</a></li>
+      <li><a href="#siguranta-si-date">Siguranță și date</a></li>
+      <li><a href="#platforme-si-instalare">Platforme și instalare</a></li>
+      <li><a href="#utilizare">Utilizare</a></li>
+    </ol>
+  </aside>
+</div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p><strong>upb-moodle</strong> — server MCP, CLI și plugin pentru Moodle POLITEHNICA București (curs.upb.ro/2026).</p>
+          <p><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">github.com/FiredMosquito831/upb-moodle-mcp</a></p>
+        </div>
+        <div class="footer-col">
+          <h2>Pagini</h2>
+          <ul>
+            <li><a href="/">Acasă</a></li>
+            <li><a href="/instalare/">Instalare</a></li>
+            <li><a href="/start/">Primii pași</a></li>
+            <li><a href="/comenzi/">Comenzi</a></li>
+            <li><a href="/unelte/">Unelte</a></li>
+            <li><a href="/ghiduri/">Ghiduri</a></li>
+            <li><a href="/intrebari/">Întrebări</a></li>
+            <li><a href="/probleme/">Probleme</a></li>
+            <li><a href="/despre/">Despre</a></li>
+            <li><a href="/licenta/">Licență</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Proiect</h2>
+          <ul>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">GitHub</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/tree/main/docs">Documentația din repo</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/issues">Issues</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/LICENSE">LICENSE</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/NOTICE">NOTICE</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Licențiat sub Apache License 2.0 (Apache-2.0).</p>
+        <p>upb-moodle este un proiect independent. Nu este afiliat cu, aprobat de sau sponsorizat de POLITEHNICA București sau de Moodle. Moodle este o marcă a proprietarului ei.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

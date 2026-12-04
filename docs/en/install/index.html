@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install upb-moodle in Claude Code and Codex</title>
+  <meta name="description" content="How to install the upb-moodle MCP server in Claude Code, Codex, opencode or Antigravity, with pipx or npm, plus update and uninstall.">
+  <meta name="keywords" content="install upb moodle, install mcp server claude code, moodle mcp install, upb moodle setup, moodle mcp pipx, moodle mcp npm, configure moodle claude code, configure codex moodle">
+<link rel="canonical" href="https://upb-moodle-mcp.danubelabs.net/en/install/"><link rel="alternate" hreflang="ro" href="https://upb-moodle-mcp.danubelabs.net/instalare/"><link rel="alternate" hreflang="en" href="https://upb-moodle-mcp.danubelabs.net/en/install/"><link rel="alternate" hreflang="x-default" href="https://upb-moodle-mcp.danubelabs.net/instalare/">  <meta name="theme-color" content="#070B16">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="upb-moodle">
+  <meta property="og:title" content="Install upb-moodle in Claude Code and Codex">
+  <meta property="og:description" content="How to install the upb-moodle MCP server in Claude Code, Codex, opencode or Antigravity, with pipx or npm, plus update and uninstall.">
+  <meta property="og:url" content="https://upb-moodle-mcp.danubelabs.net/en/install/">
+  <meta property="og:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Install upb-moodle in Claude Code and Codex">
+  <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ro_RO">  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install upb-moodle in Claude Code and Codex">
+  <meta name="twitter:description" content="How to install the upb-moodle MCP server in Claude Code, Codex, opencode or Antigravity, with pipx or npm, plus update and uninstall.">
+  <meta name="twitter:image" content="https://upb-moodle-mcp.danubelabs.net/og.png">
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Install upb-moodle in Claude Code and Codex",
+    "url": "https://upb-moodle-mcp.danubelabs.net/en/install/",
+    "description": "How to install the upb-moodle MCP server in Claude Code, Codex, opencode or Antigravity, with pipx or npm, plus update and uninstall.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://upb-moodle-mcp.danubelabs.net/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Install",
+        "item": "https://upb-moodle-mcp.danubelabs.net/en/install/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Install upb-moodle in Claude Code and Codex",
+    "name": "Install upb-moodle in Claude Code and Codex",
+    "url": "https://upb-moodle-mcp.danubelabs.net/en/install/",
+    "inLanguage": "en",
+    "description": "How to install the upb-moodle MCP server in Claude Code, Codex, opencode or Antigravity, with pipx or npm, plus update and uninstall.",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    },
+    "proficiencyLevel": "Beginner",
+    "author": {
+      "@type": "Person",
+      "name": "FiredMosquito831",
+      "url": "https://github.com/FiredMosquito831"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "upb-moodle",
+      "url": "https://upb-moodle-mcp.danubelabs.net"
+    }
+  }
+]</script></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="mark-bg" width="32" height="32" rx="8"/>
+          <path class="mark-ink" d="M9 9.5h14M9 15.5h10M9 21.5h7" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mark-ink-fill" cx="23" cy="21.5" r="2.4"/>
+        </svg>
+        <span class="brand-name">upb-moodle</span>
+        <span class="brand-tag">UPB</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation">
+        <ul>
+          <li><a href="/en/install/" aria-current="page">Install</a></li>
+          <li><a href="/en/quick-start/">Quick start</a></li>
+          <li><a href="/en/commands/">Commands</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li><a href="/en/guides/">Guides</a></li>
+          <li><a href="/en/faq/">FAQ</a></li>
+          <li><a href="/en/troubleshooting/">Troubleshooting</a></li>
+          <li><a href="/en/about/">About</a></li>
+          <li><a href="/en/license/">License</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="/instalare/" hreflang="ro" lang="ro" aria-label="Română">RO</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/en/">Home</a></li>
+    <li><span aria-current="page">Install</span></li>
+  </ol>
+</nav>
+<div class="page-head">
+<p class="eyebrow">pipx · npm · script · pip</p>  <h1>Install</h1>
+</div>
+<div class="layout with-toc">
+  <div class="prose">
+    <p class="lead">Install upb-moodle and you get two results: the Python package <code>upb-moodle</code> and the <code>upb-moodle</code> and <code>upb-moodle-mcp</code> commands in PATH. Choose pipx (recommended) or npm; the result is the same.</p>
+<section id="what-you-need"><h2><span class="prompt" aria-hidden="true">#</span> What you need</h2><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Windows</th><th scope="col">Linux</th><th scope="col">macOS</th></tr></thead><tbody><tr><td>Python</td><td>3.10+ (testat cu 3.13)</td><td>3.10+ (testat cu 3.12, Ubuntu 24.04)</td><td>3.10+ (untested)</td></tr><tr><td>git</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Node.js and npm</td><td>18+, only for the npm variant</td><td>18+, only for the npm variant</td><td>18+, only for the npm variant</td></tr><tr><td>Browser for login</td><td>Edge or Chrome (detected automatically)</td><td>Chromium, installed with the command <code>login</code> prints</td><td>Chromium (untested)</td></tr><tr><td>CLIs to configure</td><td><code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>agy</code></td><td><code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>agy</code></td><td><code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>agy</code></td></tr></tbody></table></div></section>
+<section id="option-1-pipx"><h2><span class="prompt" aria-hidden="true">#</span> Option 1: pipx</h2><ol class="steps"><li><h3>Install pipx once</h3><p>pipx puts Python applications in isolated environments and adds them to PATH.</p><pre><code>python -m pip install --user pipx
+python -m pipx ensurepath</code></pre></li><li><h3>Install upb-moodle from GitHub</h3><p>The next command brings the Python package and both commands.</p><pre><code>pipx install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git</code></pre></li><li><h3>Sign in and configure the clients</h3><p>Login opens the browser once. <code>install</code> writes each found CLI's configuration.</p><pre><code>upb-moodle login
+upb-moodle install
+upb-moodle doctor</code></pre></li></ol></section>
+<section id="option-2-npm"><h2><span class="prompt" aria-hidden="true">#</span> Option 2: npm</h2><p>The npm package <code>upb-moodle-mcp</code> is a launcher. The code is in the Python package, which the <code>postinstall</code> script installs through pipx. You need Node.js 18+ and Python 3.10+.</p><p>The first install takes a few minutes, and npm does not show the script's messages until the end. For progress, use <code>--foreground-scripts</code>.</p></section>
+<section><figure class="code"><div class="code-head"><span>terminal · npm</span></div><pre><code>npm install -g upb-moodle-mcp
+upb-moodle login
+upb-moodle install
+upb-moodle doctor
+
+# aceleasi comenzi fara instalare globala
+npx -y upb-moodle-mcp auth-status</code></pre><figcaption>The npm install also puts the Python package in place, through pipx. <code>npx</code> runs the CLI without a global install.</figcaption></figure></section>
+<section id="options-3-5"><h2><span class="prompt" aria-hidden="true">#</span> Options 3-5</h2><p><strong>The script in the repo</strong> does everything from a clone: installs the package, installs Chromium on Linux and macOS, signs you in, configures the CLIs and runs <code>doctor</code>. On Windows: <code>powershell -ExecutionPolicy Bypass -File scripts\bootstrap.ps1</code>. On Linux and macOS: <code>bash scripts/bootstrap.sh</code>.</p><p><strong>From a clone, step by step</strong>, for development: <code>python -m pip install -e .</code>, then <code>upb-moodle login</code>, <code>upb-moodle install</code>, <code>upb-moodle doctor</code>. <strong>With pip directly</strong>, in the global Python or a venv: <code>python -m pip install git+https://github.com/FiredMosquito831/upb-moodle-mcp.git</code>.</p></section>
+<section id="one-folder-only"><h2><span class="prompt" aria-hidden="true">#</span> One folder only</h2><p>By default the install is global: the server is available in any folder. For a single project, run <code>upb-moodle install claude codex opencode --scope project</code> from that folder. Antigravity stays global. Changing the scope cleans the other scope, so two servers with the same name do not coexist.</p></section>
+<section id="update-and-uninstall"><h2><span class="prompt" aria-hidden="true">#</span> Update and uninstall</h2><p><code>pipx upgrade</code> does not bring new code from GitHub. Use <code>pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git</code>, then <code>upb-moodle update</code>. Restart Claude Code after an update.</p><p>Uninstalling has several steps, because the plugin and the package are installed separately: <code>upb-moodle uninstall</code>, <code>upb-moodle logout --forget-browser</code>, then <code>npm uninstall -g upb-moodle-mcp</code> (if you used npm) and <code>pipx uninstall upb-moodle</code> (if you used pipx).</p></section>
+<aside class="callout callout-note"><p class="callout-title">Check before the first call</p><p><code>upb-moodle auth-status</code> confirms the token, <code>upb-moodle courses --year 1 --sem 1</code> performs a real read, and <code>upb-moodle doctor</code> shows each platform's state.</p></aside>
+  </div>
+  <aside class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#what-you-need">What you need</a></li>
+      <li><a href="#option-1-pipx">Option 1: pipx</a></li>
+      <li><a href="#option-2-npm">Option 2: npm</a></li>
+      <li><a href="#options-3-5">Options 3-5</a></li>
+      <li><a href="#one-folder-only">One folder only</a></li>
+      <li><a href="#update-and-uninstall">Update and uninstall</a></li>
+    </ol>
+  </aside>
+</div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p><strong>upb-moodle</strong> — MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle (curs.upb.ro/2026).</p>
+          <p><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">github.com/FiredMosquito831/upb-moodle-mcp</a></p>
+        </div>
+        <div class="footer-col">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/install/">Install</a></li>
+            <li><a href="/en/quick-start/">Quick start</a></li>
+            <li><a href="/en/commands/">Commands</a></li>
+            <li><a href="/en/tools/">Tools</a></li>
+            <li><a href="/en/guides/">Guides</a></li>
+            <li><a href="/en/faq/">FAQ</a></li>
+            <li><a href="/en/troubleshooting/">Troubleshooting</a></li>
+            <li><a href="/en/about/">About</a></li>
+            <li><a href="/en/license/">License</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp">GitHub</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/tree/main/docs">Docs in the repo</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/issues">Issues</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/LICENSE">LICENSE</a></li>
+            <li><a href="https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/NOTICE">NOTICE</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Licensed under the Apache License 2.0 (Apache-2.0).</p>
+        <p>upb-moodle is an independent project. It is not affiliated with, endorsed by, or sponsored by POLITEHNICA Bucharest or Moodle. Moodle is a trademark of its owner.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

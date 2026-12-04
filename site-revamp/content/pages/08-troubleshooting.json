@@ -1,0 +1,255 @@
+{
+  "id": "troubleshooting",
+  "order": 80,
+  "nav": {
+    "ro": "Probleme",
+    "en": "Troubleshooting"
+  },
+  "priority": "0.7",
+  "words": [600, 1000],
+  "path": {
+    "ro": "/probleme/",
+    "en": "/en/troubleshooting/"
+  },
+  "title": {
+    "ro": "Probleme frecvente upb-moodle",
+    "en": "upb-moodle troubleshooting"
+  },
+  "description": {
+    "ro": "Soluții verificate pentru problemele frecvente upb-moodle: login expirat, token invalid, browser lipsă, cursuri care nu apar și erori npm.",
+    "en": "Verified fixes for the common upb-moodle problems: expired login, invalid token, missing browser, courses that do not appear and npm errors."
+  },
+  "h1": {
+    "ro": "Probleme frecvente",
+    "en": "Troubleshooting"
+  },
+  "eyebrow": {
+    "ro": "simptom · cauză · soluție",
+    "en": "symptom · cause · fix"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Probleme frecvente upb-moodle: aproape toate se rezolvă pornind de la două comenzi, `upb-moodle doctor` și `upb-moodle auth-status`. Ele spun ce e instalat, ce token există și unde se află, fără să afișeze tokenul.",
+        "en": "upb-moodle troubleshooting starts from two commands: `upb-moodle doctor` and `upb-moodle auth-status`. They say what is installed, what token exists and where it is, without printing the token."
+      }
+    },
+    {
+      "type": "table",
+      "heading": {
+        "ro": "Prima verificare",
+        "en": "The first check"
+      },
+      "headers": [
+        {
+          "ro": "Comandă",
+          "en": "Command"
+        },
+        {
+          "ro": "Ce arată",
+          "en": "What it shows"
+        }
+      ],
+      "rows": [
+        ["`upb-moodle auth-status`", {
+          "ro": "dacă tokenul salvat funcționează, cu un apel real",
+          "en": "whether the saved token works, with a real call"
+        }],
+        ["`upb-moodle doctor`", {
+          "ro": "platformele, scopurile instalate, sursa tokenului, `.env`, procesele MCP, versiunea",
+          "en": "the platforms, the installed scopes, the token source, `.env`, the MCP processes, the version"
+        }],
+        ["`upb-moodle whoami`", {
+          "ro": "contul conectat, site-ul și numărul de funcții disponibile",
+          "en": "the connected account, the site and the number of available functions"
+        }]
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Autentificare",
+        "en": "Sign-in"
+      },
+      "paragraphs": [
+        {
+          "ro": "**„Lipsește tokenul.”** Nu ai rulat `upb-moodle login`, sau tokenul a fost șters. Rulează `upb-moodle login` din nou.",
+          "en": "**“The token is missing.”** You have not run `upb-moodle login`, or the token was deleted. Run `upb-moodle login` again."
+        },
+        {
+          "ro": "**Login-ul din browser expiră.** Fereastra s-a deschis, dar nu te-ai logat sau n-ai ajuns pe pagina cu tokenul. Rulează din nou și loghează-te cu UPB Login, inclusiv codul unic. Poți crește timpul cu `upb-moodle login --timeout 600`.",
+          "en": "**The browser login times out.** The window opened, but you did not sign in or did not reach the token page. Run it again and sign in with UPB Login, including the one-time code. You can raise the timeout with `upb-moodle login --timeout 600`."
+        },
+        {
+          "ro": "**„Browserul pentru login nu e instalat.”** Pe Linux și macOS, Playwright are nevoie de Chromium. Mesajul de eroare conține comanda exactă, cu Python-ul mediului în care rulează `upb-moodle`. Rulează acea comandă, nu un `python` oarecare din PATH.",
+          "en": "**“The browser for login is not installed.”** On Linux and macOS, Playwright needs Chromium. The error message contains the exact command, with the Python of the environment where `upb-moodle` runs. Run that command, not some `python` from PATH."
+        },
+        {
+          "ro": "**Metoda manuală nu găsește tokenul.** Pe Moodle 5.3, pagina Chei de securitate arată doar cheia RSS, nu tokenul mobil. Metoda manuală este utilă doar dacă ai tokenul din altă parte, de exemplu de la administratorul platformei. Pe Linux are nevoie de `xclip`, `xsel` sau `wl-paste`.",
+          "en": "**The manual method cannot find the token.** On Moodle 5.3, the Security keys page shows only the RSS key, not the mobile token. The manual method is useful only if you have the token from elsewhere, for example from the platform administrator. On Linux it needs `xclip`, `xsel` or `wl-paste`."
+        },
+        {
+          "ro": "**`auth-status` spune că tokenul nu merge.** Tokenul a fost resetat sau a expirat. Obține unul nou cu `upb-moodle login`.",
+          "en": "**`auth-status` says the token does not work.** The token was reset or expired. Get a new one with `upb-moodle login`."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Instalare și clienți",
+        "en": "Install and clients"
+      },
+      "paragraphs": [
+        {
+          "ro": "**`upb-moodle-mcp` nu e în PATH.** Pachetul nu e instalat, sau folderul executabilelor pipx nu e în PATH. Rulează `pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`, apoi `pipx ensurepath` și deschide un terminal nou.",
+          "en": "**`upb-moodle-mcp` is not in PATH.** The package is not installed, or the pipx executables folder is not in PATH. Run `pipx install --force git+https://github.com/FiredMosquito831/upb-moodle-mcp.git`, then `pipx ensurepath`, and open a new terminal."
+        },
+        {
+          "ro": "**`pipx install` eșuează pe Windows cu „Access denied”** pe executabil. Un client MCP rulează și blochează fișierul. Închide Claude Code, Codex, opencode sau Antigravity, apoi rulează din nou. `doctor` numără procesele.",
+          "en": "**`pipx install` fails on Windows with “Access denied”** on the executable. An MCP client is running and holds the file. Close Claude Code, Codex, opencode or Antigravity, then run it again. `doctor` counts the processes."
+        },
+        {
+          "ro": "**Claude Code nu vede update-ul sau serverul de proiect.** Repornește Claude Code din folderul proiectului și rulează `/mcp`. Verifică apoi din terminal: `upb-moodle claude doctor --project-dir <folder>`. `.claude/settings.json` trebuie să conțină `upb-moodle@upb-moodle-marketplace` în `enabledPlugins`.",
+          "en": "**Claude Code does not see the update or the project server.** Restart Claude Code from the project folder and run `/mcp`. Then check from a terminal: `upb-moodle claude doctor --project-dir <folder>`. `.claude/settings.json` must contain `upb-moodle@upb-moodle-marketplace` in `enabledPlugins`."
+        },
+        {
+          "ro": "**Codex nu încarcă serverul pentru proiect.** Codex cere să marchezi folderul ca proiect de încredere. Fără asta, `.codex/config.toml` nu se încarcă. Verifică și că fișierul conține `[mcp_servers.upb-moodle]`.",
+          "en": "**Codex does not load the project server.** Codex asks you to mark the folder as a trusted project. Without that, `.codex/config.toml` is not loaded. Also check that the file contains `[mcp_servers.upb-moodle]`."
+        },
+        {
+          "ro": "**`opencode.json` nu e JSON valid.** Instalatorul se oprește și nu-l modifică. Corectează fișierul și rulează din nou; există și copia `.bak` de la rularea anterioară. `--mode mcp` nu aduce skill-urile: modul `mcp` adaugă doar serverul.",
+          "en": "**`opencode.json` is not valid JSON.** The installer stops and does not modify it. Fix the file and run again; the `.bak` copy from the previous run is still there. `--mode mcp` does not bring the skills: the `mcp` mode adds only the server."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Scrieri și confirmări",
+        "en": "Writes and confirmations"
+      },
+      "paragraphs": [
+        {
+          "ro": "**`needs_confirmation` (cod 2).** Scrierea nu are confirmare. Dacă rulezi tu comanda, adaugă `--yes` după ce ai verificat ce trimiți. Dacă e un agent, trebuie să-ți arate conținutul și să ceară aprobarea.",
+          "en": "**`needs_confirmation` (code 2).** The write has no confirmation. If you run the command yourself, add `--yes` after checking what you send. If an agent runs it, the agent must show you the content and ask for approval."
+        },
+        {
+          "ro": "**„Tema N nu are ciorne.”** Salvarea ar trimite fișierul direct. Alege o trimitere finală (`--submit`), sau `--allow-direct` doar dacă vrei într-adevăr o salvare directă.",
+          "en": "**“Assignment N has no drafts.”** Saving would send the file immediately. Choose a final submission (`--submit`), or `--allow-direct` only if you really want a direct save."
+        },
+        {
+          "ro": "**Quiz: „Câmpuri necunoscute.”** Numele câmpurilor din `quiz-answer` nu se potrivesc cu cele din `quiz-questions`. Copiază numele exact. **„Nu s-a putut porni încercarea”** înseamnă că quizul e închis sau ai atins limita de încercări.",
+          "en": "**Quiz: “Unknown fields.”** The field names in `quiz-answer` do not match the ones from `quiz-questions`. Copy the names exactly. **“The attempt could not be started”** means the quiz is closed or you hit the attempt limit."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Descărcare",
+        "en": "Download"
+      },
+      "paragraphs": [
+        {
+          "ro": "**Materiale lipsă.** Rulează din nou: fișierele cu aceeași dimensiune se sar, cele lipsă se descarcă. Verifică `_rezumat.json` din folderul de descărcare pentru erori și avertismente. Un curs fără fișiere e normal dacă are doar forumuri sau linkuri.",
+          "en": "**Missing materials.** Run it again: files of the same size are skipped, the missing ones are downloaded. Check `_rezumat.json` in the download folder for errors and warnings. A course with no files is normal if it only has forums or links."
+        },
+        {
+          "ro": "**`EȘUAT` la un fișier.** Link-ul a expirat sau nu ai acces. Mesajul exact este în `_rezumat.json`.",
+          "en": "**`FAILED` on a file.** The link expired or you do not have access. The exact message is in `_rezumat.json`."
+        },
+        {
+          "ro": "**Activitățile VPL apar în `index.md`, dar nu se descarcă.** Normal: `mod_vpl` nu are funcții Web Service. Pachetul le listează în structura cursului, dar nu le poate deschide, citi sau trimite.",
+          "en": "**VPL activities appear in `index.md` but are not downloaded.** Normal: `mod_vpl` has no Web Service functions. The package lists them in the course structure, but cannot open, read or submit them."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "npm și Linux",
+        "en": "npm and Linux"
+      },
+      "paragraphs": [
+        {
+          "ro": "**După `npm install`, `upb-moodle login` spune că lipsește pachetul Python.** Scriptul de instalare n-a reușit (pipx, git sau rețea). Rulează `npm install -g --foreground-scripts upb-moodle-mcp` ca să vezi mesajul, rezolvă cauza, apoi reia cu `npm rebuild -g upb-moodle-mcp`.",
+          "en": "**After `npm install`, `upb-moodle login` says the Python package is missing.** The install script did not succeed (pipx, git or network). Run `npm install -g --foreground-scripts upb-moodle-mcp` to see the message, fix the cause, then retry with `npm rebuild -g upb-moodle-mcp`."
+        },
+        {
+          "ro": "**`upb-moodle-mcp login` nu afișează nimic.** Pachetul Python e mai vechi de 0.2.1 și ignoră argumentele, pornind serverul MCP. Apasă Ctrl+C și actualizează pachetul Python.",
+          "en": "**`upb-moodle-mcp login` prints nothing.** The Python package is older than 0.2.1 and ignores the arguments, starting the MCP server. Press Ctrl+C and update the Python package."
+        },
+        {
+          "ro": "**`xclip`, `xsel` sau `wl-paste` lipsesc.** Instalează-le din managerul de pachete: `sudo apt install xclip` pentru X11 sau `sudo apt install wl-clipboard` pentru Wayland.",
+          "en": "**`xclip`, `xsel` or `wl-paste` is missing.** Install it from the package manager: `sudo apt install xclip` for X11 or `sudo apt install wl-clipboard` for Wayland."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "note",
+      "title": {
+        "ro": "Când nimic nu se potrivește",
+        "en": "When nothing matches"
+      },
+      "text": {
+        "ro": "Rulează `upb-moodle doctor` și păstrează output-ul: nu conține tokenul și arată aproape tot ce e nevoie. Cu el, problema se găsește de obicei în câțiva pași.",
+        "en": "Run `upb-moodle doctor` and keep its output: it does not contain the token and shows almost everything needed. With it, the problem is usually found in a few steps."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "doctor și auth-status spun ce e instalat și ce token există, fără să afișeze tokenul.",
+      "evidence": "docs/TROUBLESHOOTING.md:3",
+      "status": "verified"
+    },
+    {
+      "text": "Login-ul expirat se reia; --timeout 600 crește timpul de așteptare.",
+      "evidence": "docs/TROUBLESHOOTING.md:19",
+      "status": "verified"
+    },
+    {
+      "text": "Pe Linux, mesajul de eroare conține comanda exactă de instalare a Chromium.",
+      "evidence": "docs/TROUBLESHOOTING.md:23",
+      "status": "verified"
+    },
+    {
+      "text": "Pagina Chei de securitate arată doar cheia RSS pe Moodle 5.3.",
+      "evidence": "docs/TROUBLESHOOTING.md:39",
+      "status": "verified"
+    },
+    {
+      "text": "pipx install poate eșua pe Windows cu Access denied când un client MCP rulează.",
+      "evidence": "docs/TROUBLESHOOTING.md:73",
+      "status": "verified"
+    },
+    {
+      "text": "Codex cere marcarea folderului ca proiect de încredere.",
+      "evidence": "docs/TROUBLESHOOTING.md:93",
+      "status": "verified"
+    },
+    {
+      "text": "needs_confirmation are codul 2.",
+      "evidence": "docs/USAGE.md:11",
+      "status": "verified"
+    },
+    {
+      "text": "Descărcarea sare fișierele cu aceeași dimensiune; _rezumat.json are erorile.",
+      "evidence": "docs/TROUBLESHOOTING.md:175",
+      "status": "verified"
+    },
+    {
+      "text": "mod_vpl nu are funcții Web Service.",
+      "evidence": "docs/TROUBLESHOOTING.md:182",
+      "status": "verified"
+    },
+    {
+      "text": "Versiunile mai vechi de 0.2.1 ignoră argumentele și pornesc serverul MCP.",
+      "evidence": "docs/TROUBLESHOOTING.md:135",
+      "status": "verified"
+    }
+  ]
+}

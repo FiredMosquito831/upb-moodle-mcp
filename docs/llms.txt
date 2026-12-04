@@ -1,0 +1,34 @@
+# upb-moodle
+
+> Server MCP, CLI și plugin pentru Moodle POLITEHNICA București (curs.upb.ro/2026); an MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle.
+
+upb-moodle opens a POLITEHNICA București Moodle account at curs.upb.ro/2026 inside Claude Code, Codex, opencode and Google Antigravity: courses, materials, assignments, forums, grades, quizzes and deadlines. It is an independent Apache-2.0 project, version 0.2.5, not affiliated with POLITEHNICA București or Moodle. Everything runs on the user's machine; writes need explicit confirmation. The site is Romanian-first, with a full English version under /en/.
+
+## Română
+
+- [upb-moodle: Moodle POLITEHNICA pentru agenți AI](https://upb-moodle-mcp.danubelabs.net/): Server MCP, CLI și plugin pentru Moodle POLITEHNICA București, cu 28 de unelte, 38 de comenzi și cinci harness-uri.
+- [Instalare upb-moodle în Claude Code și Codex](https://upb-moodle-mcp.danubelabs.net/instalare/): Instalare cu pipx, npm, scriptul din repo sau pip, plus actualizare și dezinstalare.
+- [Primii pași cu upb-moodle](https://upb-moodle-mcp.danubelabs.net/start/): Prima autentificare, verificarea, configurarea clientului și primul apel, cu comenzi reale.
+- [Comenzi CLI upb-moodle](https://upb-moodle-mcp.danubelabs.net/comenzi/): Toate cele 38 de comenzi CLI, generate din parser, cu opțiuni și coduri de ieșire.
+- [Unelte MCP upb-moodle](https://upb-moodle-mcp.danubelabs.net/unelte/): Cele 28 de unelte MCP, 4 prompturi și 2 resurse, cu parametri și tip.
+- [Ghiduri upb-moodle](https://upb-moodle-mcp.danubelabs.net/ghiduri/): Șase sarcini pas cu pas: descărcare, termene, teme, forumuri, quizuri, note.
+- [Întrebări frecvente upb-moodle](https://upb-moodle-mcp.danubelabs.net/intrebari/): Autentificare, token, siguranță, platforme și limite, cu răspunsuri verificate.
+- [Probleme frecvente upb-moodle](https://upb-moodle-mcp.danubelabs.net/probleme/): Login, token, instalare, scrieri, descărcare, npm și Linux, cu soluțiile verificate.
+- [Licență upb-moodle](https://upb-moodle-mcp.danubelabs.net/licenta/): Apache License 2.0, notele din NOTICE, derivarea din ase-moodle-mcp și neafilierea față de UPB și Moodle.
+
+## English
+
+- [upb-moodle: POLITEHNICA Moodle MCP server for AI agents](https://upb-moodle-mcp.danubelabs.net/en/): MCP server, CLI and plugin for POLITEHNICA Bucharest Moodle, with 28 tools, 38 commands and five harnesses.
+- [Install upb-moodle in Claude Code and Codex](https://upb-moodle-mcp.danubelabs.net/en/install/): Install with pipx, npm, the script in the repo or pip, plus update and uninstall.
+- [Quick start with upb-moodle](https://upb-moodle-mcp.danubelabs.net/en/quick-start/): First sign-in, the check, the client configuration and the first call, with real commands.
+- [upb-moodle CLI commands](https://upb-moodle-mcp.danubelabs.net/en/commands/): All 38 CLI commands, generated from the parser, with options and exit codes.
+- [upb-moodle MCP tools](https://upb-moodle-mcp.danubelabs.net/en/tools/): The 28 MCP tools, 4 prompts and 2 resources, with parameters and type.
+- [upb-moodle guides](https://upb-moodle-mcp.danubelabs.net/en/guides/): Six tasks step by step: download, deadlines, assignments, forums, quizzes, grades.
+- [upb-moodle FAQ](https://upb-moodle-mcp.danubelabs.net/en/faq/): Sign-in, token, safety, platforms and limits, with verified answers.
+- [upb-moodle troubleshooting](https://upb-moodle-mcp.danubelabs.net/en/troubleshooting/): Sign-in, token, install, writes, download, npm and Linux, with the verified fixes.
+- [upb-moodle license](https://upb-moodle-mcp.danubelabs.net/en/license/): Apache License 2.0, the NOTICE attributions, the derivation from ase-moodle-mcp and the non-affiliation with UPB and Moodle.
+
+## Optional
+
+- [Sursa / source](https://github.com/FiredMosquito831/upb-moodle-mcp): the repository, the product documentation in docs/*.md and the issue tracker.
+- [Sitemap](https://upb-moodle-mcp.danubelabs.net/sitemap.xml): every page in both languages.

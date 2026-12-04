@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://upb-moodle-mcp.danubelabs.net/sitemap.xml

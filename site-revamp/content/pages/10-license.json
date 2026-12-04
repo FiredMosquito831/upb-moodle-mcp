@@ -1,0 +1,172 @@
+{
+  "id": "license",
+  "order": 100,
+  "nav": {
+    "ro": "Licență",
+    "en": "License"
+  },
+  "priority": "0.4",
+  "words": [300, 500],
+  "path": {
+    "ro": "/licenta/",
+    "en": "/en/license/"
+  },
+  "title": {
+    "ro": "Licență upb-moodle",
+    "en": "upb-moodle license"
+  },
+  "description": {
+    "ro": "Licența Apache-2.0 pentru upb-moodle, atribuirile din fișierul NOTICE, derivarea din ase-moodle-mcp și nota de neafiliere față de UPB și Moodle.",
+    "en": "The Apache-2.0 licence for upb-moodle, the attribution in the NOTICE file, the derivation from ase-moodle-mcp and the non-affiliation notice for UPB and Moodle."
+  },
+  "h1": {
+    "ro": "Licență și atribuiri",
+    "en": "License and attributions"
+  },
+  "eyebrow": {
+    "ro": "Apache-2.0 · NOTICE",
+    "en": "Apache-2.0 · NOTICE"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": {
+        "ro": "Licență upb-moodle: codul este sub Apache License 2.0 (Apache-2.0). Dacă redistribui sau modifici codul, păstrezi notele de copyright și menționezi autorul și repo-ul original.",
+        "en": "upb-moodle license: the code is under the Apache License 2.0 (Apache-2.0). If you redistribute or modify the code, keep the copyright notices and credit the author and the original repository."
+      }
+    },
+    {
+      "type": "facts",
+      "items": [
+        {
+          "label": {
+            "ro": "Licență",
+            "en": "License"
+          },
+          "value": "Apache License 2.0"
+        },
+        {
+          "label": {
+            "ro": "Identificator SPDX",
+            "en": "SPDX identifier"
+          },
+          "value": "Apache-2.0"
+        },
+        {
+          "label": {
+            "ro": "Copyright",
+            "en": "Copyright"
+          },
+          "value": "© 2026 FiredMosquito831"
+        },
+        {
+          "label": {
+            "ro": "Fișier",
+            "en": "File"
+          },
+          "value": "LICENSE"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Ce permite licența",
+        "en": "What the license allows"
+      },
+      "paragraphs": [
+        {
+          "ro": "Apache-2.0 permite folosirea comercială, modificarea, distribuirea și folosirea privată, cu condiția păstrării notelor de copyright și a textului licenței. Licența include o clauză de brevete și nu oferă garanții. Nu există obligația de a publica modificările.",
+          "en": "Apache-2.0 allows commercial use, modification, distribution and private use, provided the copyright notices and the license text are kept. The license includes a patent grant and provides no warranty. There is no obligation to publish modifications."
+        },
+        {
+          "ro": "Textul complet este în fișierul [LICENSE](https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/LICENSE) din repository.",
+          "en": "The full text is in the [LICENSE](https://github.com/FiredMosquito831/upb-moodle-mcp/blob/main/LICENSE) file in the repository."
+        }
+      ]
+    },
+    {
+      "type": "notice",
+      "heading": {
+        "ro": "Fișierul NOTICE",
+        "en": "The NOTICE file"
+      },
+      "caption": {
+        "ro": "Reprodus verbatim din `NOTICE`, așa cum cere licența.",
+        "en": "Reproduced verbatim from `NOTICE`, as the license requires."
+      }
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Derivare și mărci",
+        "en": "Derivation and trademarks"
+      },
+      "paragraphs": [
+        {
+          "ro": "upb-moodle este derivat din ase-moodle-mcp, © FiredMosquito831, licențiat sub Apache-2.0. Părți din cod provin din acel proiect și păstrează copyrightul original.",
+          "en": "upb-moodle is derived from ase-moodle-mcp, © FiredMosquito831, licensed under Apache-2.0. Parts of the code come from that project and keep the original copyright."
+        },
+        {
+          "ro": "Proiectul este independent. Nu este afiliat cu, aprobat de sau sponsorizat de POLITEHNICA București sau de Moodle. Moodle este o marcă a proprietarului ei. Site-ul folosește numele instituției doar ca să descrie platforma către care se conectează.",
+          "en": "The project is independent. It is not affiliated with, endorsed by, or sponsored by POLITEHNICA Bucharest or Moodle. Moodle is a trademark of its owner. The site uses the institution's name only to describe the platform it connects to."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": {
+        "ro": "Garanții și răspundere",
+        "en": "Warranty and liability"
+      },
+      "paragraphs": [
+        {
+          "ro": "Licența nu oferă garanții: software-ul este furnizat „ca atare”, iar autorul nu răspunde pentru pagubele rezultate din folosire. Înainte de o scriere în cont (trimitere, răspuns, quiz), verifică ce pleacă. Numele instituției și al platformei apar doar descriptiv, fără a sugera o aprobare din partea lor. Fișierul NOTICE este reprodus mai sus, verbatim.",
+          "en": "The license provides no warranty: the software is provided “as is”, and the author is not liable for damages resulting from its use. Before a write to the account (submission, reply, quiz), check what goes out. The institution's and the platform's names appear only descriptively, without suggesting their approval. The NOTICE file is reproduced above, verbatim."
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Codul este licențiat sub Apache License 2.0 (Apache-2.0).",
+      "evidence": "LICENSE:1",
+      "status": "verified"
+    },
+    {
+      "text": "Copyright 2026 FiredMosquito831.",
+      "evidence": "NOTICE:2",
+      "status": "verified"
+    },
+    {
+      "text": "Proiectul este derivat din ase-moodle-mcp, licențiat tot sub Apache-2.0.",
+      "evidence": "NOTICE:13",
+      "status": "verified"
+    },
+    {
+      "text": "Licența permite folosire comercială, modificare, distribuire și folosire privată.",
+      "evidence": "LICENSE:1",
+      "status": "verified"
+    },
+    {
+      "text": "Proiectul nu este afiliat cu POLITEHNICA București sau cu Moodle.",
+      "evidence": "README.md:127",
+      "status": "verified"
+    },
+    {
+      "text": "Licența nu oferă garanții: software-ul este furnizat ca atare.",
+      "evidence": "LICENSE:1",
+      "status": "verified"
+    },
+    {
+      "text": "Fișierul NOTICE este reprodus verbatim pe pagina de licență.",
+      "evidence": "NOTICE:1",
+      "status": "verified"
+    },
+    {
+      "text": "Licența nu obligă la publicarea modificărilor.",
+      "evidence": "LICENSE:1",
+      "status": "verified"
+    }
+  ]
+}
